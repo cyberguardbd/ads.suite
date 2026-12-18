@@ -38,14 +38,14 @@
       background: linear-gradient(180deg, #effaf4 0%, #f4f9f6 45%, #f8fafc 100%);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 84px;
+      padding-bottom: 24px;
       -webkit-tap-highlight-color: transparent;
       min-height: 100vh;
     }
 
-    /* TOP MOVING OFFER BAR */
+    /* TOP MOVING OFFER BAR (Matches video section dark color) */
     .offer-bar {
-      background: linear-gradient(90deg, #0046B8 0%, #00B14F 50%, #f97316 100%);
+      background: linear-gradient(90deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
       color: #ffffff;
       font-size: 0.78rem;
       font-weight: 600;
@@ -54,6 +54,7 @@
       white-space: nowrap;
       position: relative;
       z-index: 60;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .offer-track {
@@ -72,13 +73,14 @@
     }
 
     .offer-code {
-      background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(249, 115, 22, 0.25);
+      border: 1px solid rgba(249, 115, 22, 0.65);
       padding: 1px 8px;
       border-radius: 999px;
       font-weight: 800;
       margin: 0 4px;
       letter-spacing: 0.5px;
+      color: #fdba74;
     }
 
     .app-container {
@@ -114,33 +116,6 @@
       transform: scale(0.97);
     }
 
-    /* HEADER — LOGO ONLY + NAV ROW CENTERED TOGETHER */
-    .top-header {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px 14px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: row;
-      flex-wrap: nowrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px 14px;
-      position: relative;
-      z-index: 50;
-      overflow-x: auto;
-    }
-
-    .brand-identity {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      user-select: none;
-      flex-shrink: 0;
-    }
-
     /* [LOGO SLOT 1 — HEADER LOGO]: GitHub-এ images/logo.png নামে আপলোড করুন */
     .logo-box {
       width: 44px;
@@ -160,17 +135,6 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-    }
-
-    /* NAVIGATION ROW CENTERED IN ONE LINE */
-    .main-nav-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      flex-wrap: nowrap;
-      width: auto;
-      flex-shrink: 0;
     }
 
     .nav-btn {
@@ -195,6 +159,31 @@
       border-color: var(--accent-dark);
       box-shadow: 0 3px 10px rgba(249, 115, 22, 0.25);
       font-weight: 700;
+    }
+
+    .header-left-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .header-order-btn {
+      padding: 6px 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 3px 10px rgba(249, 115, 22, 0.25);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .header-order-btn:hover {
+      background: linear-gradient(135deg, #ea580c, #c2410c);
+      transform: translateY(-1px);
     }
 
     /* HOVER MEGA MENU FOR SERVICE & ORDER */
@@ -279,80 +268,88 @@
       font-weight: 700;
     }
 
-    /* DESIGNED 3-SLIDE HERO BANNER (Banner Graphic + Order Button Only) */
+    /* RESPONSIVE IMAGE HERO BANNER (3:1 Aspect Ratio for all devices) */
     .hero-banner {
       position: relative;
-      border-radius: 20px;
-      padding: 0;
-      color: #ffffff;
-      overflow: hidden;
-      background: #002b75;
-      box-shadow: 0 16px 36px rgba(0, 55, 150, 0.22);
       width: 100%;
       aspect-ratio: 3 / 1;
-      min-height: 120px;
-      max-height: 360px;
-      height: auto;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(125deg, #00338a, #0046B8, #0284c7, #00B14F);
+      background-size: 260% 260%;
+      animation: gradientMove 10s ease infinite;
+      box-shadow: 0 10px 28px rgba(0, 70, 184, 0.18);
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: flex-start;
+      padding: 16px 24px;
     }
 
-    .hero-banner-svg {
+    .hero-bg-img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
+      object-fit: cover;
       z-index: 0;
-      transition: opacity 0.45s ease, transform 0.6s ease;
+      transition: opacity 0.6s ease, transform 6s ease;
     }
 
-    .hero-banner-svg svg {
-      width: 100%;
-      height: 100%;
-      display: block;
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.42) 0%, rgba(15, 23, 42, 0.15) 55%, rgba(15, 23, 42, 0.05) 100%);
+      z-index: 1;
+      pointer-events: none;
     }
 
-    .hero-banner-svg.switching {
-      opacity: 0.18;
-      transform: scale(1.03);
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
-    .hero-only-cta {
-      position: relative;
-      z-index: 3;
-      margin: 0 0 4.5% 5.2%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    .hero-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.45);
       color: #ffffff;
-      border: none;
-      padding: clamp(6px, 1.2vw, 12px) clamp(12px, 2.2vw, 24px);
-      font-size: clamp(0.68rem, 1.2vw, 0.9rem);
-      font-weight: 800;
-      border-radius: 10px;
-      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      z-index: 4;
+      font-size: 1.15rem;
+      line-height: 1;
+      padding: 0;
+      backdrop-filter: blur(4px);
     }
+
+    .hero-arrow:hover {
+      background: rgba(15, 23, 42, 0.72);
+    }
+
+    .hero-arrow.prev { left: 10px; }
+    .hero-arrow.next { right: 10px; }
 
     .hero-dots {
       position: absolute;
-      bottom: 12px;
+      bottom: 10px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
-      gap: 7px;
+      gap: 6px;
       z-index: 4;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(0, 0, 0, 0.28);
-      backdrop-filter: blur(4px);
     }
 
     .hero-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.55);
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: width 0.2s ease, background 0.2s ease;
     }
 
     .hero-dot.active {
@@ -361,19 +358,54 @@
       background: #ffffff;
     }
 
-    /* SECTION PANELS */
+    /* SECTION PANELS — DISTINCT SOFT PREMIUM BACKGROUND COLORS */
     .section-panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: var(--shadow);
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.05);
+    }
+
+    .section-services {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fbff 100%);
+      border-color: #bfdbfe;
+    }
+
+    .section-videos {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-color: #334155;
+      color: #f8fafc;
+    }
+
+    .section-videos .section-title {
+      color: #ffffff;
+    }
+
+    .section-videos .section-sub {
+      color: #cbd5e1;
+    }
+
+    .section-reviews {
+      background: linear-gradient(180deg, #ecfdf5 0%, #f6fef9 100%);
+      border-color: #a7f3d0;
+    }
+
+    .section-formula {
+      background: linear-gradient(180deg, #eef2ff 0%, #f8faff 100%);
+      border-color: #c7d2fe;
+    }
+
+    .section-faqs {
+      background: linear-gradient(180deg, #fff7ed 0%, #fffcfa 100%);
+      border-color: #fed7aa;
     }
 
     .section-head {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      text-align: center;
       gap: 10px;
       margin-bottom: 14px;
       flex-wrap: wrap;
@@ -398,12 +430,14 @@
     }
 
     .srv-card {
-      background: #f8fbf9;
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      text-align: center;
       justify-content: space-between;
       gap: 10px;
       cursor: pointer;
@@ -419,7 +453,7 @@
     .srv-land-top {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
       gap: 6px;
       width: 100%;
     }
@@ -427,6 +461,7 @@
     .srv-header-line {
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       width: 100%;
     }
@@ -435,7 +470,7 @@
       width: 34px;
       height: 34px;
       border-radius: 9px;
-      background: #ffffff;
+      background: #f8fafc;
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -464,7 +499,7 @@
       font-weight: 700;
       white-space: nowrap;
       flex-shrink: 0;
-      align-self: flex-start;
+      align-self: center;
     }
 
     .srv-desc {
@@ -479,23 +514,71 @@
       background: linear-gradient(135deg, var(--primary), var(--secondary));
       color: #ffffff;
       border: none;
-      transition: background 0.22s ease, transform 0.16s ease, box-shadow 0.22s ease;
     }
 
+    /* Eye-safe Teal Hover for "গ্রহণ করুন →" button */
     .srv-order-btn:hover {
-      background: linear-gradient(135deg, #f97316, #ea580c);
+      background: linear-gradient(135deg, #0d9488, #047857);
+      box-shadow: 0 5px 14px rgba(13, 148, 136, 0.28);
+      transform: translateY(-1px);
+    }
+
+    /* VIDEO SHOWCASE GRID */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .video-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-meta {
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .video-title {
+      font-size: 0.84rem;
+      font-weight: 700;
       color: #ffffff;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(249, 115, 22, 0.35);
+      margin-bottom: 2px;
+    }
+
+    .video-sub {
+      font-size: 0.72rem;
+      color: #cbd5e1;
     }
 
     /* SINGLE-LINE MINI SEARCH ENGINE */
     .mini-search-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid #cbd5e1;
       border-radius: 14px;
       padding: 10px 12px;
-      box-shadow: var(--shadow);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     }
 
     .mini-search-bar {
@@ -508,11 +591,11 @@
       flex: 1;
       border: 1px solid var(--border);
       border-radius: var(--btn-radius);
-      padding: 8px 12px;
+      padding: 9px 12px;
       font-size: 0.84rem;
       font-family: inherit;
       outline: none;
-      background: #f8fbf9;
+      background: #ffffff;
     }
 
     .mini-search-input:focus {
@@ -521,7 +604,7 @@
     }
 
     .mini-search-btn {
-      padding: 8px 16px;
+      padding: 9px 16px;
       background: var(--primary);
       color: #ffffff;
       border: none;
@@ -539,7 +622,7 @@
     }
 
     .search-result-item {
-      background: #f8fbf9;
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 9px 12px;
@@ -561,21 +644,44 @@
       color: var(--muted);
     }
 
-    /* CUSTOMER REVIEWS */
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    /* CUSTOMER REVIEWS — AUTO-SLIDING MARQUEE */
+    .reviews-marquee-wrap {
+      overflow: hidden;
+      width: 100%;
+      position: relative;
+      padding: 4px 0 8px;
+    }
+
+    .reviews-track {
+      display: flex;
       gap: 12px;
+      width: max-content;
+      animation: reviewsScroll 32s linear infinite;
+    }
+
+    .reviews-marquee-wrap:hover .reviews-track,
+    .reviews-marquee-wrap:active .reviews-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes reviewsScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
     .review-card {
-      background: #f8fbf9;
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
+      width: 260px;
+      flex-shrink: 0;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      text-align: center;
       gap: 6px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
     }
 
     .review-stars {
@@ -596,21 +702,24 @@
       margin-top: auto;
     }
 
-    /* WINNING FORMULA & BOOST METHODS */
+    /* WINNING FORMULA — CENTERED 3 COLUMNS */
     .formula-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 12px;
     }
 
     .formula-card {
-      background: #f8fbf9;
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      text-align: center;
       gap: 6px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
     }
 
     .formula-step {
@@ -620,7 +729,7 @@
       background: #ecfdf5;
       border: 1px solid #bbf7d0;
       display: inline-block;
-      padding: 2px 8px;
+      padding: 2px 10px;
       border-radius: 999px;
       width: fit-content;
     }
@@ -636,21 +745,24 @@
       color: var(--muted);
     }
 
+    /* BOOST METHODS BOX — CENTERED */
     .boost-banner-box {
       background: linear-gradient(120deg, #effaf4 0%, #f0f6ff 100%);
       border: 1px solid #bfdbfe;
       border-radius: 14px;
-      padding: 16px;
+      padding: 18px 16px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      text-align: center;
+      justify-content: center;
+      gap: 12px;
     }
 
     .method-chips {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 6px;
       margin-top: 8px;
     }
@@ -673,7 +785,7 @@
     }
 
     .faq-item {
-      background: #f8fbf9;
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
@@ -720,10 +832,9 @@
       color: var(--primary);
     }
 
-    /* FOOTER */
     .site-footer {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+      border: 1px solid #bae6fd;
       border-radius: 14px;
       padding: 14px;
       text-align: center;
@@ -732,7 +843,7 @@
     .footer-brand {
       font-weight: 800;
       color: var(--primary);
-      font-size: 0.95rem;
+      font-size: 0.98rem;
     }
 
     .footer-copy {
@@ -1017,6 +1128,114 @@
       object-fit: contain;
     }
 
+    /* HEADER — ONLY LOGO, NAME, ORDER BUTTON & THREE-LINE (☰) SIDEBAR TOGGLE */
+    .top-header {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(240, 249, 255, 0.96) 55%, rgba(236, 253, 245, 0.96) 100%);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 18px;
+      padding: 10px 18px;
+      box-shadow: 0 10px 28px rgba(0, 70, 184, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      z-index: 50;
+    }
+
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .brand-name-text {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .sidebar-toggle-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 4px 12px rgba(0, 70, 184, 0.22);
+      flex-shrink: 0;
+      padding: 0;
+    }
+
+    /* SLIDE-OUT SIDEBAR DRAWER */
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(3px);
+      z-index: 290;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .sidebar-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sidebar-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 280px;
+      max-width: 82vw;
+      height: 100vh;
+      background: #ffffff;
+      box-shadow: -10px 0 30px rgba(15, 23, 42, 0.16);
+      z-index: 300;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sidebar-drawer.open {
+      transform: translateX(0);
+    }
+
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 4px;
+    }
+
+    .sidebar-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sidebar-nav-list .nav-btn {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+    }
+
     .pay-num-box {
       background: #f0f6ff;
       border: 1.5px dashed var(--primary);
@@ -1166,9 +1385,38 @@
     .view-section { display: none; }
     .view-section.active { display: block; }
 
+    /* DESKTOP & LAPTOP — ডিভাইস অনুযায়ী বড় হেডার */
+    @media (min-width: 769px) {
+      .app-container {
+        max-width: 1140px;
+      }
+      .top-header {
+        padding: 12px 28px;
+        justify-content: space-between;
+      }
+      .logo-box {
+        width: 52px;
+        height: 52px;
+        border-radius: 13px;
+      }
+      .brand-name-text {
+        font-size: 1.25rem;
+      }
+      .header-order-btn {
+        padding: 8px 16px;
+        font-size: 0.86rem;
+      }
+    }
+
     @media (max-width: 820px) {
       .all-srv-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+      .formula-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -1177,49 +1425,24 @@
         flex-direction: row;
         flex-wrap: nowrap;
         align-items: center;
-        justify-content: center;
-        padding: 8px 6px;
-        gap: 6px;
+        justify-content: space-between;
+        padding: 8px 12px;
+        gap: 8px;
       }
       .logo-box {
-        width: 34px;
-        height: 34px;
-        border-radius: 8px;
+        width: 38px;
+        height: 38px;
+        border-radius: 9px;
       }
-      .main-nav-row {
-        display: flex;
-        flex-wrap: nowrap;
-        justify-content: center;
-        align-items: center;
-        gap: 3px;
-        width: auto;
+      .brand-name-text {
+        font-size: 0.98rem;
       }
-      .nav-btn {
-        padding: 5px 6px;
-        font-size: 0.64rem;
+      .header-order-btn {
+        padding: 6px 10px;
+        font-size: 0.72rem;
       }
       .hero-banner {
-        aspect-ratio: 3 / 1;
-        min-height: 115px;
-        border-radius: 14px;
-      }
-      .hero-only-cta {
-        margin: 0 0 10px 10px;
-        padding: 6px 12px;
-        font-size: 0.66rem;
-        border-radius: 8px;
-      }
-      .hero-dots {
-        bottom: 6px;
-        gap: 5px;
-        padding: 3px 8px;
-      }
-      .hero-dot {
-        width: 6px;
-        height: 6px;
-      }
-      .hero-dot.active {
-        width: 16px;
+        padding: 10px 14px;
       }
       .services-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
       .srv-card { padding: 10px; }
@@ -1249,48 +1472,73 @@
   <div class="app-container">
     <!-- HEADER -->
     <header class="top-header">
-      <div class="brand-identity" onclick="handleLogoTap()" title="ADS SUITE">
-        <!-- [LOGO SLOT 1 — HEADER LOGO]: GitHub রেপোতে images/logo.png নামে আপলোড করুন -->
-        <div class="logo-box">
-          <img src="images/logo.png" alt="ADS SUITE Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-          <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center;">
-            <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M16 3L4 27H10.5L16 15.5L21.5 27H28L16 3Z" fill="#0046B8"/>
-              <path d="M11 22L16 12L21 22H11Z" fill="#00B14F"/>
-            </svg>
+      <div class="header-left-group">
+        <div class="brand-identity" onclick="handleLogoTap()" title="ADS SUITE">
+          <!-- [LOGO SLOT 1 — HEADER LOGO]: GitHub রেপোতে images/logo.png নামে আপলোড করুন -->
+          <div class="logo-box">
+            <img src="images/logo.png" alt="ADS SUITE Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center;">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 3L4 27H10.5L16 15.5L21.5 27H28L16 3Z" fill="#0046B8"/>
+                <path d="M11 22L16 12L21 22H11Z" fill="#00B14F"/>
+              </svg>
+            </div>
           </div>
+          <span class="brand-name-text">ADS SUITE</span>
         </div>
       </div>
 
-      <nav class="main-nav-row">
-        <button class="nav-btn active" data-view="home" onclick="switchView('home', this)">Home</button>
-        <div class="nav-dropdown-wrap">
-          <button type="button" class="nav-btn" onclick="handleServiceNavClick(event, 'megaMenu')">Service ▾</button>
-          <div class="mega-menu" id="megaMenu"></div>
-        </div>
-        <button type="button" class="nav-btn" onclick="openVerifyPopup()">Verify & Track</button>
-        <button type="button" class="nav-btn" onclick="openLoginPopup()">Login</button>
-        <div class="nav-dropdown-wrap">
-          <button type="button" class="nav-btn order-cta" onclick="handleOrderNavClick(event, 'orderMegaMenu')">অর্ডার করুন</button>
-          <div class="mega-menu" id="orderMegaMenu"></div>
-        </div>
-      </nav>
+      <button type="button" class="sidebar-toggle-btn" onclick="toggleSidebar(true)" aria-label="Menu" title="মেনু">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="4" y1="6" x2="20" y2="6"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="18" x2="20" y2="18"></line>
+        </svg>
+      </button>
     </header>
+
+    <!-- SIDEBAR DRAWER NAVIGATION -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
+    <aside class="sidebar-drawer" id="sidebarDrawer" aria-label="Sidebar Menu">
+      <div class="sidebar-head">
+        <span class="brand-name-text">ADS SUITE</span>
+        <button type="button" class="modal-close" onclick="toggleSidebar(false)">✕</button>
+      </div>
+      <nav class="sidebar-nav-list">
+        <button type="button" class="nav-btn active" data-view="home" onclick="switchView('home', this); toggleSidebar(false);">Home</button>
+        <button type="button" class="nav-btn" onclick="toggleSidebar(false); openAllServicesModal();">Service</button>
+        <button type="button" class="nav-btn" onclick="toggleSidebar(false); openVerifyPopup();">Verify & Track</button>
+        <button type="button" class="nav-btn" onclick="toggleSidebar(false); openLoginPopup('login');">Login</button>
+        <button type="button" class="nav-btn" onclick="toggleSidebar(false); openLoginPopup('register');">Registration</button>
+        <button type="button" class="nav-btn order-cta" style="justify-content:center;" onclick="toggleSidebar(false); openAllServicesModal();">অর্ডার করুন</button>
+        <button type="button" class="nav-btn" onclick="toggleSidebar(false); scrollToFaqs();">প্রশ্নোত্তর (FAQs)</button>
+      </nav>
+    </aside>
+
+    <!-- QUICK VERIFY BAR (Above Banner) -->
+    <section class="mini-search-wrap">
+      <div class="mini-search-bar">
+        <input type="text" id="quickVerifyInput" class="mini-search-input" placeholder="ইনভয়েস আইডি (INV-...) বা মোবাইল নম্বর দিয়ে যাচাই করুন..." onkeydown="if(event.key==='Enter') runQuickVerify()" />
+        <button type="button" class="mini-search-btn" style="background:var(--secondary);" onclick="runQuickVerify()">ভেরিফাই করুন</button>
+      </div>
+    </section>
 
     <!-- HOME VIEW -->
     <main id="view-home" class="view-section active">
-      <!-- [DESIGNED 3-SLIDE BANNER]: শুধু ডিজাইন করা ব্যানার ও অর্ডার বাটন -->
+      <!-- [BANNER SLOTS]: GitHub রেপোতে images/banner-1.jpg, images/banner-2.jpg, images/banner-3.jpg নামে আপলোড করুন -->
       <section class="hero-banner" id="heroBanner">
-        <div class="hero-banner-svg" id="heroBannerGraphic"></div>
-        <button type="button" class="hero-only-cta" onclick="openServiceModal('fb-ads')" id="heroCtaBtn">অর্ডার করুন →</button>
+        <img class="hero-bg-img" id="heroBgImg" src="images/banner-1.jpg" alt="ADS SUITE Banner" onerror="this.style.opacity='0'" />
+        <div class="hero-scrim"></div>
+        <button type="button" class="hero-arrow prev" onclick="setSlide(state.slide - 1); startBannerAutoPlay();" aria-label="Previous slide">‹</button>
+        <button type="button" class="hero-arrow next" onclick="setSlide(state.slide + 1); startBannerAutoPlay();" aria-label="Next slide">›</button>
         <div class="hero-dots" id="heroDots">
-          <span class="hero-dot active" onclick="setSlide(0)"></span>
-          <span class="hero-dot" onclick="setSlide(1)"></span>
-          <span class="hero-dot" onclick="setSlide(2)"></span>
+          <span class="hero-dot active" onclick="setSlide(0); startBannerAutoPlay();"></span>
+          <span class="hero-dot" onclick="setSlide(1); startBannerAutoPlay();"></span>
+          <span class="hero-dot" onclick="setSlide(2); startBannerAutoPlay();"></span>
         </div>
       </section>
 
-      <section class="section-panel" style="margin-top:14px;">
+      <section class="section-panel section-services" style="margin-top:14px;">
         <div class="section-head">
           <div>
             <h2 class="section-title">আমাদের সার্ভিসসমূহ</h2>
@@ -1299,6 +1547,48 @@
           <span class="rate-badge" id="liveRateHeaderBadge">লাইভ রেট: $1 = ৳150</span>
         </div>
         <div class="services-grid" id="servicesGrid"></div>
+      </section>
+
+      <!-- VIDEO TUTORIALS & WORK SHOWCASE (আলাদা ডার্ক সেকশন) -->
+      <section class="section-panel section-videos" style="margin-top:14px;">
+        <div class="section-head" style="margin-bottom:12px; justify-content:center; text-align:center;">
+          <div>
+            <h2 class="section-title">আমাদের কার্যক্রম ও গাইড ভিডিও</h2>
+            <p class="section-sub">ফেসবুক অ্যাডস ও আমাদের কাজের প্রক্রিয়া সহজে জানুন</p>
+          </div>
+        </div>
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="video-frame-wrap">
+              <!-- আপনার YouTube ভিডিওর ID বসান: VIDEO_ID_1 -->
+              <iframe src="https://www.youtube.com/embed/VIDEO_ID_1" title="ADS SUITE পরিচিতি" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-meta">
+              <div class="video-title">ADS SUITE সার্ভিস পরিচিতি</div>
+              <div class="video-sub">আমরা কীভাবে আপনার ব্যবসার সেলস বাড়াই</div>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-frame-wrap">
+              <!-- আপনার YouTube ভিডিওর ID বসান: VIDEO_ID_2 -->
+              <iframe src="https://www.youtube.com/embed/VIDEO_ID_2" title="Facebook Boost গাইড" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-meta">
+              <div class="video-title">Facebook ও Instagram বুস্টিং গাইড</div>
+              <div class="video-sub">লাইভ ক্যাম্পেইন ও বাজেট সেটআপ প্রক্রিয়া</div>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-frame-wrap">
+              <!-- আপনার YouTube ভিডিওর ID বসান: VIDEO_ID_3 -->
+              <iframe src="https://www.youtube.com/embed/VIDEO_ID_3" title="ক্লায়েন্ট রিভিউ ভিডিও" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-meta">
+              <div class="video-title">সফল ক্লায়েন্টদের অভিজ্ঞতা</div>
+              <div class="video-sub">বাস্তব রেজাল্ট ও গ্রাহক ফিডব্যাক</div>
+            </div>
+          </div>
+        </div>
       </section>
     </main>
 
@@ -1379,7 +1669,7 @@
       </div>
     </section>
 
-    <!-- SINGLE-LINE MINI SEARCH ENGINE -->
+    <!-- SINGLE-LINE MINI SEARCH ENGINE (Original position before Client Reviews) -->
     <section class="mini-search-wrap">
       <div class="mini-search-bar">
         <input type="text" id="miniSearchInput" class="mini-search-input" placeholder="যেকোনো প্রশ্ন বা সার্ভিস খুঁজুন (যেমন: boost, dollar, graphic, invoice)..." onkeydown="if(event.key==='Enter') runMiniSearch()" oninput="if(!this.value.trim()) hideMiniSearch()" />
@@ -1389,35 +1679,104 @@
     </section>
 
     <!-- CUSTOMER REVIEWS -->
-    <section class="section-panel">
-      <div class="section-head" style="margin-bottom:10px;">
+    <section class="section-panel section-reviews">
+      <div class="section-head" style="margin-bottom:10px; justify-content:center; text-align:center;">
         <div>
           <h2 class="section-title">ক্লায়েন্টদের রিভিউ</h2>
           <p class="section-sub">আমাদের সার্ভিস নিয়ে গ্রাহকদের বাস্তব অভিজ্ঞতা</p>
         </div>
       </div>
-      <div class="reviews-grid">
-        <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">“Facebook Ads-এ কাস্টম ডলার রেট খুব স্বচ্ছ। ইনভয়েস ও সাপোর্ট দুটোই অসাধারণ ছিল।”</p>
-          <div class="review-author">— রাফি আহমেদ, ঢাকা</div>
-        </div>
-        <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">“আমার দ্বিতীয় অর্ডারে ADS10 কুপন দিয়ে সাথে সাথে ১০% ডিসকাউন্ট পেয়েছি। দারুণ সিস্টেম!”</p>
-          <div class="review-author">— নুসরাত জাহান, চট্টগ্রাম</div>
-        </div>
-        <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">“ল্যান্ডিং পেজ ও ব্যানার ডিজাইন সময়মতো পেয়েছি। মোবাইল রেসপনসিভনেস খুব ভালো।”</p>
-          <div class="review-author">— তানভীর হোসেন, সাভার</div>
+      <div class="reviews-marquee-wrap">
+        <div class="reviews-track">
+          <!-- Set 1 (8 Reviews) -->
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">“Facebook Ads-এ কাস্টম ডলার রেট খুব স্বচ্ছ। ইনভয়েস ও সাপোর্ট দুটোই অসাধারণ ছিল।”</p>
+            <div class="review-author">— রাফি আহমেদ, ঢাকা</div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">“আমার দ্বিতীয় অর্ডারে ADS10 কুপন দিয়ে সাথে সাথে ১০% ডিসকাউন্ট পেয়েছি। দারুণ সিস্টেম!”</p>
+            <div class="review-author">— নুসরাত জাহান, চট্টগ্রাম</div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">“ল্যান্ডিং পেজ ও ব্যানার ডিজাইন সময়মতো পেয়েছি। মোবাইল রেসপনসিভনেস খুব ভালো।”</p>
+            <div class="review-author">— তানভীর হোসেন, সাভার</div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">“Google Ads ক্যাম্পেইন সেটআপ করার পর আমার ওয়েবসাইটে কাস্টমার কল অনেক বেড়েছে।”</p>
+            <div class="review-author">— মেহেদী হাসান, সিলেট</div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">“বিকাশ ও নগদে সহজে পেমেন্ট করে ইনভয়েস পাওয়া যায়—এটাই সবচেয়ে বেশি ভালো লেগেছে।”</p>
+            <div class="review-author">— ফারিয়া ইসলাম, উত্তরা</div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">“ভিডিও এডিটিং ও রিলস কোয়ালিটি খুবই প্রফেশনাল। আমাদের পেজের রিচ দ্বিগুণ হয়েছে।”</p>
+            <div class="review-author">— সাকিব আল মাহমুদ, খুলনা</div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">“ফেসবুক পেজ সেটআপ ও গ্রাফিক ডিজাইনের কাজ খুব যত্ন করে ও দ্রুত সম্পন্ন করে দিয়েছে।”</p>
+            <div class="review-author">— তাসনিম আক্তার, রাজশাহী</div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">“কন্টেন্ট রাইটিং ও ডাটা এন্ট্রির কাজ নির্ভুলভাবে পেয়েছি। সাপোর্ট টিম সবসময় অ্যাক্টিভ।”</p>
+            <div class="review-author">— আরিফুল ইসলাম, গাজীপুর</div>
+          </div>
+          <!-- Set 2 (Duplicate for seamless infinite loop) -->
+          <div class="review-card" aria-hidden="true">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">“Facebook Ads-এ কাস্টম ডলার রেট খুব স্বচ্ছ। ইনভয়েস ও সাপোর্ট দুটোই অসাধারণ ছিল।”</p>
+            <div class="review-author">— রাফি আহমেদ, ঢাকা</div>
+          </div>
+          <div class="review-card" aria-hidden="true">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">“আমার দ্বিতীয় অর্ডারে ADS10 কুপন দিয়ে সাথে সাথে ১০% ডিসকাউন্ট পেয়েছি। দারুণ সিস্টেম!”</p>
+            <div class="review-author">— নুসরাত জাহান, চট্টগ্রাম</div>
+          </div>
+          <div class="review-card" aria-hidden="true">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">“ল্যান্ডিং পেজ ও ব্যানার ডিজাইন সময়মতো পেয়েছি। মোবাইল রেসপনসিভনেস খুব ভালো।”</p>
+            <div class="review-author">— তানভীর হোসেন, সাভার</div>
+          </div>
+          <div class="review-card" aria-hidden="true">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">“Google Ads ক্যাম্পেইন সেটআপ করার পর আমার ওয়েবসাইটে কাস্টমার কল অনেক বেড়েছে।”</p>
+            <div class="review-author">— মেহেদী হাসান, সিলেট</div>
+          </div>
+          <div class="review-card" aria-hidden="true">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">“বিকাশ ও নগদে সহজে পেমেন্ট করে ইনভয়েস পাওয়া যায়—এটাই সবচেয়ে বেশি ভালো লেগেছে।”</p>
+            <div class="review-author">— ফারিয়া ইসলাম, উত্তরা</div>
+          </div>
+          <div class="review-card" aria-hidden="true">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">“ভিডিও এডিটিং ও রিলস কোয়ালিটি খুবই প্রফেশনাল। আমাদের পেজের রিচ দ্বিগুণ হয়েছে।”</p>
+            <div class="review-author">— সাকিব আল মাহমুদ, খুলনা</div>
+          </div>
+          <div class="review-card" aria-hidden="true">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">“ফেসবুক পেজ সেটআপ ও গ্রাফিক ডিজাইনের কাজ খুব যত্ন করে ও দ্রুত সম্পন্ন করে দিয়েছে।”</p>
+            <div class="review-author">— তাসনিম আক্তার, রাজশাহী</div>
+          </div>
+          <div class="review-card" aria-hidden="true">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">“কন্টেন্ট রাইটিং ও ডাটা এন্ট্রির কাজ নির্ভুলভাবে পেয়েছি। সাপোর্ট টিম সবসময় অ্যাক্টিভ।”</p>
+            <div class="review-author">— আরিফুল ইসলাম, গাজীপুর</div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- OUR WINNING FORMULA: FACEBOOK BOOSTING STRATEGY -->
-    <section class="section-panel">
-      <div class="section-head" style="margin-bottom:10px; flex-direction:column; align-items:center; text-align:center;">
+    <section class="section-panel section-formula">
+      <div class="section-head" style="margin-bottom:12px; justify-content:center; text-align:center;">
         <div>
           <h2 class="section-title">Our Winning Formula: Facebook Boosting Strategy</h2>
           <p class="section-sub">সঠিক অডিয়েন্স, কাস্টম বাজেট ও অপটিমাইজেশনের মাধ্যমে কার্যকর ক্যাম্পেইন</p>
@@ -1455,13 +1814,13 @@
             <span class="method-chip">Pay Later</span>
           </div>
         </div>
-        <button type="button" class="primary-cta" style="width:auto; padding:10px 18px;" onclick="closeAllMegaMenus(); openServiceModal('fb-ads')">Page Boost শুরু করুন →</button>
+        <button type="button" class="primary-cta" style="width:auto; padding:10px 22px;" onclick="closeAllMegaMenus(); openServiceModal('fb-ads')">Page Boost শুরু করুন →</button>
       </div>
     </section>
 
     <!-- FAQS SECTION -->
-    <section class="section-panel">
-      <div class="section-head" style="margin-bottom:10px;">
+    <section class="section-panel section-faqs" id="faqsSection">
+      <div class="section-head" style="margin-bottom:10px; justify-content:center; text-align:center;">
         <div>
           <h2 class="section-title">FAQs (সাধারণ জিজ্ঞাসা)</h2>
           <p class="section-sub">অর্ডার, ডলার বুস্ট, কুপন ও ইনভয়েস সংক্রান্ত গুরুত্বপূর্ণ তথ্য</p>
@@ -1505,9 +1864,8 @@
         </div>
       </div>
 
-      <!-- SHORTCUT LINKS BELOW FAQS -->
-      <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-        <span style="font-size:0.76rem; font-weight:700; color:var(--muted);">শর্টকাট লিংক:</span>
+      <!-- SHORTCUT LINKS BELOW FAQS (CENTERED) -->
+      <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center;">
         <button type="button" class="nav-btn" onclick="switchView('home')">Home</button>
         <button type="button" class="nav-btn" onclick="openAllServicesModal()">All Services</button>
         <button type="button" class="nav-btn" onclick="openServiceModal('fb-ads')">Facebook Page Boost</button>
@@ -1558,16 +1916,14 @@
         <button type="button" class="sub-tab-btn" id="authTabRegisterBtn" onclick="switchAuthTab('register')">রেজিস্ট্রেশন (Register)</button>
       </div>
 
-      <!-- LOGIN FORM -->
       <div id="authLoginForm">
         <div class="form-group">
           <label class="form-label">মোবাইল নম্বর *</label>
-          <input type="text" id="clientPhoneModal" class="field-input" placeholder="01XXXXXXXXX" onkeydown="if(event.key==='Enter') clientQuickLogin()" />
+          <input type="text" id="clientPhone" class="field-input" placeholder="01XXXXXXXXX" onkeydown="if(event.key==='Enter') clientQuickLogin()" />
         </div>
         <button type="button" class="primary-cta" onclick="clientQuickLogin()">আমার অর্ডার দেখুন →</button>
       </div>
 
-      <!-- REGISTRATION FORM -->
       <div id="authRegisterForm" style="display:none;">
         <div class="form-group">
           <label class="form-label">পূর্ণ নাম *</label>
@@ -1595,7 +1951,6 @@
         <button class="modal-close" onclick="closeModal('orderModal')">✕</button>
       </div>
 
-      <!-- STEP A: PACKAGE & EXCLUSIVE CUSTOM DOLLAR -->
       <div id="orderStepA">
         <div class="tier-grid" id="tierGrid"></div>
 
@@ -1626,7 +1981,6 @@
         <button class="primary-cta" onclick="goToCheckoutStep()">পরবর্তী ধাপ: তথ্য ও পেমেন্ট →</button>
       </div>
 
-      <!-- STEP B: CHECKOUT, COUPON & PAYMENT -->
       <div id="orderStepB" style="display:none;">
         <div class="total-bar" style="font-size:0.84rem;">
           <span id="checkoutSummaryLabel">Service • Basic</span>
@@ -1646,7 +2000,6 @@
           <textarea id="custNote" class="field-textarea" rows="2" placeholder="আপনার ফেসবুক পেজ লিংক বা নির্দেশনা..."></textarea>
         </div>
 
-        <!-- SECURE COUPON BOX -->
         <div class="dollar-box" style="margin-bottom:10px; background:#f8fbf9; border-color:#bbf7d0;">
           <div class="dollar-head" style="margin-bottom:6px; color:#047857;">
             <span>🎁 কুপন কোড (পরবর্তী অর্ডারে ১০% ছাড়)</span>
@@ -1661,6 +2014,7 @@
 
         <div class="pay-grid">
           <div class="pay-card selected" id="payCardBkash" onclick="selectPayMethod('bKash')">
+            <!-- [LOGO SLOT 2 — BKASH LOGO]: GitHub রেপোতে images/bkash-logo.png নামে আপলোড করুন -->
             <div class="pay-logo-slot">
               <img src="images/bkash-logo.png" alt="bKash Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
               <span style="display:none; color:#e2136e;">bKash</span>
@@ -1668,6 +2022,7 @@
             <span style="font-size:0.72rem; color:var(--muted);">Send Money</span>
           </div>
           <div class="pay-card" id="payCardNagad" onclick="selectPayMethod('Nagad')">
+            <!-- [LOGO SLOT 3 — NAGAD LOGO]: GitHub রেপোতে images/nagad-logo.png নামে আপলোড করুন -->
             <div class="pay-logo-slot">
               <img src="images/nagad-logo.png" alt="Nagad Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
               <span style="display:none; color:#f7941d;">নগদ (Nagad)</span>
@@ -1753,77 +2108,10 @@
     const ADMIN_PASSWORDS = ['admin123', 'ads2026'];
     const APPS_SCRIPT_URL = '';
 
-    // 3 Designed Banners (Only Order Button + Slide Dots overlayed on top)
-    const BANNER_GRAPHICS = [
-      {
-        srv: 'fb-ads',
-        svg: `<svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#002b75"/><stop offset="55%" stop-color="#005ec4"/><stop offset="100%" stop-color="#00a854"/>
-            </linearGradient>
-          </defs>
-          <rect width="1200" height="400" fill="url(#bg1)"/>
-          <circle cx="980" cy="110" r="170" fill="rgba(255,255,255,0.08)"/>
-          <circle cx="1060" cy="310" r="120" fill="rgba(249,115,22,0.18)"/>
-          <rect x="64" y="64" width="240" height="36" rx="18" fill="rgba(255,255,255,0.18)"/>
-          <text x="184" y="88" text-anchor="middle" fill="#ffffff" font-family="Hind Siliguri, sans-serif" font-size="18" font-weight="700">ডিজিটাল গ্রোথ ও মার্কেটিং</text>
-          <text x="64" y="164" fill="#ffffff" font-family="Hind Siliguri, sans-serif" font-size="44" font-weight="800">Facebook, Instagram ও Google Ads</text>
-          <text x="64" y="220" fill="#dbeafe" font-family="Hind Siliguri, sans-serif" font-size="24" font-weight="500">স্বচ্ছ লাইভ ডলার রেটে সঠিক কাস্টমারের কাছে পৌঁছান</text>
-          <g transform="translate(830,85)">
-            <rect width="290" height="220" rx="22" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.28)"/>
-            <rect x="28" y="130" width="42" height="58" rx="8" fill="#38bdf8"/>
-            <rect x="88" y="96" width="42" height="92" rx="8" fill="#4ade80"/>
-            <rect x="148" y="66" width="42" height="122" rx="8" fill="#fb923c"/>
-            <rect x="208" y="38" width="42" height="150" rx="8" fill="#facc15"/>
-            <text x="145" y="208" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700">HIGH ROI CAMPAIGNS</text>
-          </g>
-        </svg>`
-      },
-      {
-        srv: 'landing-page',
-        svg: `<svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#0f172a"/><stop offset="55%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#0ea5e9"/>
-            </linearGradient>
-          </defs>
-          <rect width="1200" height="400" fill="url(#bg2)"/>
-          <circle cx="960" cy="200" r="190" fill="rgba(255,255,255,0.07)"/>
-          <rect x="64" y="64" width="240" height="36" rx="18" fill="rgba(255,255,255,0.18)"/>
-          <text x="184" y="88" text-anchor="middle" fill="#ffffff" font-family="Hind Siliguri, sans-serif" font-size="18" font-weight="700">ক্রিয়েটিভ ডিজাইন ও ওয়েব</text>
-          <text x="64" y="164" fill="#ffffff" font-family="Hind Siliguri, sans-serif" font-size="44" font-weight="800">প্রফেশনাল ব্যানার ও ল্যান্ডিং পেজ</text>
-          <text x="64" y="220" fill="#e0f2fe" font-family="Hind Siliguri, sans-serif" font-size="24" font-weight="500">আধুনিক মোবাইল-ফার্স্ট ওয়েবসাইট ও ব্র্যান্ডিং সলিউশন</text>
-          <g transform="translate(820,88)">
-            <rect width="300" height="215" rx="18" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.3)"/>
-            <circle cx="28" cy="24" r="6" fill="#f87171"/><circle cx="48" cy="24" r="6" fill="#facc15"/><circle cx="68" cy="24" r="6" fill="#4ade80"/>
-            <rect x="24" y="48" width="252" height="62" rx="10" fill="rgba(255,255,255,0.2)"/>
-            <rect x="24" y="124" width="118" height="66" rx="10" fill="rgba(56,189,248,0.35)"/>
-            <rect x="158" y="124" width="118" height="66" rx="10" fill="rgba(74,222,128,0.35)"/>
-          </g>
-        </svg>`
-      },
-      {
-        srv: 'video-editing',
-        svg: `<svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#064e3b"/><stop offset="55%" stop-color="#008c3e"/><stop offset="100%" stop-color="#f97316"/>
-            </linearGradient>
-          </defs>
-          <rect width="1200" height="400" fill="url(#bg3)"/>
-          <circle cx="1010" cy="140" r="160" fill="rgba(255,255,255,0.09)"/>
-          <rect x="64" y="64" width="240" height="36" rx="18" fill="rgba(255,255,255,0.18)"/>
-          <text x="184" y="88" text-anchor="middle" fill="#ffffff" font-family="Hind Siliguri, sans-serif" font-size="18" font-weight="700">কন্টেন্ট ও ভিডিও এডিটিং</text>
-          <text x="64" y="164" fill="#ffffff" font-family="Hind Siliguri, sans-serif" font-size="44" font-weight="800">রিলস, প্রোমো ভিডিও ও কপি রাইটিং</text>
-          <text x="64" y="220" fill="#dcfce7" font-family="Hind Siliguri, sans-serif" font-size="24" font-weight="500">আপনার পেজের এনগেজমেন্ট ও সেলস বাড়াতে আকর্ষণীয় কন্টেন্ট</text>
-          <g transform="translate(845,92)">
-            <rect width="265" height="210" rx="22" fill="rgba(0,0,0,0.22)" stroke="rgba(255,255,255,0.3)"/>
-            <circle cx="132" cy="105" r="46" fill="rgba(255,255,255,0.22)"/>
-            <polygon points="118,80 118,130 160,105" fill="#ffffff"/>
-          </g>
-        </svg>`
-      }
+    const SLIDES = [
+      { srv: 'fb-ads', img: 'images/banner-1.jpg', cta: 'অর্ডার করুন →' },
+      { srv: 'fb-ads', img: 'images/banner-2.jpg', cta: 'অর্ডার করুন →' },
+      { srv: 'google-ads', img: 'images/banner-3.jpg', cta: 'অর্ডার করুন →' }
     ];
 
     const SERVICES = [
@@ -1916,43 +2204,37 @@
       logoTapTimer: null
     };
 
-    function setSlide(index) {
-      const total = BANNER_GRAPHICS.length;
-      const safeIndex = ((index % total) + total) % total;
-      state.slide = safeIndex;
-      const b = BANNER_GRAPHICS[safeIndex];
-      const box = document.getElementById('heroBannerGraphic');
-      const ctaEl = document.getElementById('heroCtaBtn');
-      const dots = document.querySelectorAll('#heroDots .hero-dot');
-
-      if (box) {
-        box.classList.add('switching');
+    function setSlide(idx) {
+      state.slide = (idx + SLIDES.length) % SLIDES.length;
+      const s = SLIDES[state.slide];
+      const img = document.getElementById('heroBgImg');
+      if (img) {
+        img.style.opacity = '0';
         setTimeout(() => {
-          box.innerHTML = b.svg;
-          box.classList.remove('switching');
-        }, 160);
+          img.src = s.img;
+          img.style.opacity = '1';
+        }, 180);
       }
-      if (ctaEl) {
-        ctaEl.onclick = () => openServiceModal(b.srv);
-      }
-      dots.forEach((d, idx) => d.classList.toggle('active', idx === safeIndex));
+      document.querySelectorAll('#heroDots .hero-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === state.slide);
+      });
     }
 
     function startBannerAutoPlay() {
-      if (window._bannerTimer) clearInterval(window._bannerTimer);
+      clearInterval(window._bannerTimer);
       window._bannerTimer = setInterval(() => setSlide(state.slide + 1), 5000);
     }
 
     function handleLogoTap() {
-      state.logoTaps += 1;
+      state.logoTaps++;
       clearTimeout(state.logoTapTimer);
       if (state.logoTaps >= 5) {
         state.logoTaps = 0;
         switchView('admin');
-        showToast('Admin Panel খোলা হয়েছে');
+        showToast('অ্যাডমিন প্যানেল খোলা হয়েছে');
         return;
       }
-      state.logoTapTimer = setTimeout(() => { state.logoTaps = 0; }, 1800);
+      state.logoTapTimer = setTimeout(() => { state.logoTaps = 0; }, 1600);
     }
 
     function normalizePhone(raw) {
@@ -2035,40 +2317,19 @@
         `;
       }).join('');
 
-      mega.innerHTML = megaHtml;
-      orderMega.innerHTML = megaHtml;
+      if (mega) mega.innerHTML = megaHtml;
+      if (orderMega) orderMega.innerHTML = megaHtml;
     }
 
     function closeAllMegaMenus() {
       document.querySelectorAll('.mega-menu').forEach(m => m.classList.remove('open-click'));
     }
 
-    function toggleMegaMenu(e, menuId) {
-      e.stopPropagation();
-      const target = document.getElementById(menuId);
-      const isOpen = target.classList.contains('open-click');
-      closeAllMegaMenus();
-      if (!isOpen) target.classList.add('open-click');
-    }
-
-    function handleServiceNavClick(e, menuId) {
-      e.stopPropagation();
-      if (window.innerWidth <= 680) {
-        closeAllMegaMenus();
-        openAllServicesModal();
-        return;
-      }
-      toggleMegaMenu(e, menuId);
-    }
-
-    function handleOrderNavClick(e, menuId) {
-      e.stopPropagation();
-      if (window.innerWidth <= 680) {
-        closeAllMegaMenus();
-        openAllServicesModal();
-        return;
-      }
-      toggleMegaMenu(e, menuId);
+    function toggleSidebar(open) {
+      const drawer = document.getElementById('sidebarDrawer');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      if (drawer) drawer.classList.toggle('open', open);
+      if (backdrop) backdrop.classList.toggle('open', open);
     }
 
     document.addEventListener('click', () => closeAllMegaMenus());
@@ -2358,8 +2619,31 @@
     function printOrSaveInvoicePDF() {
       const sheet = document.querySelector('#invoiceContent .invoice-sheet');
       const order = window._currentInvoiceOrder || {};
-      if (!sheet) { window.print(); return; }
-      const fullDocHtml = `<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8" /><title>${order.id || 'Invoice'} — ADS SUITE</title><style>@page{size:A4;margin:14mm;}body{font-family:'Plus Jakarta Sans','Hind Siliguri',sans-serif;color:#0f172a;background:#fff;padding:16px;}.invoice-sheet{border:1px solid #cbd5e1;border-radius:10px;padding:18px;max-width:720px;margin:0 auto;}.inv-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0046B8;padding-bottom:10px;margin-bottom:14px;}.inv-table{width:100%;border-collapse:collapse;margin:12px 0;}.inv-table th,.inv-table td{border:1px solid #e2e8f0;padding:8px 10px;text-align:left;}.inv-table th{background:#f1f5f9;font-size:0.82rem;}</style></head><body>${sheet.outerHTML}</body></html>`;
+      if (!sheet) {
+        window.print();
+        return;
+      }
+
+      const fullDocHtml = `<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <title>${order.id || 'Invoice'} — ADS SUITE</title>
+  <style>
+    @page { size: A4; margin: 14mm; }
+    body { font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif; color: #0f172a; background: #ffffff; padding: 16px; }
+    .invoice-sheet { border: 1px solid #cbd5e1; border-radius: 10px; padding: 18px; max-width: 720px; margin: 0 auto; }
+    .inv-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0046B8; padding-bottom: 10px; margin-bottom: 14px; }
+    .inv-table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+    .inv-table th, .inv-table td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; }
+    .inv-table th { background: #f1f5f9; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  ${sheet.outerHTML}
+</body>
+</html>`;
+
       try {
         const blob = new Blob([fullDocHtml], { type: 'text/html;charset=utf-8' });
         const blobUrl = URL.createObjectURL(blob);
@@ -2371,6 +2655,7 @@
         document.body.removeChild(dlLink);
         setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
       } catch (e) {}
+
       try {
         const printWin = window.open('', '_blank', 'width=820,height=700');
         if (printWin) {
@@ -2378,10 +2663,13 @@
           printWin.document.write(fullDocHtml);
           printWin.document.close();
           printWin.focus();
-          setTimeout(() => { try { printWin.print(); } catch (e) {} }, 250);
+          setTimeout(() => {
+            try { printWin.print(); } catch (e) {}
+          }, 250);
           return;
         }
       } catch (e) {}
+
       window.print();
     }
 
@@ -2394,6 +2682,25 @@
       closeAllMegaMenus();
       document.getElementById('verifyModal').classList.add('open');
       switchVerifyTab(mode);
+    }
+
+    async function runQuickVerify() {
+      const q = (document.getElementById('quickVerifyInput')?.value || '').trim();
+      if (!q) {
+        openVerifyPopup('inv');
+        return;
+      }
+      const isInv = q.toUpperCase().startsWith('INV');
+      openVerifyPopup(isInv ? 'inv' : 'phone');
+      if (isInv) {
+        const inp = document.getElementById('modalVerifyInput');
+        if (inp) inp.value = q;
+        await verifyInvoice();
+      } else {
+        const inp = document.getElementById('modalTrackPhoneInput');
+        if (inp) inp.value = q;
+        await trackByPhone();
+      }
     }
 
     function switchVerifyTab(mode) {
@@ -2459,17 +2766,24 @@
 
       const existingIdx = state.clients.findIndex(c => normalizePhone(c.phone) === normalizePhone(phone));
       const clientRecord = {
-        name, phone, info,
+        name,
+        phone,
+        info,
         registeredAt: new Date().toLocaleDateString('en-GB')
       };
 
-      if (existingIdx >= 0) state.clients[existingIdx] = clientRecord;
-      else state.clients.unshift(clientRecord);
+      if (existingIdx >= 0) {
+        state.clients[existingIdx] = clientRecord;
+      } else {
+        state.clients.unshift(clientRecord);
+      }
 
       localStorage.setItem('ads_clients', JSON.stringify(state.clients));
       callGoogleScript({ action: 'register', name, phone, info, registeredAt: clientRecord.registeredAt });
 
-      if (msgEl) msgEl.textContent = `✅ রেজিস্ট্রেশন সম্পন্ন হয়েছে (${name} • ${phone})!`;
+      if (msgEl) {
+        msgEl.textContent = `✅ রেজিস্ট্রেশন সম্পন্ন হয়েছে (${name} • ${phone})!`;
+      }
       showToast('রেজিস্ট্রেশন সফলভাবে সম্পন্ন হয়েছে!');
 
       const custNameEl = document.getElementById('custName');
@@ -2525,7 +2839,9 @@
       if (!found && APPS_SCRIPT_URL) {
         box.innerHTML = `<div style="padding:10px; border-radius:10px; background:#f0f6ff; color:#0046B8; font-size:0.84rem;">Google Script থেকে যাচাই করা হচ্ছে...</div>`;
         const remote = await callGoogleScript({ action: 'verifyInvoice', invoiceId: q });
-        if (remote && remote.order) found = remote.order;
+        if (remote && remote.order) {
+          found = remote.order;
+        }
       }
 
       if (!found) {
@@ -2562,7 +2878,9 @@
       if (!list.length && APPS_SCRIPT_URL) {
         box.innerHTML = `<div style="padding:10px; border-radius:10px; background:#f0f6ff; color:#0046B8; font-size:0.84rem;">Google Script থেকে অর্ডার খোঁজা হচ্ছে...</div>`;
         const remote = await callGoogleScript({ action: 'trackByPhone', phone: rawPhone, normalizedPhone: normQuery });
-        if (remote && Array.isArray(remote.orders)) list = remote.orders;
+        if (remote && Array.isArray(remote.orders)) {
+          list = remote.orders;
+        }
       }
 
       if (!list.length) {
@@ -2574,20 +2892,23 @@
     }
 
     async function clientQuickLogin() {
-      const inp = document.getElementById('clientPhoneModal') || document.getElementById('clientPhone');
-      const p = inp ? inp.value.trim() : '';
+      const p = document.getElementById('clientPhone').value.trim();
       if (!p) return showToast('মোবাইল নম্বর দিন।');
       let matchedClient = state.clients.find(c => normalizePhone(c.phone) === normalizePhone(p));
       if (!matchedClient && APPS_SCRIPT_URL) {
         const remote = await callGoogleScript({ action: 'login', phone: p, normalizedPhone: normalizePhone(p) });
-        if (remote && remote.client) matchedClient = remote.client;
+        if (remote && remote.client) {
+          matchedClient = remote.client;
+        }
       }
       closeModal('loginModal');
       const trackInp = document.getElementById('modalTrackPhoneInput') || document.getElementById('trackPhoneInput');
       if (trackInp) trackInp.value = p;
       openVerifyPopup('phone');
       await trackByPhone();
-      if (matchedClient) showToast(`স্বাগতম, ${matchedClient.name}!`);
+      if (matchedClient) {
+        showToast(`স্বাগতম, ${matchedClient.name}!`);
+      }
     }
 
     function loginAdmin() {
@@ -2652,6 +2973,14 @@
       if (item) item.classList.toggle('open');
     }
 
+    function scrollToFaqs() {
+      switchView('home');
+      setTimeout(() => {
+        const el = document.getElementById('faqsSection');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+
     function hideMiniSearch() {
       const box = document.getElementById('miniSearchResults');
       box.style.display = 'none';
@@ -2695,7 +3024,6 @@
     window.addEventListener('DOMContentLoaded', () => {
       updateRateBadges();
       renderServices();
-      setSlide(0);
       startBannerAutoPlay();
       if (window.location.search.includes('admin=true') || window.location.hash === '#admin') {
         switchView('admin');
