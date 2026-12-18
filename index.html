@@ -283,6 +283,39 @@
       align-items: center;
       justify-content: flex-start;
       padding: 16px 24px;
+      cursor: pointer;
+    }
+
+    .hero-cta-badge {
+      position: absolute;
+      left: 5%;
+      bottom: 14%;
+      z-index: 4;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      border-radius: 10px;
+      padding: 9px 20px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      box-shadow: 0 6px 20px rgba(249, 115, 22, 0.45);
+      backdrop-filter: blur(6px);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+
+    .hero-banner:hover .hero-cta-badge,
+    .hero-cta-badge:hover {
+      background: linear-gradient(135deg, #0d9488, #047857);
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 8px 24px rgba(13, 148, 136, 0.42);
+    }
+
+    .hero-banner:hover .hero-cta-badge,
+    .hero-cta-badge:hover {
+      background: linear-gradient(135deg, #0d9488, #047857);
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 22px rgba(13, 148, 136, 0.38);
     }
 
     .hero-bg-img {
@@ -1444,6 +1477,13 @@
       .hero-banner {
         padding: 10px 14px;
       }
+      .hero-cta-badge {
+        left: 4%;
+        bottom: 10%;
+        padding: 5px 12px;
+        font-size: 0.68rem;
+        border-radius: 7px;
+      }
       .services-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
       .srv-card { padding: 10px; }
       .srv-name { font-size: 0.8rem; }
@@ -1526,12 +1566,13 @@
     <!-- HOME VIEW -->
     <main id="view-home" class="view-section active">
       <!-- [BANNER SLOTS]: GitHub রেপোতে images/banner-1.jpg, images/banner-2.jpg, images/banner-3.jpg নামে আপলোড করুন -->
-      <section class="hero-banner" id="heroBanner">
+      <section class="hero-banner" id="heroBanner" onclick="openServiceModal(SLIDES[state.slide].srv)" title="অর্ডার করতে ক্লিক করুন">
         <img class="hero-bg-img" id="heroBgImg" src="images/banner-1.jpg" alt="ADS SUITE Banner" onerror="this.style.opacity='0'" />
         <div class="hero-scrim"></div>
-        <button type="button" class="hero-arrow prev" onclick="setSlide(state.slide - 1); startBannerAutoPlay();" aria-label="Previous slide">‹</button>
-        <button type="button" class="hero-arrow next" onclick="setSlide(state.slide + 1); startBannerAutoPlay();" aria-label="Next slide">›</button>
-        <div class="hero-dots" id="heroDots">
+        <button type="button" class="hero-arrow prev" onclick="event.stopPropagation(); setSlide(state.slide - 1); startBannerAutoPlay();" aria-label="Previous slide">‹</button>
+        <button type="button" class="hero-arrow next" onclick="event.stopPropagation(); setSlide(state.slide + 1); startBannerAutoPlay();" aria-label="Next slide">›</button>
+        <button type="button" class="hero-cta-badge" id="heroCtaBadge" onclick="event.stopPropagation(); openServiceModal(SLIDES[state.slide].srv);">Order Now →</button>
+        <div class="hero-dots" id="heroDots" onclick="event.stopPropagation();">
           <span class="hero-dot active" onclick="setSlide(0); startBannerAutoPlay();"></span>
           <span class="hero-dot" onclick="setSlide(1); startBannerAutoPlay();"></span>
           <span class="hero-dot" onclick="setSlide(2); startBannerAutoPlay();"></span>
@@ -2109,9 +2150,9 @@
     const APPS_SCRIPT_URL = '';
 
     const SLIDES = [
-      { srv: 'fb-ads', img: 'images/banner-1.jpg', cta: 'অর্ডার করুন →' },
-      { srv: 'fb-ads', img: 'images/banner-2.jpg', cta: 'অর্ডার করুন →' },
-      { srv: 'google-ads', img: 'images/banner-3.jpg', cta: 'অর্ডার করুন →' }
+      { srv: 'fb-ads', img: 'images/banner-1.jpg', cta: 'Order Now →' },
+      { srv: 'landing-page', img: 'images/banner-2.jpg', cta: 'Order Now →' },
+      { srv: 'google-ads', img: 'images/banner-3.jpg', cta: 'Order Now →' }
     ];
 
     const SERVICES = [
@@ -2208,6 +2249,7 @@
       state.slide = (idx + SLIDES.length) % SLIDES.length;
       const s = SLIDES[state.slide];
       const img = document.getElementById('heroBgImg');
+      const badge = document.getElementById('heroCtaBadge');
       if (img) {
         img.style.opacity = '0';
         setTimeout(() => {
@@ -2215,6 +2257,7 @@
           img.style.opacity = '1';
         }, 180);
       }
+      if (badge) badge.textContent = s.cta || 'Order Now →';
       document.querySelectorAll('#heroDots .hero-dot').forEach((d, i) => {
         d.classList.toggle('active', i === state.slide);
       });
