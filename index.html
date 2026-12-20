@@ -558,9 +558,11 @@
 
     /* VIDEO SHOWCASE GRID */
     .video-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
     }
 
     .video-card {
