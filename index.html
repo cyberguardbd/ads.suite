@@ -9,43 +9,93 @@
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f9f6;
+      --bg: #f4f6f8;
       --surface: #ffffff;
-      --surface-soft: #f0f6f3;
-      --primary: #0046B8;
-      --primary-dark: #00338a;
-      --secondary: #00B14F;
-      --secondary-dark: #008c3e;
-      --accent: #f97316;
-      --accent-dark: #ea580c;
+      --surface-soft: #eef2f6;
+      --primary: #006a4e;
+      --primary-dark: #004d38;
+      --accent: #d62828;
+      --accent-dark: #b91c1c;
+      --gold: #d97706;
       --text: #0f172a;
       --muted: #475569;
-      --border: #d9e8e0;
-      --border-blue: #dbeafe;
-      --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
-      --radius: 14px;
-      --btn-radius: 10px;
+      --border: #cbd5e1;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --radius: 10px;
+      --btn-radius: 7px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    /* OFFICIAL PORTAL KEYFRAME ANIMATIONS */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
+
+    @keyframes modalZoomIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes officialPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(214, 40, 40, 0.45); }
+      50% { box-shadow: 0 0 0 7px rgba(214, 40, 40, 0); }
+    }
+
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 6px 20px rgba(0, 106, 78, 0.42), 0 0 0 0 rgba(37, 211, 102, 0.45); }
+      50% { box-shadow: 0 6px 20px rgba(0, 106, 78, 0.42), 0 0 0 10px rgba(37, 211, 102, 0); }
+    }
+
+    @keyframes noticeShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes offerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes reviewsScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes boostGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
-      background: linear-gradient(180deg, #effaf4 0%, #f4f9f6 45%, #f8fafc 100%);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 24px;
+      padding-bottom: 28px;
       -webkit-tap-highlight-color: transparent;
       min-height: 100vh;
     }
 
-    /* TOP MOVING OFFER BAR (Matches video section dark color) */
+    /* 1. TOP MOVING DARK OFFER BAR */
     .offer-bar {
-      background: linear-gradient(90deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      background: linear-gradient(90deg, #003828 0%, #004d38 50%, #003828 100%);
+      background-size: 200% 200%;
+      animation: noticeShimmer 10s ease infinite;
       color: #ffffff;
       font-size: 0.78rem;
       font-weight: 600;
@@ -53,8 +103,8 @@
       overflow: hidden;
       white-space: nowrap;
       position: relative;
-      z-index: 60;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 70;
+      border-bottom: 3px solid var(--accent);
     }
 
     .offer-track {
@@ -63,28 +113,21 @@
       animation: offerScroll 24s linear infinite;
     }
 
-    .offer-bar:hover .offer-track {
-      animation-play-state: paused;
-    }
-
-    @keyframes offerScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-100%); }
-    }
+    .offer-bar:hover .offer-track { animation-play-state: paused; }
 
     .offer-code {
-      background: rgba(249, 115, 22, 0.25);
-      border: 1px solid rgba(249, 115, 22, 0.65);
+      background: var(--accent);
+      border: 1px solid rgba(255, 255, 255, 0.55);
       padding: 1px 8px;
-      border-radius: 999px;
+      border-radius: 4px;
       font-weight: 800;
       margin: 0 4px;
       letter-spacing: 0.5px;
-      color: #fdba74;
+      color: #ffffff;
     }
 
     .app-container {
-      max-width: 1020px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 12px 12px 0;
       display: flex;
@@ -92,12 +135,11 @@
       gap: 14px;
     }
 
-    /* UNIFIED BUTTON STYLE + ORANGE CLICK FEEDBACK */
-    button, .btn, .nav-btn, .contact-action-btn {
+    button, .btn, .contact-action-btn {
       font-family: inherit;
       border-radius: var(--btn-radius);
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.18s ease, box-shadow 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease, color 0.18s ease, border-color 0.18s ease;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
@@ -109,213 +151,145 @@
       text-decoration: none;
     }
 
-    button:active, .btn:active, .nav-btn:active, .contact-action-btn:active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark)) !important;
-      color: #ffffff !important;
-      border-color: var(--accent-dark) !important;
+    button:active, .btn:active, .contact-action-btn:active {
       transform: scale(0.97);
     }
 
-    /* [LOGO SLOT 1 — HEADER LOGO]: GitHub-এ images/logo.png নামে আপলোড করুন */
+    /* 2. OFFICIAL HEADER */
+    .top-header {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 10px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      animation: fadeInUp 0.45s ease both;
+    }
+
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
     .logo-box {
       width: 44px;
       height: 44px;
-      border-radius: 11px;
-      background: #ffffff;
-      border: 1px solid var(--border-blue);
+      border-radius: 10px;
+      background: linear-gradient(135deg, #004d38 0%, #006a4e 100%);
+      border: 2px solid var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(0, 70, 184, 0.08);
+      box-shadow: 0 4px 12px rgba(0, 77, 56, 0.24);
     }
 
-    .logo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
+    .logo-box img { width: 100%; height: 100%; object-fit: contain; }
 
-    .nav-btn {
-      padding: 6px 10px;
-      font-size: 0.75rem;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
+    .brand-text-wrap { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-name-text { font-size: 1.18rem; font-weight: 800; color: var(--primary-dark); letter-spacing: 0.4px; }
+    .brand-tagline { font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+
+    .header-track-btn {
+      background: #f0fdf4;
+      color: var(--primary-dark);
+      border: 1.5px solid var(--primary);
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .nav-btn.active {
+    .header-track-btn::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: officialPulse 1.8s infinite;
+    }
+
+    .header-track-btn:hover {
       background: var(--primary);
       color: #ffffff;
-      border-color: var(--primary);
     }
 
-    .nav-btn.order-cta {
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #ffffff;
-      border-color: var(--accent-dark);
-      box-shadow: 0 3px 10px rgba(249, 115, 22, 0.25);
-      font-weight: 700;
+    /* 3. SOLID OFFICIAL GREEN HORIZONTAL NAV BAR */
+    .green-navbar {
+      background: linear-gradient(90deg, #004d38 0%, #006a4e 50%, #004d38 100%);
+      border-radius: 8px;
+      border-bottom: 3px solid var(--accent);
+      padding: 6px 10px;
+      box-shadow: 0 6px 16px rgba(0, 77, 56, 0.2);
+      position: sticky;
+      top: 6px;
+      z-index: 60;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
     }
 
-    .header-left-group {
+    .green-navbar::-webkit-scrollbar { display: none; }
+
+    .green-nav-list {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-width: 0;
+      justify-content: center;
+      gap: 6px;
+      min-width: max-content;
+      margin: 0 auto;
     }
 
-    .header-order-btn {
-      padding: 6px 12px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #ffffff;
-      border: none;
-      box-shadow: 0 3px 10px rgba(249, 115, 22, 0.25);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .header-order-btn:hover {
-      background: linear-gradient(135deg, #ea580c, #c2410c);
-      transform: translateY(-1px);
-    }
-
-    /* HOVER MEGA MENU FOR SERVICE & ORDER */
-    .nav-dropdown-wrap {
-      position: relative;
-    }
-
-    .mega-menu {
-      position: absolute;
-      top: calc(100% + 8px);
-      left: 50%;
-      transform: translateX(-50%);
-      width: 520px;
-      max-width: 92vw;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
-      display: none;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      z-index: 120;
-    }
-
-    .mega-menu.open-click {
-      display: grid;
-    }
-
-    @media (hover: hover) {
-      .nav-dropdown-wrap:hover .mega-menu,
-      .nav-dropdown-wrap:focus-within .mega-menu {
-        display: grid;
-        animation: popOutMenu 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-      }
-      .all-srv-card:hover {
-        transform: translateY(-3px) scale(1.015);
-        border-color: var(--secondary);
-        box-shadow: 0 10px 24px rgba(0, 177, 79, 0.14);
-      }
-    }
-
-    @keyframes popOutMenu {
-      0% {
-        opacity: 0;
-        transform: translateX(-50%) translateY(6px) scale(0.96);
-      }
-      100% {
-        opacity: 1;
-        transform: translateX(-50%) translateY(0) scale(1);
-      }
-    }
-
-    .mega-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: #f8fbf9;
+    .g-nav-btn {
+      background: transparent;
       border: 1px solid transparent;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.15s ease;
+      color: rgba(255, 255, 255, 0.94);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
     }
 
-    .mega-item:hover {
-      background: #ecfdf5;
-      border-color: #a7f3d0;
+    .g-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
     }
 
-    .mega-item-title {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.2;
-    }
-
-    .mega-item-price {
-      font-size: 0.69rem;
-      color: var(--secondary-dark);
+    .g-nav-btn.active {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.38);
+      color: #ffffff;
       font-weight: 700;
     }
 
-    /* RESPONSIVE IMAGE HERO BANNER (3:1 Aspect Ratio for all devices) */
+    /* 4. 3:1 HERO BANNER SLIDER */
     .hero-banner {
       position: relative;
       width: 100%;
       aspect-ratio: 3 / 1;
-      border-radius: 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
       overflow: hidden;
-      background: linear-gradient(125deg, #00338a, #0046B8, #0284c7, #00B14F);
+      background: linear-gradient(125deg, #003828, #006a4e, #004d38, #0f172a);
       background-size: 260% 260%;
-      animation: gradientMove 10s ease infinite;
-      box-shadow: 0 10px 28px rgba(0, 70, 184, 0.18);
+      animation: gradientMove 10s ease infinite, fadeInUp 0.5s ease both;
+      box-shadow: 0 10px 24px rgba(0, 77, 56, 0.2);
       display: flex;
       align-items: center;
       justify-content: flex-start;
-      padding: 16px 24px;
+      padding: 18px 28px;
       cursor: pointer;
-    }
-
-    .hero-cta-badge {
-      position: absolute;
-      left: 5%;
-      bottom: 14%;
-      z-index: 4;
-      background: linear-gradient(135deg, #f97316, #ea580c);
-      color: #ffffff;
-      border: 1.5px solid rgba(255, 255, 255, 0.7);
-      border-radius: 10px;
-      padding: 9px 20px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      box-shadow: 0 6px 20px rgba(249, 115, 22, 0.45);
-      backdrop-filter: blur(6px);
-      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
-    }
-
-    .hero-banner:hover .hero-cta-badge,
-    .hero-cta-badge:hover {
-      background: linear-gradient(135deg, #0d9488, #047857);
-      transform: translateY(-2px) scale(1.04);
-      box-shadow: 0 8px 24px rgba(13, 148, 136, 0.42);
-    }
-
-    .hero-banner:hover .hero-cta-badge,
-    .hero-cta-badge:hover {
-      background: linear-gradient(135deg, #0d9488, #047857);
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 8px 22px rgba(13, 148, 136, 0.38);
     }
 
     .hero-bg-img {
@@ -325,21 +299,35 @@
       height: 100%;
       object-fit: cover;
       z-index: 0;
-      transition: opacity 0.6s ease, transform 6s ease;
+      transition: opacity 0.6s ease;
     }
 
     .hero-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(15, 23, 42, 0.42) 0%, rgba(15, 23, 42, 0.15) 55%, rgba(15, 23, 42, 0.05) 100%);
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.55) 0%, rgba(15, 23, 42, 0.18) 55%, rgba(15, 23, 42, 0.05) 100%);
       z-index: 1;
       pointer-events: none;
     }
 
-    @keyframes gradientMove {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    .hero-cta-badge {
+      position: absolute;
+      left: 5%;
+      bottom: 14%;
+      z-index: 4;
+      background: var(--accent);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.8);
+      border-radius: 6px;
+      padding: 9px 22px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(214, 40, 40, 0.38);
+    }
+
+    .hero-cta-badge:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
     }
 
     .hero-arrow {
@@ -349,20 +337,16 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: rgba(15, 23, 42, 0.45);
+      background: rgba(15, 23, 42, 0.5);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.35);
       z-index: 4;
       font-size: 1.15rem;
-      line-height: 1;
       padding: 0;
       backdrop-filter: blur(4px);
     }
 
-    .hero-arrow:hover {
-      background: rgba(15, 23, 42, 0.72);
-    }
-
+    .hero-arrow:hover { background: rgba(15, 23, 42, 0.78); }
     .hero-arrow.prev { left: 10px; }
     .hero-arrow.next { right: 10px; }
 
@@ -385,87 +369,57 @@
       transition: width 0.2s ease, background 0.2s ease;
     }
 
-    .hero-dot.active {
-      width: 24px;
-      border-radius: 999px;
-      background: #ffffff;
-    }
+    .hero-dot.active { width: 24px; border-radius: 999px; background: #ffffff; }
 
-    /* SECTION PANELS — DISTINCT SOFT PREMIUM BACKGROUND COLORS */
+    /* OFFICIAL PORTAL SECTION PANELS */
     .section-panel {
-      background: var(--surface);
+      background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px 16px;
-      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.05);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      animation: fadeInUp 0.55s ease both;
     }
 
-    .section-services {
-      background: linear-gradient(180deg, #eff6ff 0%, #f8fbff 100%);
-      border-color: #bfdbfe;
-    }
-
+    .section-services { background: #f8fafc; }
     .section-videos {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      border-color: #334155;
+      background: linear-gradient(135deg, #0f172a 0%, #004d38 100%);
+      border-top: 3px solid var(--accent);
       color: #f8fafc;
     }
-
-    .section-videos .section-title {
-      color: #ffffff;
-    }
-
-    .section-videos .section-sub {
-      color: #cbd5e1;
-    }
-
-    .section-reviews {
-      background: linear-gradient(180deg, #ecfdf5 0%, #f6fef9 100%);
-      border-color: #a7f3d0;
-    }
-
-    .section-formula {
-      background: linear-gradient(180deg, #eef2ff 0%, #f8faff 100%);
-      border-color: #c7d2fe;
-    }
-
-    .section-faqs {
-      background: linear-gradient(180deg, #fff7ed 0%, #fffcfa 100%);
-      border-color: #fed7aa;
-    }
+    .section-videos .section-title { color: #ffffff; }
+    .section-videos .section-sub { color: #cbd5e1; }
+    .section-reviews { background: #f4f6f8; }
+    .section-formula { background: #ffffff; }
+    .section-faqs { background: #f8fafc; }
 
     .section-head {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
       text-align: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
     }
 
-    .section-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--text);
-    }
+    .section-title { font-size: 1.16rem; font-weight: 800; color: var(--primary-dark); }
+    .section-sub { font-size: 0.8rem; color: var(--muted); }
 
-    .section-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    /* SERVICES GRID */
+    /* 5. SERVICES GRID */
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 12px;
     }
 
     .srv-card {
       background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-top: 3px solid var(--primary);
+      border-radius: 8px;
       padding: 14px;
       display: flex;
       flex-direction: column;
@@ -474,153 +428,120 @@
       justify-content: space-between;
       gap: 10px;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .srv-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--secondary);
-      box-shadow: 0 6px 16px rgba(0, 177, 79, 0.1);
-    }
-
-    .srv-land-top {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      width: 100%;
-    }
-
-    .srv-header-line {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
+      transform: translateY(-4px);
+      border-top-color: var(--accent);
+      border-color: var(--primary);
+      box-shadow: 0 8px 20px rgba(0, 106, 78, 0.14);
     }
 
     .srv-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
-      flex-shrink: 0;
+      font-size: 1.25rem;
     }
 
-    .srv-name {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.25;
-      min-width: 0;
-      word-break: break-word;
-    }
-
+    .srv-name { font-size: 0.92rem; font-weight: 800; color: var(--text); }
     .srv-price {
       display: inline-block;
       background: #ecfdf5;
-      color: #047857;
+      color: var(--primary-dark);
       border: 1px solid #a7f3d0;
-      padding: 2px 9px;
+      padding: 2px 10px;
       border-radius: 999px;
       font-size: 0.74rem;
       font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
-      align-self: center;
     }
 
-    .srv-desc {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
+    .srv-desc { font-size: 0.78rem; color: var(--muted); }
 
     .srv-order-btn {
       width: 100%;
       padding: 8px 12px;
-      font-size: 0.8rem;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      font-size: 0.82rem;
+      background: var(--primary);
       color: #ffffff;
       border: none;
+      border-radius: 6px;
     }
 
-    /* Eye-safe Teal Hover for "গ্রহণ করুন →" button */
     .srv-order-btn:hover {
-      background: linear-gradient(135deg, #0d9488, #047857);
-      box-shadow: 0 5px 14px rgba(13, 148, 136, 0.28);
-      transform: translateY(-1px);
+      background: var(--accent);
+      box-shadow: 0 4px 12px rgba(214, 40, 40, 0.3);
     }
 
-    /* VIDEO SHOWCASE GRID */
+    /* 8. 3-COLUMN CLICKABLE VIDEO SHOWCASE */
     .video-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  width: 100%;
-}
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
     }
 
     .video-card {
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 10px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .video-frame-wrap {
+    .video-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .video-thumb {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #020617;
+      background: linear-gradient(135deg, #003828 0%, #0f172a 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    .video-frame-wrap iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .video-meta {
-      padding: 10px 12px;
-      text-align: center;
-    }
-
-    .video-title {
-      font-size: 0.84rem;
-      font-weight: 700;
       color: #ffffff;
-      margin-bottom: 2px;
     }
 
-    .video-sub {
-      font-size: 0.72rem;
-      color: #cbd5e1;
-    }
-
-    /* SINGLE-LINE MINI SEARCH ENGINE */
-    .mini-search-wrap {
-      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-      border: 1px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 10px 12px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-    }
-
-    .mini-search-bar {
+    .play-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid #ffffff;
       display: flex;
-      gap: 8px;
       align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      padding-left: 4px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.18s ease;
     }
+
+    .video-card:hover .play-circle { transform: scale(1.1); }
+    .video-meta { padding: 12px; text-align: center; }
+    .video-title { font-size: 0.86rem; font-weight: 700; color: #ffffff; margin-bottom: 2px; }
+    .video-sub { font-size: 0.72rem; color: #cbd5e1; }
+
+    /* 9. MINI SEARCH BAR */
+    .mini-search-wrap {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .mini-search-bar { display: flex; gap: 8px; align-items: center; }
 
     .mini-search-input {
       flex: 1;
@@ -630,13 +551,9 @@
       font-size: 0.84rem;
       font-family: inherit;
       outline: none;
-      background: #ffffff;
     }
 
-    .mini-search-input:focus {
-      border-color: var(--primary);
-      background: #ffffff;
-    }
+    .mini-search-input:focus { border-color: var(--primary); }
 
     .mini-search-btn {
       padding: 9px 16px;
@@ -646,6 +563,8 @@
       font-size: 0.82rem;
       white-space: nowrap;
     }
+
+    .mini-search-btn:hover { background: var(--accent); }
 
     .mini-search-results {
       margin-top: 10px;
@@ -657,9 +576,9 @@
     }
 
     .search-result-item {
-      background: #ffffff;
+      background: #f8fafc;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 8px;
       padding: 9px 12px;
       display: flex;
       align-items: center;
@@ -668,237 +587,284 @@
       flex-wrap: wrap;
     }
 
-    .search-res-title {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--text);
-    }
+    .search-res-title { font-size: 0.84rem; font-weight: 700; color: var(--text); }
+    .search-res-sub { font-size: 0.75rem; color: var(--muted); }
 
-    .search-res-sub {
-      font-size: 0.75rem;
-      color: var(--muted);
-    }
-
-    /* CUSTOMER REVIEWS — AUTO-SLIDING MARQUEE */
-    .reviews-marquee-wrap {
-      overflow: hidden;
-      width: 100%;
-      position: relative;
-      padding: 4px 0 8px;
-    }
-
-    .reviews-track {
-      display: flex;
-      gap: 12px;
-      width: max-content;
-      animation: reviewsScroll 32s linear infinite;
-    }
-
-    .reviews-marquee-wrap:hover .reviews-track,
-    .reviews-marquee-wrap:active .reviews-track {
-      animation-play-state: paused;
-    }
-
-    @keyframes reviewsScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
+    /* 10. REVIEWS MARQUEE */
+    .reviews-marquee-wrap { overflow: hidden; width: 100%; padding: 4px 0 8px; }
+    .reviews-track { display: flex; gap: 12px; width: max-content; animation: reviewsScroll 32s linear infinite; }
+    .reviews-marquee-wrap:hover .reviews-track { animation-play-state: paused; }
 
     .review-card {
       background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-top: 3px solid var(--primary);
+      border-radius: 8px;
       padding: 14px;
       width: 260px;
       flex-shrink: 0;
+      text-align: center;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
       gap: 6px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
-    .review-stars {
-      color: #f59e0b;
-      font-size: 0.88rem;
-      letter-spacing: 1px;
-    }
+    .review-stars { color: #d97706; font-size: 0.9rem; letter-spacing: 1px; }
+    .review-text { font-size: 0.8rem; color: var(--text); }
+    .review-author { font-size: 0.74rem; font-weight: 700; color: var(--primary-dark); margin-top: auto; }
 
-    .review-text {
-      font-size: 0.8rem;
-      color: var(--text);
-    }
-
-    .review-author {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-top: auto;
-    }
-
-    /* WINNING FORMULA — CENTERED 3 COLUMNS */
-    .formula-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
+    /* 11. WINNING FORMULA */
+    .formula-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 
     .formula-card {
-      background: #ffffff;
+      background: #f8fafc;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      border-top: 3px solid var(--primary);
+      border-radius: 8px;
+      padding: 16px 14px;
+      text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
       gap: 6px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-top-color 0.2s ease;
+    }
+
+    .formula-card:hover {
+      transform: translateY(-4px);
+      border-top-color: var(--accent);
+      background: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 106, 78, 0.12);
     }
 
     .formula-step {
       font-size: 0.72rem;
       font-weight: 800;
-      color: var(--secondary-dark);
-      background: #ecfdf5;
-      border: 1px solid #bbf7d0;
-      display: inline-block;
-      padding: 2px 10px;
-      border-radius: 999px;
-      width: fit-content;
+      padding: 3px 12px;
+      border-radius: 4px;
+      background: var(--primary);
+      color: #ffffff;
+      letter-spacing: 0.4px;
     }
 
-    .formula-title {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
+    .formula-card:nth-child(2) .formula-step { background: var(--primary-dark); }
+    .formula-card:nth-child(3) .formula-step { background: var(--accent); }
+    .formula-title { font-size: 0.92rem; font-weight: 800; color: var(--primary-dark); }
+    .formula-desc { font-size: 0.78rem; color: var(--muted); }
 
-    .formula-desc {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    /* BOOST METHODS BOX — CENTERED */
+    /* 12. ANIMATED FACEBOOK PAGE BOOST BANNER */
     .boost-banner-box {
-      background: linear-gradient(120deg, #effaf4 0%, #f0f6ff 100%);
-      border: 1px solid #bfdbfe;
-      border-radius: 14px;
-      padding: 18px 16px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(120deg, #004d38 0%, #006a4e 35%, #b91c1c 70%, #d97706 100%);
+      background-size: 260% 260%;
+      animation: boostGradient 10s ease infinite;
+      border: 1px solid var(--primary-dark);
+      border-bottom: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 24px 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      justify-content: center;
       gap: 12px;
+      color: #ffffff;
     }
 
-    .method-chips {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+    .boost-float-badge {
+      display: inline-flex;
+      align-items: center;
       gap: 6px;
-      margin-top: 8px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 4px;
+      animation: floatBadge 3s ease-in-out infinite;
     }
+
+    .method-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 
     .method-chip {
+      padding: 5px 14px;
+      border-radius: 4px;
+      font-size: 0.76rem;
+      font-weight: 800;
       background: #ffffff;
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text);
+      color: var(--primary-dark);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
-    /* FAQS ACCORDION */
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .method-chip:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25); }
+    .method-chip.bkash { color: #be185d; }
+    .method-chip.nagad { color: #c2410c; }
+    .method-chip.bank { color: #004d38; }
+    .method-chip.later { color: #006a4e; }
 
+    /* 13. FAQS ACCORDION */
     .faq-item {
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid var(--primary);
+      border-radius: 6px;
       background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
+      margin-bottom: 8px;
     }
+
+    .faq-item.open { border-left-color: var(--accent); }
 
     .faq-q {
       width: 100%;
       padding: 12px 14px;
       background: transparent;
       border: none;
-      border-radius: 0;
       justify-content: space-between;
       text-align: left;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--text);
-    }
-
-    .faq-q:active {
-      background: #fff7ed !important;
-      color: var(--accent-dark) !important;
-      transform: none;
     }
 
     .faq-a {
       display: none;
       padding: 0 14px 12px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      line-height: 1.55;
+      line-height: 1.6;
+      animation: fadeInUp 0.25s ease both;
     }
 
-    .faq-item.open .faq-a {
-      display: block;
+    .faq-item.open .faq-a { display: block; }
+    .faq-arrow { transition: transform 0.2s ease; font-size: 0.78rem; color: var(--primary); }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); color: var(--accent); }
+
+    /* 14. CONSULTATION & OFFICE MAP SECTION */
+    .consult-section {
+      background: #eef2f6;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
     }
 
-    .faq-item.open .faq-arrow {
-      transform: rotate(180deg);
+    .consult-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
     }
 
-    .faq-arrow {
-      transition: transform 0.2s ease;
-      font-size: 0.78rem;
-      color: var(--primary);
+    .consult-title { font-size: 1.2rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 4px; }
+    .consult-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
+    .consult-form { display: flex; flex-direction: column; gap: 10px; }
+
+    .consult-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 10px 22px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border-radius: 6px;
+      width: fit-content;
     }
+
+    .consult-btn:hover { background: var(--accent); }
+
+    .office-info { font-size: 0.85rem; color: #1e293b; line-height: 1.65; margin-bottom: 12px; }
+
+    .office-map-wrap {
+      width: 100%;
+      height: 220px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: #e2e8f0;
+    }
+
+    .office-map-wrap iframe { width: 100%; height: 100%; border: 0; }
+
+    /* 15. 4-COLUMN FOOTER */
+    .footer-columns-wrap {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .footer-4-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1.2fr;
+      gap: 20px;
+    }
+
+    .footer-col-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      padding-bottom: 5px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .footer-links button, .footer-links a {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      justify-content: flex-start;
+    }
+    .footer-links button:hover, .footer-links a:hover { color: var(--primary-dark); }
+
+    .social-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .social-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+    .social-icon-btn:hover { background: var(--primary); color: #ffffff; }
 
     .site-footer {
-      background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
-      border: 1px solid #bae6fd;
-      border-radius: 14px;
-      padding: 14px;
+      background: linear-gradient(90deg, #004d38 0%, #006a4e 50%, #004d38 100%);
+      border-top: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 16px;
       text-align: center;
+      color: #ffffff;
     }
 
-    .footer-brand {
-      font-weight: 800;
-      color: var(--primary);
-      font-size: 0.98rem;
-    }
+    .footer-brand { font-weight: 800; font-size: 1.02rem; letter-spacing: 0.5px; }
+    .footer-copy { font-size: 0.76rem; color: #e2e8f0; margin-top: 2px; }
 
-    .footer-copy {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* FLOATING WHATSAPP */
+    /* 19. FLOATING WHATSAPP */
     .wa-float {
       position: fixed;
       right: 16px;
       bottom: 16px;
-      width: 48px;
-      height: 48px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
-      background: #25D366;
+      background: #006a4e;
       color: #ffffff;
-      border: none;
-      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.38);
+      border: 2px solid #ffffff;
+      animation: waPulse 2.4s infinite;
       z-index: 90;
       display: flex;
       align-items: center;
@@ -906,34 +872,32 @@
       text-decoration: none;
     }
 
-    /* TOAST MESSAGE BOX */
+    /* TOAST */
     .toast-box {
       position: fixed;
-      bottom: 76px;
+      bottom: 78px;
       left: 50%;
       transform: translateX(-50%);
       background: #0f172a;
       color: #ffffff;
       padding: 10px 18px;
-      border-radius: 10px;
+      border-radius: 8px;
       font-size: 0.82rem;
       font-weight: 600;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
       z-index: 500;
       display: none;
       max-width: 90vw;
       text-align: center;
     }
 
-    .toast-box.show {
-      display: block;
-    }
+    .toast-box.show { display: block; }
 
-    /* MODAL */
+    /* MODALS */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.58);
+      background: rgba(15, 23, 42, 0.62);
       backdrop-filter: blur(4px);
       display: none;
       align-items: center;
@@ -942,105 +906,76 @@
       z-index: 200;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-card {
       background: #ffffff;
-      border-radius: 16px;
+      border-radius: 10px;
+      border-top: 4px solid var(--primary);
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       max-height: 92vh;
       overflow-y: auto;
-      padding: 18px;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      padding: 20px;
+      box-shadow: 0 24px 56px rgba(15, 23, 42, 0.3);
       border: 1px solid var(--border);
+      animation: modalZoomIn 0.25s ease both;
     }
 
-    .modal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .modal-title { font-size: 1.04rem; font-weight: 800; color: var(--primary-dark); }
+    .modal-close { width: 34px; height: 34px; padding: 0; background: var(--surface-soft); font-size: 1rem; }
+
+    .primary-cta {
+      width: 100%;
+      padding: 11px 16px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border-radius: 6px;
     }
 
-    .modal-title {
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
+    .primary-cta:hover { background: var(--accent); }
 
-    .modal-close {
-      width: 34px;
-      height: 34px;
-      padding: 0;
-      background: var(--surface-soft);
-      font-size: 1rem;
-    }
-
-    /* TIER TABS */
-    .tier-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    /* TIER TABS & ORDER MODAL */
+    .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
 
     .tier-tab {
-      padding: 10px 6px;
+      padding: 11px 6px;
       flex-direction: column;
       gap: 2px;
-      background: #f8fbf9;
+      background: #f8fafc;
       border: 1.5px solid var(--border);
+      border-radius: 8px;
     }
 
     .tier-tab.selected {
       border-color: var(--accent);
-      background: #fff7ed;
+      background: #fef2f2;
       color: var(--accent-dark);
+      box-shadow: 0 4px 12px rgba(214, 40, 40, 0.16);
     }
 
-    .tier-name {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-
-    .tier-price {
-      font-size: 0.92rem;
-      font-weight: 800;
-    }
+    .tier-name { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; }
+    .tier-price { font-size: 0.94rem; font-weight: 800; }
 
     .deliverables-box {
-      background: #f8fbf9;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
       padding: 12px;
       margin-bottom: 12px;
     }
 
-    .deliv-head {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--secondary-dark);
-      margin-bottom: 6px;
-    }
-
-    .deliv-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-size: 0.8rem;
-      color: var(--text);
-    }
+    .deliv-head { font-size: 0.8rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 6px; }
+    .deliv-list { list-style: none; display: flex; flex-direction: column; gap: 5px; font-size: 0.8rem; color: var(--text); }
 
     .dollar-box {
-      background: #f0f6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
       padding: 12px;
       margin-bottom: 12px;
     }
@@ -1053,13 +988,13 @@
       margin-bottom: 8px;
       font-size: 0.8rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--primary-dark);
     }
 
     .rate-badge {
       background: #ecfdf5;
-      color: #047857;
-      border: 1px solid #bbf7d0;
+      color: var(--primary-dark);
+      border: 1px solid #a7f3d0;
       padding: 2px 8px;
       border-radius: 999px;
       font-size: 0.72rem;
@@ -1067,31 +1002,25 @@
       white-space: nowrap;
     }
 
-    .dollar-inputs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .dollar-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     .field-input, .field-textarea {
       width: 100%;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 6px;
       padding: 9px 11px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-family: inherit;
       outline: none;
       background: #ffffff;
     }
 
-    .field-input:focus, .field-textarea:focus {
-      border-color: var(--primary);
-    }
+    .field-input:focus, .field-textarea:focus { border-color: var(--primary); }
 
     .bdt-preview {
       background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 6px;
       padding: 8px 11px;
       display: flex;
       flex-direction: column;
@@ -1102,40 +1031,22 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--surface-soft);
+      background: #eef2f6;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 8px;
       padding: 10px 14px;
       margin-bottom: 12px;
       font-weight: 800;
     }
 
-    .total-amount {
-      color: var(--primary);
-      font-size: 1.08rem;
-    }
+    .total-amount { color: var(--primary-dark); font-size: 1.1rem; }
 
-    .primary-cta {
-      width: 100%;
-      padding: 11px 16px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #ffffff;
-      border: none;
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    .pay-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 10px 0;
-    }
+    .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
 
     .pay-card {
       padding: 10px;
       border: 1.5px solid var(--border);
-      border-radius: 12px;
+      border-radius: 8px;
       background: #ffffff;
       display: flex;
       flex-direction: column;
@@ -1144,137 +1055,12 @@
       cursor: pointer;
     }
 
-    .pay-card.selected {
-      border-color: var(--primary);
-      background: #f0f6ff;
-    }
-
-    .pay-logo-slot {
-      height: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.9rem;
-    }
-
-    .pay-logo-slot img {
-      max-height: 28px;
-      object-fit: contain;
-    }
-
-    /* HEADER — ONLY LOGO, NAME, ORDER BUTTON & THREE-LINE (☰) SIDEBAR TOGGLE */
-    .top-header {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.97) 0%, rgba(240, 249, 255, 0.96) 55%, rgba(236, 253, 245, 0.96) 100%);
-      border: 1.5px solid #bfdbfe;
-      border-radius: 18px;
-      padding: 10px 18px;
-      box-shadow: 0 10px 28px rgba(0, 70, 184, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(10px);
-      display: flex;
-      flex-direction: row;
-      flex-wrap: nowrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      position: relative;
-      z-index: 50;
-    }
-
-    .brand-identity {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      user-select: none;
-      flex-shrink: 0;
-    }
-
-    .brand-name-text {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--primary);
-      letter-spacing: 0.5px;
-      white-space: nowrap;
-    }
-
-    .sidebar-toggle-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #ffffff;
-      border: none;
-      box-shadow: 0 4px 12px rgba(0, 70, 184, 0.22);
-      flex-shrink: 0;
-      padding: 0;
-    }
-
-    /* SLIDE-OUT SIDEBAR DRAWER */
-    .sidebar-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(3px);
-      z-index: 290;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-
-    .sidebar-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .sidebar-drawer {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: 280px;
-      max-width: 82vw;
-      height: 100vh;
-      background: #ffffff;
-      box-shadow: -10px 0 30px rgba(15, 23, 42, 0.16);
-      z-index: 300;
-      padding: 18px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      transform: translateX(100%);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .sidebar-drawer.open {
-      transform: translateX(0);
-    }
-
-    .sidebar-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 4px;
-    }
-
-    .sidebar-nav-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .sidebar-nav-list .nav-btn {
-      width: 100%;
-      justify-content: flex-start;
-      padding: 11px 14px;
-      font-size: 0.9rem;
-    }
+    .pay-card.selected { border-color: var(--primary); background: #f0fdf4; }
 
     .pay-num-box {
-      background: #f0f6ff;
+      background: #f0fdf4;
       border: 1.5px dashed var(--primary);
-      border-radius: 12px;
+      border-radius: 8px;
       padding: 10px 12px;
       display: flex;
       align-items: center;
@@ -1284,31 +1070,26 @@
     }
 
     .contact-action-btn {
-      width: 104px;
+      width: 108px;
       height: 36px;
-      background: var(--secondary);
+      background: var(--primary);
       color: #ffffff;
       border: none;
       font-size: 0.8rem;
       flex-shrink: 0;
     }
 
-    .all-srv-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-    }
-
+    .all-srv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .all-srv-card {
-      background: #f8fbf9;
+      background: #f8fafc;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-top: 3px solid var(--primary);
+      border-radius: 8px;
       padding: 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
 
     .all-srv-works {
@@ -1320,77 +1101,24 @@
       color: var(--muted);
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 8px;
+      border-radius: 6px;
       padding: 7px 8px;
     }
 
-    .admin-stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .sub-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .sub-tab-btn { flex: 1; padding: 8px; font-size: 0.8rem; background: #eef2f6; border: 1px solid var(--border); }
+    .sub-tab-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
 
-    .stat-card {
-      background: #f8fbf9;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-    }
+    .form-group { margin-bottom: 10px; }
+    .form-label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 4px; color: var(--text); }
 
-    .stat-label {
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
-    .stat-val {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .form-group {
-      margin-bottom: 10px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-      color: var(--text);
-    }
-
-    /* VERIFY & TRACK TABS */
-    .sub-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .sub-tab-btn {
-      flex: 1;
-      padding: 8px;
-      font-size: 0.8rem;
-      background: #f0f6f3;
-      border: 1px solid var(--border);
-    }
-
-    .sub-tab-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
+    .admin-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-card { background: #f8fafc; border: 1px solid var(--border); border-top: 3px solid var(--primary); border-radius: 8px; padding: 10px; }
+    .stat-label { font-size: 0.72rem; color: var(--muted); }
+    .stat-val { font-size: 1rem; font-weight: 800; color: var(--primary-dark); }
 
     /* A4 INVOICE */
-    .invoice-sheet {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 16px;
-      font-size: 0.84rem;
-    }
-
+    .invoice-sheet { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; font-size: 0.84rem; }
     .inv-head {
       display: flex;
       justify-content: space-between;
@@ -1399,100 +1127,37 @@
       padding-bottom: 10px;
       margin-bottom: 12px;
     }
+    .inv-table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+    .inv-table th, .inv-table td { border: 1px solid #e2e8f0; padding: 7px 9px; text-align: left; }
+    .inv-table th { background: #f1f5f9; font-size: 0.78rem; }
 
-    .inv-table {
+    /* LIGHTBOX VIDEO MODAL */
+    .lightbox-frame-wrap {
+      position: relative;
       width: 100%;
-      border-collapse: collapse;
-      margin: 10px 0;
+      aspect-ratio: 16 / 9;
+      background: #020617;
+      border-radius: 8px;
+      overflow: hidden;
     }
+    .lightbox-frame-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
-    .inv-table th, .inv-table td {
-      border: 1px solid #e2e8f0;
-      padding: 7px 9px;
-      text-align: left;
-    }
-
-    .inv-table th {
-      background: #f1f5f9;
-      font-size: 0.78rem;
-    }
-
-    .view-section { display: none; }
-    .view-section.active { display: block; }
-
-    /* DESKTOP & LAPTOP — ডিভাইস অনুযায়ী বড় হেডার */
-    @media (min-width: 769px) {
-      .app-container {
-        max-width: 1140px;
-      }
-      .top-header {
-        padding: 12px 28px;
-        justify-content: space-between;
-      }
-      .logo-box {
-        width: 52px;
-        height: 52px;
-        border-radius: 13px;
-      }
-      .brand-name-text {
-        font-size: 1.25rem;
-      }
-      .header-order-btn {
-        padding: 8px 16px;
-        font-size: 0.86rem;
-      }
-    }
-
+    /* RESPONSIVE */
     @media (max-width: 820px) {
-      .all-srv-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .video-grid {
-        grid-template-columns: 1fr;
-      }
-      .formula-grid {
-        grid-template-columns: 1fr;
-      }
+      .all-srv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .video-grid { grid-template-columns: 1fr; }
+      .formula-grid { grid-template-columns: 1fr; }
+      .consult-grid { grid-template-columns: 1fr; }
+      .footer-4-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
-    @media (max-width: 680px) {
-      .top-header {
-        flex-direction: row;
-        flex-wrap: nowrap;
-        align-items: center;
-        justify-content: space-between;
-        padding: 8px 12px;
-        gap: 8px;
-      }
-      .logo-box {
-        width: 38px;
-        height: 38px;
-        border-radius: 9px;
-      }
-      .brand-name-text {
-        font-size: 0.98rem;
-      }
-      .header-order-btn {
-        padding: 6px 10px;
-        font-size: 0.72rem;
-      }
-      .hero-banner {
-        padding: 10px 14px;
-      }
-      .hero-cta-badge {
-        left: 4%;
-        bottom: 10%;
-        padding: 5px 12px;
-        font-size: 0.68rem;
-        border-radius: 7px;
-      }
+    @media (max-width: 640px) {
+      .green-nav-list { justify-content: flex-start; }
       .services-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
       .srv-card { padding: 10px; }
       .srv-name { font-size: 0.8rem; }
-      .all-srv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .mega-menu {
-        display: none !important;
-      }
+      .hero-cta-badge { left: 4%; bottom: 10%; padding: 6px 14px; font-size: 0.7rem; }
+      .footer-4-grid { grid-template-columns: 1fr; }
     }
 
     @media print {
@@ -1504,516 +1169,373 @@
   </style>
 </head>
 <body>
-  <!-- TOP MOVING OFFER BAR -->
+  <!-- 1. TOP MOVING DARK OFFER BAR -->
   <div class="offer-bar">
     <div class="offer-track">
-      🎁 প্রথম অর্ডারের পর পরবর্তী প্রতিটি অর্ডারে পাচ্ছেন <strong>১০% ছাড়!</strong> কুপন কোড: <span class="offer-code">ADS10</span> &nbsp;&nbsp; • &nbsp;&nbsp; ⚡ Facebook, Instagram ও Google Ads কাস্টম ডলার বুস্ট — স্বচ্ছ লাইভ রেট! &nbsp;&nbsp; • &nbsp;&nbsp; 🎁 প্রথম অর্ডার সম্পন্ন করা নম্বরে পরবর্তী অর্ডারে <span class="offer-code">ADS10</span> ব্যবহার করলেই ১০% ডিসকাউন্ট!
+      🎁 প্রথম অর্ডারের পর পরবর্তী প্রতিটি অর্ডারে পাচ্ছেন <strong>১০% ছাড়!</strong> কুপন কোড: <span class="offer-code">ADS10</span> &nbsp;&nbsp; • &nbsp;&nbsp; ⚡ Facebook, Instagram ও Google Ads কাস্টম ডলার বুস্ট — স্বচ্ছ লাইভ রেট! &nbsp;&nbsp; • &nbsp;&nbsp; 🎁 প্রথম অর্ডার সম্পন্ন করা নম্বরে পরবর্তী অর্ডারে <span class="offer-code">ADS10</span> ব্যবহার করলেই ১০% ডিসকাউন্ট!
     </div>
   </div>
 
   <div class="app-container">
-    <!-- HEADER -->
+    <!-- 2. OFFICIAL HEADER -->
     <header class="top-header">
-      <div class="header-left-group">
-        <div class="brand-identity" onclick="handleLogoTap()" title="ADS SUITE">
-          <!-- [LOGO SLOT 1 — HEADER LOGO]: GitHub রেপোতে images/logo.png নামে আপলোড করুন -->
-          <div class="logo-box">
-            <img src="images/logo.png" alt="ADS SUITE Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center;">
-              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M16 3L4 27H10.5L16 15.5L21.5 27H28L16 3Z" fill="#0046B8"/>
-                <path d="M11 22L16 12L21 22H11Z" fill="#00B14F"/>
-              </svg>
-            </div>
+      <div class="brand-identity" onclick="handleLogoTap()" title="ADS SUITE">
+        <div class="logo-box">
+          <img src="images/logo.png" alt="ADS SUITE Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center;">
+            <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16 3L4 27H10.5L16 15.5L21.5 27H28L16 3Z" fill="#ffffff"/>
+              <path d="M11 22L16 12L21 22H11Z" fill="#d62828"/>
+            </svg>
           </div>
+        </div>
+        <div class="brand-text-wrap">
           <span class="brand-name-text">ADS SUITE</span>
+          <span class="brand-tagline">Digital Growth &amp; Web Agency</span>
         </div>
       </div>
 
-      <button type="button" class="sidebar-toggle-btn" onclick="toggleSidebar(true)" aria-label="Menu" title="মেনু">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-          <line x1="4" y1="6" x2="20" y2="6"></line>
-          <line x1="4" y1="12" x2="20" y2="12"></line>
-          <line x1="4" y1="18" x2="20" y2="18"></line>
-        </svg>
-      </button>
+      <button type="button" class="header-track-btn" onclick="openVerifyPopup('inv')">Order Tracking</button>
     </header>
 
-    <!-- SIDEBAR DRAWER NAVIGATION -->
-    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar(false)"></div>
-    <aside class="sidebar-drawer" id="sidebarDrawer" aria-label="Sidebar Menu">
-      <div class="sidebar-head">
-        <span class="brand-name-text">ADS SUITE</span>
-        <button type="button" class="modal-close" onclick="toggleSidebar(false)">✕</button>
+    <!-- 3. SOLID OFFICIAL GREEN HORIZONTAL NAV BAR -->
+    <nav class="green-navbar" aria-label="Main Navigation">
+      <div class="green-nav-list">
+        <button type="button" class="g-nav-btn active" onclick="goHome(this)">🏠 Home</button>
+        <button type="button" class="g-nav-btn" onclick="openSimpleModal('aboutModal', this)">ℹ️ About</button>
+        <button type="button" class="g-nav-btn" onclick="openAllServicesModal(this)">💼 Services</button>
+        <button type="button" class="g-nav-btn" onclick="openVerifyPopup('inv', this)">🔎 Order Tracking</button>
+        <button type="button" class="g-nav-btn" onclick="openSimpleModal('galleryModal', this)">🖼️ Gallery</button>
+        <button type="button" class="g-nav-btn" onclick="openSimpleModal('contactModal', this)">🎧 Contact Us</button>
+        <button type="button" class="g-nav-btn" id="navLoginBtn" onclick="openLoginPopup('login', this)">🔐 Login</button>
       </div>
-      <nav class="sidebar-nav-list">
-        <button type="button" class="nav-btn active" data-view="home" onclick="switchView('home', this); toggleSidebar(false);">Home</button>
-        <button type="button" class="nav-btn" onclick="toggleSidebar(false); openAllServicesModal();">Service</button>
-        <button type="button" class="nav-btn" onclick="toggleSidebar(false); openVerifyPopup();">Verify & Track</button>
-        <button type="button" class="nav-btn" onclick="toggleSidebar(false); openLoginPopup('login');">Login</button>
-        <button type="button" class="nav-btn" onclick="toggleSidebar(false); openLoginPopup('register');">Registration</button>
-        <button type="button" class="nav-btn order-cta" style="justify-content:center;" onclick="toggleSidebar(false); openAllServicesModal();">অর্ডার করুন</button>
-        <button type="button" class="nav-btn" onclick="toggleSidebar(false); scrollToFaqs();">প্রশ্নোত্তর (FAQs)</button>
-      </nav>
-    </aside>
+    </nav>
 
-    <!-- QUICK VERIFY BAR (Above Banner) -->
+    <!-- 4. RESPONSIVE 3:1 HERO BANNER SLIDER -->
+    <section class="hero-banner" id="heroBanner" onclick="openServiceModal(SLIDES[state.slide].srv)" title="অর্ডার করতে ক্লিক করুন">
+      <img class="hero-bg-img" id="heroBgImg" src="images/banner-1.jpg" alt="ADS SUITE Banner" onerror="this.style.opacity='0'" />
+      <div class="hero-scrim"></div>
+      <button type="button" class="hero-arrow prev" onclick="event.stopPropagation(); setSlide(state.slide - 1); startBannerAutoPlay();" aria-label="Previous slide">‹</button>
+      <button type="button" class="hero-arrow next" onclick="event.stopPropagation(); setSlide(state.slide + 1); startBannerAutoPlay();" aria-label="Next slide">›</button>
+      <button type="button" class="hero-cta-badge" id="heroCtaBadge" onclick="event.stopPropagation(); openServiceModal(SLIDES[state.slide].srv);">Order Now →</button>
+      <div class="hero-dots" id="heroDots" onclick="event.stopPropagation();">
+        <span class="hero-dot active" onclick="setSlide(0); startBannerAutoPlay();"></span>
+        <span class="hero-dot" onclick="setSlide(1); startBannerAutoPlay();"></span>
+        <span class="hero-dot" onclick="setSlide(2); startBannerAutoPlay();"></span>
+      </div>
+    </section>
+
+    <!-- 5. 9 SERVICES GRID (NO live dollar rate badge in header) -->
+    <section class="section-panel section-services">
+      <div class="section-head">
+        <h2 class="section-title">আমাদের সার্ভিসসমূহ</h2>
+        <p class="section-sub">যেকোনো সার্ভিসে ক্লিক করে প্যাকেজ, কাস্টম ডলার বুস্ট ও কাজের তালিকা দেখুন</p>
+      </div>
+      <div class="services-grid" id="servicesGrid"></div>
+    </section>
+
+    <!-- 8. 3-COLUMN CLICKABLE VIDEO SHOWCASE -->
+    <section class="section-panel section-videos">
+      <div class="section-head" style="border-bottom-color:rgba(255,255,255,0.16);">
+        <h2 class="section-title">আমাদের কার্যক্রম ও গাইড ভিডিও</h2>
+        <p class="section-sub">ক্লিক করলে পূর্ণ 16:9 পর্দায় পরিষ্কারভাবে দেখুন</p>
+      </div>
+      <div class="video-grid">
+        <div class="video-card" onclick="openVideoLightbox('https://drive.google.com/file/d/1AIqy4txn2HKu-GtMdV-v06svMJdxbMld/preview', 'ADS SUITE সার্ভিস পরিচিতি')">
+          <div class="video-thumb"><div class="play-circle">▶</div></div>
+          <div class="video-meta">
+            <div class="video-title">ADS SUITE সার্ভিস পরিচিতি</div>
+            <div class="video-sub">আমরা কীভাবে আপনার ব্যবসার সেলস বাড়াই</div>
+          </div>
+        </div>
+        <div class="video-card" onclick="openVideoLightbox('https://drive.google.com/file/d/1H3XxsN2gOX3acYZ9bFrqDcuibm3LJajY/preview', 'Facebook & Instagram পোস্টিং গাইড')">
+          <div class="video-thumb"><div class="play-circle">▶</div></div>
+          <div class="video-meta">
+            <div class="video-title">Facebook &amp; Instagram পোস্টিং গাইড</div>
+            <div class="video-sub">সহজে ফেসবুক ও ইনস্টাগ্রামে পোস্ট করার গাইড</div>
+          </div>
+        </div>
+        <div class="video-card" onclick="openVideoLightbox('https://www.youtube.com/embed/VIDEO_ID_3', 'সফল ক্লায়েন্টদের অভিজ্ঞতা')">
+          <div class="video-thumb"><div class="play-circle">▶</div></div>
+          <div class="video-meta">
+            <div class="video-title">সফল ক্লায়েন্টদের অভিজ্ঞতা</div>
+            <div class="video-sub">বাস্তব রেজাল্ট ও গ্রাহক ফিডব্যাক</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. MINI SEARCH ENGINE BAR -->
     <section class="mini-search-wrap">
       <div class="mini-search-bar">
-        <input type="text" id="quickVerifyInput" class="mini-search-input" placeholder="ইনভয়েস আইডি (INV-...) বা মোবাইল নম্বর দিয়ে যাচাই করুন..." onkeydown="if(event.key==='Enter') runQuickVerify()" />
-        <button type="button" class="mini-search-btn" style="background:var(--secondary);" onclick="runQuickVerify()">ভেরিফাই করুন</button>
-      </div>
-    </section>
-
-    <!-- HOME VIEW -->
-    <main id="view-home" class="view-section active">
-      <!-- [BANNER SLOTS]: GitHub রেপোতে images/banner-1.jpg, images/banner-2.jpg, images/banner-3.jpg নামে আপলোড করুন -->
-      <section class="hero-banner" id="heroBanner" onclick="openServiceModal(SLIDES[state.slide].srv)" title="অর্ডার করতে ক্লিক করুন">
-        <img class="hero-bg-img" id="heroBgImg" src="images/banner-1.jpg" alt="ADS SUITE Banner" onerror="this.style.opacity='0'" />
-        <div class="hero-scrim"></div>
-        <button type="button" class="hero-arrow prev" onclick="event.stopPropagation(); setSlide(state.slide - 1); startBannerAutoPlay();" aria-label="Previous slide">‹</button>
-        <button type="button" class="hero-arrow next" onclick="event.stopPropagation(); setSlide(state.slide + 1); startBannerAutoPlay();" aria-label="Next slide">›</button>
-        <button type="button" class="hero-cta-badge" id="heroCtaBadge" onclick="event.stopPropagation(); openServiceModal(SLIDES[state.slide].srv);">Order Now →</button>
-        <div class="hero-dots" id="heroDots" onclick="event.stopPropagation();">
-          <span class="hero-dot active" onclick="setSlide(0); startBannerAutoPlay();"></span>
-          <span class="hero-dot" onclick="setSlide(1); startBannerAutoPlay();"></span>
-          <span class="hero-dot" onclick="setSlide(2); startBannerAutoPlay();"></span>
-        </div>
-      </section>
-
-      <section class="section-panel section-services" style="margin-top:14px;">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">আমাদের সার্ভিসসমূহ</h2>
-            <p class="section-sub">যেকোনো সার্ভিসে ক্লিক করে প্যাকেজ ও কাজের তালিকা দেখুন</p>
-          </div>
-          <span class="rate-badge" id="liveRateHeaderBadge">লাইভ রেট: $1 = ৳150</span>
-        </div>
-        <div class="services-grid" id="servicesGrid"></div>
-      </section>
-
-      <!-- VIDEO TUTORIALS & WORK SHOWCASE (আলাদা ডার্ক সেকশন) -->
-     <!-- VIDEO TUTORIALS & WORK SHOWCASE (আলাদা ডার্ক সেকশন) -->
-      <section class="section-panel section-videos" style="margin-top:14px;">
-        <div class="section-head" style="margin-bottom:12px; justify-content:center; text-align:center;">
-          <div>
-            <h2 class="section-title">আমাদের কার্যক্রম ও গাইড ভিডিও</h2>
-            <p class="section-sub">ফেসবুক অ্যাডস ও আমাদের কাজের প্রক্রিয়া সহজে জানুন</p>
-          </div>
-        </div>
-        <div class="video-grid">
-          <div class="video-card">
-            <div class="video-frame-wrap">
-              <iframe
-                src="https://drive.google.com/file/d/1AIqy4txn2HKu-GtMdV-v06svMJdxbMld/preview"
-                title="ADS SUITE সার্ভিস পরিচিতি"
-                allow="autoplay"
-                allowfullscreen
-                loading="lazy"></iframe>
-            </div>
-            <div class="video-meta">
-              <div class="video-title">ADS SUITE সার্ভিস পরিচিতি</div>
-              <div class="video-sub">আমরা কীভাবে আপনার ব্যবসার সেলস বাড়াই</div>
-            </div>
-          </div>
-
-          <div class="video-card">
-            <div class="video-frame-wrap">
-              <iframe
-                src="https://drive.google.com/file/d/1H3XxsN2gOX3acYZ9bFrqDcuibm3LJajY/preview"
-                title="Facebook Boost গাইড"
-                allow="autoplay"
-                allowfullscreen
-                loading="lazy"></iframe>
-            </div>
-            <div class="video-meta">
-              <div class="video-title">Facebook & Instagram পোস্টিং গাইড</div>
-              <div class="video-sub">সহজে ফেসবুক ও ইনস্টাগ্রামে পোস্ট করার গাইড</div>
-            </div>
-          </div>
-
-          <div class="video-card">
-            <div class="video-frame-wrap">
-              <!-- আপনার YouTube ভিডিওর ID বসান: VIDEO_ID_3 -->
-              <iframe
-                src="https://www.youtube.com/embed/VIDEO_ID_3"
-                title="ক্লায়েন্ট রিভিউ ভিডিও"
-                allowfullscreen
-                loading="lazy"></iframe>
-            </div>
-            <div class="video-meta">
-              <div class="video-title">সফল ক্লায়েন্টদের অভিজ্ঞতা</div>
-              <div class="video-sub">বাস্তব রেজাল্ট ও গ্রাহক ফিডব্যাক</div>
-            </div>
-          </div>
-        </div>
-      </section>
-          <div class="video-card">
-            <div class="video-frame-wrap">
-              <!-- আপনার YouTube ভিডিওর ID বসান: VIDEO_ID_3 -->
-              <iframe src="https://www.youtube.com/embed/VIDEO_ID_3" title="ক্লায়েন্ট রিভিউ ভিডিও" allowfullscreen loading="lazy"></iframe>
-            </div>
-            <div class="video-meta">
-              <div class="video-title">সফল ক্লায়েন্টদের অভিজ্ঞতা</div>
-              <div class="video-sub">বাস্তব রেজাল্ট ও গ্রাহক ফিডব্যাক</div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- VERIFY & TRACK VIEW (Combined, Login-Free) -->
-    <section id="view-verify" class="view-section">
-      <div class="section-panel">
-        <h2 class="section-title" style="margin-bottom:6px;">ইনভয়েস যাচাই ও অর্ডার ট্র্যাকিং</h2>
-        <p class="section-sub" style="margin-bottom:12px;">লগইন ছাড়াই আপনার ইনভয়েস আইডি অথবা মোবাইল নম্বর দিয়ে অর্ডার চেক করুন।</p>
-
-        <div class="sub-tabs">
-          <button type="button" class="sub-tab-btn active" id="tabVerifyBtn" onclick="switchVerifyTab('inv')">ইনভয়েস যাচাই (INV-)</button>
-          <button type="button" class="sub-tab-btn" id="tabTrackBtn" onclick="switchVerifyTab('phone')">মোবাইল দিয়ে ট্র্যাক</button>
-        </div>
-
-        <div id="verifyTabInv">
-          <div class="mini-search-bar">
-            <input type="text" id="verifyInput" class="field-input" placeholder="যেমন: INV-2026-1001" onkeydown="if(event.key==='Enter') verifyInvoice()" />
-            <button type="button" class="mini-search-btn" onclick="verifyInvoice()">যাচাই করুন</button>
-          </div>
-          <div id="verifyResult" style="margin-top:12px;"></div>
-        </div>
-
-        <div id="verifyTabPhone" style="display:none;">
-          <div class="mini-search-bar">
-            <input type="tel" id="trackPhoneInput" class="field-input" placeholder="01XXXXXXXXX" onkeydown="if(event.key==='Enter') trackByPhone()" />
-            <button type="button" class="mini-search-btn" onclick="trackByPhone()">খুঁজুন</button>
-          </div>
-          <div id="trackResult" style="margin-top:12px;"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- LOGIN VIEW (Optional) -->
-    <section id="view-login" class="view-section">
-      <div class="section-panel" style="max-width:440px; margin:0 auto;">
-        <h2 class="section-title" style="margin-bottom:6px;">ক্লায়েন্ট লগইন (ঐচ্ছিক)</h2>
-        <p class="section-sub" style="margin-bottom:12px;">অর্ডার করার জন্য লগইন বাধ্যতামূলক নয়। পূর্বের অর্ডার হিস্ট্রি দেখতে লগইন করতে পারেন।</p>
-        <div class="form-group">
-          <label class="form-label">মোবাইল নম্বর</label>
-          <input type="text" id="clientPhone" class="field-input" placeholder="01XXXXXXXXX" />
-        </div>
-        <button class="primary-cta" onclick="clientQuickLogin()">আমার অর্ডার দেখুন →</button>
-      </div>
-    </section>
-
-    <!-- HIDDEN ADMIN VIEW (Access via ?admin=true, #admin, or 5 rapid taps on logo) -->
-    <section id="view-admin" class="view-section">
-      <div class="section-panel" id="adminLoginBox" style="max-width:420px; margin:0 auto;">
-        <h2 class="section-title" style="margin-bottom:8px;">Admin Panel Login</h2>
-        <div class="form-group">
-          <label class="form-label">অ্যাডমিন পাসওয়ার্ড</label>
-          <input type="password" id="adminPassInput" class="field-input" placeholder="Password" onkeydown="if(event.key==='Enter') loginAdmin()" />
-        </div>
-        <button class="primary-cta" onclick="loginAdmin()">প্রবেশ করুন →</button>
-      </div>
-
-      <div class="section-panel" id="adminDashboardBox" style="display:none;">
-        <div class="section-head">
-          <h2 class="section-title">Admin Dashboard</h2>
-          <button class="nav-btn" onclick="logoutAdmin()">লগআউট</button>
-        </div>
-
-        <div class="dollar-box">
-          <div class="dollar-head">
-            <span>ডাইনামিক ডলার রেট সেট করুন ($1 = ? BDT)</span>
-            <span class="rate-badge" id="adminCurrentRateBadge">$1 = ৳150</span>
-          </div>
-          <div style="display:flex; gap:8px;">
-            <input type="number" id="adminRateInput" class="field-input" value="150" min="80" max="300" />
-            <button type="button" class="mini-search-btn" onclick="saveDollarRate()">সেভ করুন</button>
-          </div>
-        </div>
-
-        <div class="admin-stats" id="adminStatsGrid"></div>
-
-        <h3 style="font-size:0.9rem; font-weight:800; margin:12px 0 8px;">সকল অর্ডার তালিকা</h3>
-        <div id="adminOrdersList" style="display:flex; flex-direction:column; gap:8px;"></div>
-      </div>
-    </section>
-
-    <!-- SINGLE-LINE MINI SEARCH ENGINE (Original position before Client Reviews) -->
-    <section class="mini-search-wrap">
-      <div class="mini-search-bar">
-        <input type="text" id="miniSearchInput" class="mini-search-input" placeholder="যেকোনো প্রশ্ন বা সার্ভিস খুঁজুন (যেমন: boost, dollar, graphic, invoice)..." onkeydown="if(event.key==='Enter') runMiniSearch()" oninput="if(!this.value.trim()) hideMiniSearch()" />
+        <input type="text" id="miniSearchInput" class="mini-search-input" placeholder="যেকোনো সার্ভিস খুঁজুন (যেমন: boost, google, graphic, video, landing)..." onkeydown="if(event.key==='Enter') runMiniSearch()" oninput="if(!this.value.trim()) hideMiniSearch()" />
         <button type="button" class="mini-search-btn" onclick="runMiniSearch()">খুঁজুন</button>
       </div>
       <div class="mini-search-results" id="miniSearchResults"></div>
     </section>
 
-    <!-- CUSTOMER REVIEWS -->
+    <!-- 10. CUSTOMER REVIEWS MARQUEE -->
     <section class="section-panel section-reviews">
-      <div class="section-head" style="margin-bottom:10px; justify-content:center; text-align:center;">
-        <div>
-          <h2 class="section-title">ক্লায়েন্টদের রিভিউ</h2>
-          <p class="section-sub">আমাদের সার্ভিস নিয়ে গ্রাহকদের বাস্তব অভিজ্ঞতা</p>
-        </div>
+      <div class="section-head">
+        <h2 class="section-title">ক্লায়েন্টদের রিভিউ</h2>
+        <p class="section-sub">আমাদের সার্ভিস নিয়ে গ্রাহকদের বাস্তব অভিজ্ঞতা</p>
       </div>
       <div class="reviews-marquee-wrap">
         <div class="reviews-track">
-          <!-- Set 1 (8 Reviews) -->
-          <div class="review-card">
-            <div class="review-stars">★★★★★</div>
-            <p class="review-text">“Facebook Ads-এ কাস্টম ডলার রেট খুব স্বচ্ছ। ইনভয়েস ও সাপোর্ট দুটোই অসাধারণ ছিল।”</p>
-            <div class="review-author">— রাফি আহমেদ, ঢাকা</div>
-          </div>
-          <div class="review-card">
-            <div class="review-stars">★★★★★</div>
-            <p class="review-text">“আমার দ্বিতীয় অর্ডারে ADS10 কুপন দিয়ে সাথে সাথে ১০% ডিসকাউন্ট পেয়েছি। দারুণ সিস্টেম!”</p>
-            <div class="review-author">— নুসরাত জাহান, চট্টগ্রাম</div>
-          </div>
-          <div class="review-card">
-            <div class="review-stars">★★★★★</div>
-            <p class="review-text">“ল্যান্ডিং পেজ ও ব্যানার ডিজাইন সময়মতো পেয়েছি। মোবাইল রেসপনসিভনেস খুব ভালো।”</p>
-            <div class="review-author">— তানভীর হোসেন, সাভার</div>
-          </div>
-          <div class="review-card">
-            <div class="review-stars">★★★★★</div>
-            <p class="review-text">“Google Ads ক্যাম্পেইন সেটআপ করার পর আমার ওয়েবসাইটে কাস্টমার কল অনেক বেড়েছে।”</p>
-            <div class="review-author">— মেহেদী হাসান, সিলেট</div>
-          </div>
-          <div class="review-card">
-            <div class="review-stars">★★★★★</div>
-            <p class="review-text">“বিকাশ ও নগদে সহজে পেমেন্ট করে ইনভয়েস পাওয়া যায়—এটাই সবচেয়ে বেশি ভালো লেগেছে।”</p>
-            <div class="review-author">— ফারিয়া ইসলাম, উত্তরা</div>
-          </div>
-          <div class="review-card">
-            <div class="review-stars">★★★★★</div>
-            <p class="review-text">“ভিডিও এডিটিং ও রিলস কোয়ালিটি খুবই প্রফেশনাল। আমাদের পেজের রিচ দ্বিগুণ হয়েছে।”</p>
-            <div class="review-author">— সাকিব আল মাহমুদ, খুলনা</div>
-          </div>
-          <div class="review-card">
-            <div class="review-stars">★★★★★</div>
-            <p class="review-text">“ফেসবুক পেজ সেটআপ ও গ্রাফিক ডিজাইনের কাজ খুব যত্ন করে ও দ্রুত সম্পন্ন করে দিয়েছে।”</p>
-            <div class="review-author">— তাসনিম আক্তার, রাজশাহী</div>
-          </div>
-          <div class="review-card">
-            <div class="review-stars">★★★★★</div>
-            <p class="review-text">“কন্টেন্ট রাইটিং ও ডাটা এন্ট্রির কাজ নির্ভুলভাবে পেয়েছি। সাপোর্ট টিম সবসময় অ্যাক্টিভ।”</p>
-            <div class="review-author">— আরিফুল ইসলাম, গাজীপুর</div>
-          </div>
-          <!-- Set 2 (Duplicate for seamless infinite loop) -->
-          <div class="review-card" aria-hidden="true">
-            <div class="review-stars">★★★★★</div>
-            <p class="review-text">“Facebook Ads-এ কাস্টম ডলার রেট খুব স্বচ্ছ। ইনভয়েস ও সাপোর্ট দুটোই অসাধারণ ছিল।”</p>
-            <div class="review-author">— রাফি আহমেদ, ঢাকা</div>
-          </div>
-          <div class="review-card" aria-hidden="true">
-            <div class="review-stars">★★★★★</div>
-            <p class="review-text">“আমার দ্বিতীয় অর্ডারে ADS10 কুপন দিয়ে সাথে সাথে ১০% ডিসকাউন্ট পেয়েছি। দারুণ সিস্টেম!”</p>
-            <div class="review-author">— নুসরাত জাহান, চট্টগ্রাম</div>
-          </div>
-          <div class="review-card" aria-hidden="true">
-            <div class="review-stars">★★★★★</div>
-            <p class="review-text">“ল্যান্ডিং পেজ ও ব্যানার ডিজাইন সময়মতো পেয়েছি। মোবাইল রেসপনসিভনেস খুব ভালো।”</p>
-            <div class="review-author">— তানভীর হোসেন, সাভার</div>
-          </div>
-          <div class="review-card" aria-hidden="true">
-            <div class="review-stars">★★★★★</div>
-            <p class="review-text">“Google Ads ক্যাম্পেইন সেটআপ করার পর আমার ওয়েবসাইটে কাস্টমার কল অনেক বেড়েছে।”</p>
-            <div class="review-author">— মেহেদী হাসান, সিলেট</div>
-          </div>
-          <div class="review-card" aria-hidden="true">
-            <div class="review-stars">★★★★★</div>
-            <p class="review-text">“বিকাশ ও নগদে সহজে পেমেন্ট করে ইনভয়েস পাওয়া যায়—এটাই সবচেয়ে বেশি ভালো লেগেছে।”</p>
-            <div class="review-author">— ফারিয়া ইসলাম, উত্তরা</div>
-          </div>
-          <div class="review-card" aria-hidden="true">
-            <div class="review-stars">★★★★★</div>
-            <p class="review-text">“ভিডিও এডিটিং ও রিলস কোয়ালিটি খুবই প্রফেশনাল। আমাদের পেজের রিচ দ্বিগুণ হয়েছে।”</p>
-            <div class="review-author">— সাকিব আল মাহমুদ, খুলনা</div>
-          </div>
-          <div class="review-card" aria-hidden="true">
-            <div class="review-stars">★★★★★</div>
-            <p class="review-text">“ফেসবুক পেজ সেটআপ ও গ্রাফিক ডিজাইনের কাজ খুব যত্ন করে ও দ্রুত সম্পন্ন করে দিয়েছে।”</p>
-            <div class="review-author">— তাসনিম আক্তার, রাজশাহী</div>
-          </div>
-          <div class="review-card" aria-hidden="true">
-            <div class="review-stars">★★★★★</div>
-            <p class="review-text">“কন্টেন্ট রাইটিং ও ডাটা এন্ট্রির কাজ নির্ভুলভাবে পেয়েছি। সাপোর্ট টিম সবসময় অ্যাক্টিভ।”</p>
-            <div class="review-author">— আরিফুল ইসলাম, গাজীপুর</div>
-          </div>
+          <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">“Facebook Ads-এ কাস্টম ডলার রেট খুব স্বচ্ছ। ইনভয়েস ও সাপোর্ট দুটোই অসাধারণ ছিল।”</p><div class="review-author">— রাফি আহমেদ, ঢাকা</div></div>
+          <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">“আমার দ্বিতীয় অর্ডারে ADS10 কুপন দিয়ে সাথে সাথে ১০% ডিসকাউন্ট পেয়েছি। দারুণ সিস্টেম!”</p><div class="review-author">— নুসরাত জাহান, চট্টগ্রাম</div></div>
+          <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">“ল্যান্ডিং পেজ ও ব্যানার ডিজাইন সময়মতো পেয়েছি। মোবাইল রেসপনসিভনেস খুব ভালো।”</p><div class="review-author">— তানভীর হোসেন, সাভার</div></div>
+          <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">“Google Ads ক্যাম্পেইন সেটআপ করার পর আমার ওয়েবসাইটে কাস্টমার কল অনেক বেড়েছে।”</p><div class="review-author">— মেহেদী হাসান, সিলেট</div></div>
+          <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">“বিকাশ ও নগদে সহজে পেমেন্ট করে ইনভয়েস পাওয়া যায়—এটাই সবচেয়ে বেশি ভালো লেগেছে।”</p><div class="review-author">— ফারিয়া ইসলাম, উত্তরা</div></div>
+          <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">“ভিডিও এডিটিং ও রিলস কোয়ালিটি খুবই প্রফেশনাল। আমাদের পেজের রিচ দ্বিগুণ হয়েছে।”</p><div class="review-author">— সাকিব আল মাহমুদ, খুলনা</div></div>
+          <div class="review-card" aria-hidden="true"><div class="review-stars">★★★★★</div><p class="review-text">“Facebook Ads-এ কাস্টম ডলার রেট খুব স্বচ্ছ। ইনভয়েস ও সাপোর্ট দুটোই অসাধারণ ছিল।”</p><div class="review-author">— রাফি আহমেদ, ঢাকা</div></div>
+          <div class="review-card" aria-hidden="true"><div class="review-stars">★★★★★</div><p class="review-text">“আমার দ্বিতীয় অর্ডারে ADS10 কুপন দিয়ে সাথে সাথে ১০% ডিসকাউন্ট পেয়েছি। দারুণ সিস্টেম!”</p><div class="review-author">— নুসরাত জাহান, চট্টগ্রাম</div></div>
+          <div class="review-card" aria-hidden="true"><div class="review-stars">★★★★★</div><p class="review-text">“ল্যান্ডিং পেজ ও ব্যানার ডিজাইন সময়মতো পেয়েছি। মোবাইল রেসপনসিভনেস খুব ভালো।”</p><div class="review-author">— তানভীর হোসেন, সাভার</div></div>
+          <div class="review-card" aria-hidden="true"><div class="review-stars">★★★★★</div><p class="review-text">“Google Ads ক্যাম্পেইন সেটআপ করার পর আমার ওয়েবসাইটে কাস্টমার কল অনেক বেড়েছে।”</p><div class="review-author">— মেহেদী হাসান, সিলেট</div></div>
+          <div class="review-card" aria-hidden="true"><div class="review-stars">★★★★★</div><p class="review-text">“বিকাশ ও নগদে সহজে পেমেন্ট করে ইনভয়েস পাওয়া যায়—এটাই সবচেয়ে বেশি ভালো লেগেছে।”</p><div class="review-author">— ফারিয়া ইসলাম, উত্তরা</div></div>
+          <div class="review-card" aria-hidden="true"><div class="review-stars">★★★★★</div><p class="review-text">“ভিডিও এডিটিং ও রিলস কোয়ালিটি খুবই প্রফেশনাল। আমাদের পেজের রিচ দ্বিগুণ হয়েছে।”</p><div class="review-author">— সাকিব আল মাহমুদ, খুলনা</div></div>
         </div>
       </div>
     </section>
 
-    <!-- OUR WINNING FORMULA: FACEBOOK BOOSTING STRATEGY -->
+    <!-- 11. WINNING FORMULA -->
     <section class="section-panel section-formula">
-      <div class="section-head" style="margin-bottom:12px; justify-content:center; text-align:center;">
-        <div>
-          <h2 class="section-title">Our Winning Formula: Facebook Boosting Strategy</h2>
-          <p class="section-sub">সঠিক অডিয়েন্স, কাস্টম বাজেট ও অপটিমাইজেশনের মাধ্যমে কার্যকর ক্যাম্পেইন</p>
-        </div>
+      <div class="section-head">
+        <h2 class="section-title">Our Winning Formula: Facebook Boosting Strategy</h2>
+        <p class="section-sub">সঠিক অডিয়েন্স, আকর্ষণীয় কনটেন্ট ও কাস্টম বাজেটে কার্যকর রেজাল্ট</p>
       </div>
       <div class="formula-grid">
         <div class="formula-card">
           <span class="formula-step">STEP 01</span>
-          <div class="formula-title">Audience & Interest Targeting</div>
-          <p class="formula-desc">আপনার প্রোডাক্ট বা সার্ভিসের সম্ভাব্য কাস্টমার অনুযায়ী লোকেশন, বয়স ও ইন্টারেস্ট নির্ধারণ।</p>
+          <div class="formula-title">Audience &amp; Interest Targeting</div>
+          <p class="formula-desc">আপনার প্রোডাক্ট বা সার্ভিসের সম্ভাব্য কাস্টমার অনুযায়ী লোকেশন, বয়স ও ইন্টারেস্ট নির্ধারণ।</p>
         </div>
         <div class="formula-card">
           <span class="formula-step">STEP 02</span>
-          <div class="formula-title">Hook & Creative Optimization</div>
-          <p class="formula-desc">আকর্ষণীয় ভিজ্যুয়াল ও স্পষ্ট CTA দিয়ে স্ক্রল থামিয়ে মেসেজ/অর্ডার বাড়ানোর কৌশল।</p>
+          <div class="formula-title">Hook &amp; Creative Optimization</div>
+          <p class="formula-desc">আকর্ষণীয় ভিজ্যুয়াল ও স্পষ্ট CTA দিয়ে স্ক্রল থামিয়ে মেসেজ ও অর্ডার বাড়ানোর কৌশল।</p>
         </div>
         <div class="formula-card">
           <span class="formula-step">STEP 03</span>
-          <div class="formula-title">Smart Budget & Scaling</div>
-          <p class="formula-desc">কাস্টম ডলার বাজেট ও পারফরম্যান্স বিশ্লেষণের মাধ্যমে ধাপে ধাপে রেজাল্ট উন্নয়ন।</p>
+          <div class="formula-title">Smart Budget &amp; Scaling</div>
+          <p class="formula-desc">কাস্টম ডলার বাজেট ও পারফরম্যান্স বিশ্লেষণের মাধ্যমে ধাপে ধাপে সেলস উন্নয়ন।</p>
         </div>
       </div>
     </section>
 
-    <!-- FACEBOOK PAGE BOOST WITH BKASH / NAGAD / BANK -->
+    <!-- 12. ANIMATED FACEBOOK PAGE BOOST BANNER -->
     <section class="section-panel" style="padding:14px;">
       <div class="boost-banner-box">
+        <span class="boost-float-badge">⚡ Fast &amp; Verified Boosting</span>
+        <div style="font-weight:800; font-size:1.15rem;">Facebook Page Boost with bKash / Nagad / Bank</div>
+        <div class="method-chips">
+          <span class="method-chip bkash">bKash</span>
+          <span class="method-chip nagad">Nagad</span>
+          <span class="method-chip bank">Bank</span>
+          <span class="method-chip later">Pay Later</span>
+        </div>
+        <button type="button" class="primary-cta" style="width:auto; padding:11px 28px; background:#0f172a;" onclick="openServiceModal('fb-ads')">Page Boost শুরু করুন →</button>
+      </div>
+    </section>
+
+    <!-- 13. FAQS ACCORDION -->
+    <section class="section-panel section-faqs" id="faqsSection">
+      <div class="section-head">
+        <h2 class="section-title">FAQs (সাধারণ জিজ্ঞাসা)</h2>
+        <p class="section-sub">অর্ডার, কাস্টম ডলার বুস্ট, কুপন ও ইনভয়েস সংক্রান্ত সহজ উত্তর</p>
+      </div>
+      <div class="faq-item open">
+        <button type="button" class="faq-q" onclick="toggleFaq(this)">
+          <span>অর্ডার করার জন্য কি লগইন বাধ্যতামূলক?</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">না, লগইন ছাড়াই আপনি যেকোনো সার্ভিস বা কাস্টম ডলার বুস্ট অর্ডার করতে পারবেন। তবে লগইন বা রেজিস্ট্রেশন করলে পরের অর্ডারে আপনার নাম ও মোবাইল নম্বর অটোমেটিক বসে যাবে।</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" onclick="toggleFaq(this)">
+          <span>কাস্টম ডলার ($) বুস্ট দিলে কি Basic বা প্যাকেজ চার্জ যুক্ত হয়?</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">না, কাস্টম ডলার বক্সে কোনো সংখ্যা লিখলে Basic/Standard/Premium সিলেকশন বাদ হয়ে যায় এবং শুধুমাত্র (ডলার × লাইভ রেট ৳150) হিসাব করা হয়।</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" onclick="toggleFaq(this)">
+          <span>ADS10 কুপন কোড দিয়ে ১০% ছাড় কীভাবে পাব?</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">প্রথম অর্ডার সম্পন্ন হওয়ার পর একই মোবাইল নম্বর দিয়ে পরবর্তী অর্ডারে চেকআউট ধাপে ADS10 লিখলে স্বয়ংক্রিয়ভাবে ১০% ছাড় প্রযোজ্য হবে।</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" onclick="toggleFaq(this)">
+          <span>অর্ডারের পর ইনভয়েস কীভাবে প্রিন্ট/PDF সেভ বা যাচাই করব?</span>
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">অর্ডার নিশ্চিত করলেই A4 ইনভয়েস ওপেন হবে। সেখান থেকে Print / PDF সেভ করা যাবে এবং Order Tracking বাটনে গিয়ে INV- আইডি বা মোবাইল নম্বর দিয়ে যেকোনো সময় ট্র্যাক করা যাবে।</div>
+      </div>
+    </section>
+
+    <!-- 14. CONSULTATION + OFFICE MAP SECTION -->
+    <section class="consult-section">
+      <div class="consult-grid">
         <div>
-          <h2 class="section-title" style="color:var(--primary);">Facebook Page Boost with bKash / Nagad / Bank</h2>
-          <p class="section-sub" style="margin-top:3px;">সহজ ও ঝামেলামুক্ত পেমেন্টে কাস্টম ডলার বুস্ট বা প্যাকেজ অর্ডার করুন—সাথে সাথে ইনভয়েস পাবেন।</p>
-          <div class="method-chips">
-            <span class="method-chip">bKash</span>
-            <span class="method-chip">Nagad</span>
-            <span class="method-chip">Bank</span>
-            <span class="method-chip">Pay Later</span>
+          <h2 class="consult-title">Get a free consultation</h2>
+          <p class="consult-sub">Leave your details and our representative will contact you within 24 hours.</p>
+          <form class="consult-form" onsubmit="submitConsultation(event)">
+            <input type="text" id="consultName" class="field-input" placeholder="Full name" required />
+            <input type="tel" id="consultPhone" class="field-input" placeholder="Mobile / phone" required />
+            <input type="email" id="consultEmail" class="field-input" placeholder="Email (optional)" />
+            <textarea id="consultMsg" class="field-textarea" rows="3" placeholder="Message (optional)"></textarea>
+            <button type="submit" class="consult-btn">Request Call</button>
+          </form>
+        </div>
+        <div>
+          <h2 class="consult-title">Office</h2>
+          <div class="office-info">
+            <div><strong>Mirpur 6, Ranks Tower, Plot 8 Floor</strong></div>
+            <div>Milk Vita Road, Mirpur-1216, Dhaka</div>
+            <div>Phone: <strong>01411-105900</strong></div>
+            <div>Email: <strong>info@adssuite.online</strong></div>
+          </div>
+          <div class="office-map-wrap">
+            <iframe
+              src="https://maps.google.com/maps?q=Milk+Vita+Road+Mirpur+6+Dhaka+1216&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="ADS SUITE Office Map"></iframe>
           </div>
         </div>
-        <button type="button" class="primary-cta" style="width:auto; padding:10px 22px;" onclick="closeAllMegaMenus(); openServiceModal('fb-ads')">Page Boost শুরু করুন →</button>
       </div>
     </section>
 
-    <!-- FAQS SECTION -->
-    <section class="section-panel section-faqs" id="faqsSection">
-      <div class="section-head" style="margin-bottom:10px; justify-content:center; text-align:center;">
+    <!-- 15. 4-COLUMN FOOTER -->
+    <footer class="footer-columns-wrap">
+      <div class="footer-4-grid">
         <div>
-          <h2 class="section-title">FAQs (সাধারণ জিজ্ঞাসা)</h2>
-          <p class="section-sub">অর্ডার, ডলার বুস্ট, কুপন ও ইনভয়েস সংক্রান্ত গুরুত্বপূর্ণ তথ্য</p>
+          <div class="footer-col-title">About</div>
+          <p style="font-size:0.8rem; color:var(--muted); line-height:1.6;">
+            ADS SUITE একটি নির্ভরযোগ্য ডিজিটাল গ্রোথ ও ওয়েব এজেন্সি। স্বচ্ছ ডলার রেট, প্রফেশনাল অ্যাডস ম্যানেজমেন্ট ও দ্রুত ইনভয়েস সাপোর্টের মাধ্যমে আমরা ব্যবসার সেলস বাড়াতে সহায়তা করি।
+          </p>
+        </div>
+        <div>
+          <div class="footer-col-title">Explore</div>
+          <ul class="footer-links">
+            <li><button type="button" onclick="openSimpleModal('aboutModal')">About Us</button></li>
+            <li><button type="button" onclick="openAllServicesModal()">Services</button></li>
+            <li><button type="button" onclick="openVerifyPopup('inv')">Order Tracking</button></li>
+            <li><button type="button" onclick="openSimpleModal('galleryModal')">Gallery</button></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Legal</div>
+          <ul class="footer-links">
+            <li><a href="javascript:void(0)" onclick="showToast('Privacy Policy: আপনার তথ্য সম্পূর্ণ নিরাপদ রাখা হয়।')">Privacy Policy</a></li>
+            <li><a href="javascript:void(0)" onclick="showToast('Terms & Conditions: স্বচ্ছ পেমেন্ট ও ডেলিভারি নীতিমালা।')">Terms &amp; Conditions</a></li>
+            <li><button type="button" onclick="openLoginPopup('login')">Client Login</button></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <div style="font-size:0.8rem; color:var(--muted); line-height:1.65;">
+            <div>Phone: 01411-105900</div>
+            <div>Email: info@adssuite.online</div>
+            <div>Mirpur 6, Ranks Tower, Plot 8 Floor, Mirpur-1216</div>
+          </div>
+          <div class="social-row">
+            <a class="social-icon-btn" href="https://wa.me/8801411105900" target="_blank" title="WhatsApp">WA</a>
+            <a class="social-icon-btn" href="https://www.adssuite.online" target="_blank" title="Website">W</a>
+            <a class="social-icon-btn" href="javascript:void(0)" onclick="showToast('Facebook: fb.com/adssuite')" title="Facebook">f</a>
+            <a class="social-icon-btn" href="javascript:void(0)" onclick="showToast('YouTube: ADS SUITE')" title="YouTube">▶</a>
+          </div>
         </div>
       </div>
-      <div class="faq-list">
-        <div class="faq-item open">
-          <button type="button" class="faq-q" onclick="toggleFaq(this)">
-            <span>অর্ডার করার জন্য কি লগইন বাধ্যতামূলক?</span>
-            <span class="faq-arrow">▼</span>
-          </button>
-          <div class="faq-a">না, লগইন ছাড়াই আপনি যেকোনো সার্ভিস বা কাস্টম ডলার বুস্ট সিলেক্ট করে আপনার নাম ও মোবাইল নম্বর দিয়ে সহজেই অর্ডার করতে পারবেন।</div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-q" onclick="toggleFaq(this)">
-            <span>কাস্টম ডলার ($) বুস্ট দিলে কি প্যাকেজ চার্জ আলাদাভাবে যুক্ত হয়?</span>
-            <span class="faq-arrow">▼</span>
-          </button>
-          <div class="faq-a">না, কাস্টম ডলার বক্সে কোনো পরিমাণ লিখলে প্যাকেজ চার্জ বাদ গিয়ে শুধুমাত্র লাইভ ডলার রেট অনুযায়ী বিল হিসাব করা হয়। আর কোনো প্যাকেজ সিলেক্ট করলে ডলার বক্স খালি হয়ে প্যাকেজের দাম দেখায়।</div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-q" onclick="toggleFaq(this)">
-            <span>ADS10 কুপন কোড দিয়ে ১০% ছাড় কীভাবে পাব?</span>
-            <span class="faq-arrow">▼</span>
-          </button>
-          <div class="faq-a">প্রথম অর্ডার সম্পন্ন হওয়ার পর একই মোবাইল নম্বর দিয়ে পরবর্তী অর্ডারে চেকআউট ধাপে ADS10 লিখলে স্বয়ংক্রিয়ভাবে ১০% ছাড় প্রযোজ্য হবে। নতুন নম্বরে প্রথম অর্ডারে এটি কাজ করবে না।</div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-q" onclick="toggleFaq(this)">
-            <span>অর্ডারের পর ইনভয়েস কীভাবে প্রিন্ট/PDF সেভ বা যাচাই করব?</span>
-            <span class="faq-arrow">▼</span>
-          </button>
-          <div class="faq-a">অর্ডার সম্পন্ন হলে A4 ইনভয়েস ওপেন হবে—সেখান থেকে প্রিন্ট/PDF সেভ করা যাবে এবং Verify & Track ট্যাব থেকে INV- আইডি বা মোবাইল নম্বর দিয়ে যেকোনো সময় যাচাই ও ট্র্যাক করা যাবে।</div>
-        </div>
-        <div class="faq-item">
-          <button type="button" class="faq-q" onclick="toggleFaq(this)">
-            <span>পেমেন্ট নম্বর কোথায় দেখা যাবে?</span>
-            <span class="faq-arrow">▼</span>
-          </button>
-          <div class="faq-a">পেমেন্ট নম্বর শুধুমাত্র অর্ডারের চেকআউট ও পেমেন্ট ধাপের ভেতরেই দেখা যাবে।</div>
-        </div>
-      </div>
+    </footer>
 
-      <!-- SHORTCUT LINKS BELOW FAQS (CENTERED) -->
-      <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center;">
-        <button type="button" class="nav-btn" onclick="switchView('home')">Home</button>
-        <button type="button" class="nav-btn" onclick="openAllServicesModal()">All Services</button>
-        <button type="button" class="nav-btn" onclick="openServiceModal('fb-ads')">Facebook Page Boost</button>
-        <button type="button" class="nav-btn" onclick="openVerifyPopup()">Verify & Track</button>
-        <button type="button" class="nav-btn" onclick="openLoginPopup()">Login</button>
-      </div>
-    </section>
-
-    <!-- CLEAN MINIMAL FOOTER -->
-    <footer class="site-footer">
+    <div class="site-footer">
       <div class="footer-brand">ADS SUITE</div>
       <div class="footer-copy">Copyright © 2026 by ADS SUITE. All Rights Reserved.</div>
-    </footer>
+    </div>
   </div>
 
-  <!-- FLOATING WHATSAPP -->
+  <!-- 19. FLOATING WHATSAPP -->
   <a href="https://wa.me/8801411105900" target="_blank" class="wa-float" title="WhatsApp Support">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
       <path d="M20.52 3.48A11.86 11.86 0 0 0 12.05 0C5.47 0 .12 5.35.12 11.93c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.18-3.47-8.41ZM12.06 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.43-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.86-9.89 9.86Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
     </svg>
   </a>
 
-  <!-- TOAST -->
   <div class="toast-box" id="toastBox"></div>
 
-  <!-- ALL SERVICES POPUP -->
-  <div class="modal-backdrop" id="allServicesModal">
-    <div class="modal-card" style="max-width:780px;">
+  <!-- ABOUT MODAL -->
+  <div class="modal-backdrop" id="aboutModal">
+    <div class="modal-card">
       <div class="modal-head">
-        <div class="modal-title">সকল সার্ভিস ও কার্যক্রমসমূহ</div>
+        <div class="modal-title">ℹ️ About ADS SUITE</div>
+        <button class="modal-close" onclick="closeModal('aboutModal')">✕</button>
+      </div>
+      <p style="font-size:0.86rem; color:var(--muted); line-height:1.65;">
+        <strong>ADS SUITE</strong> একটি প্রফেশনাল Digital Growth &amp; Web Agency। আমরা Facebook &amp; Instagram Ads, Google Ads, Landing Page Design, Graphic Design এবং Video Editing সেবা প্রদান করি স্বচ্ছ মূল্য ও তাৎক্ষণিক ইনভয়েস সাপোর্টের মাধ্যমে।
+      </p>
+    </div>
+  </div>
+
+  <!-- GALLERY MODAL -->
+  <div class="modal-backdrop" id="galleryModal">
+    <div class="modal-card" style="max-width:640px;">
+      <div class="modal-head">
+        <div class="modal-title">🖼️ Project Gallery</div>
+        <button class="modal-close" onclick="closeModal('galleryModal')">✕</button>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:10px;">
+        <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:18px; text-align:center; font-weight:700; color:var(--primary-dark);">📢 Facebook Ad Campaigns</div>
+        <div style="background:#eef2f6; border:1px solid var(--border); border-radius:8px; padding:18px; text-align:center; font-weight:700; color:var(--primary-dark);">💻 Responsive Landing Pages</div>
+        <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:8px; padding:18px; text-align:center; font-weight:700; color:var(--accent-dark);">🎨 Brand Graphic Kits</div>
+        <div style="background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:18px; text-align:center; font-weight:700; color:var(--primary-dark);">🎬 Promo Reels &amp; Videos</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT MODAL -->
+  <div class="modal-backdrop" id="contactModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title">🎧 Contact Us</div>
+        <button class="modal-close" onclick="closeModal('contactModal')">✕</button>
+      </div>
+      <div style="font-size:0.86rem; color:var(--text); line-height:1.75;">
+        <div><strong>Office:</strong> Mirpur 6, Ranks Tower, Plot 8 Floor, Milk Vita Road, Mirpur-1216</div>
+        <div><strong>Phone / WhatsApp:</strong> 01411-105900</div>
+        <div><strong>Email:</strong> info@adssuite.online</div>
+        <div><strong>Website:</strong> www.adssuite.online</div>
+      </div>
+      <a href="https://wa.me/8801411105900" target="_blank" class="primary-cta" style="margin-top:14px;">WhatsApp-এ মেসেজ করুন →</a>
+    </div>
+  </div>
+
+  <!-- VIDEO LIGHTBOX MODAL -->
+  <div class="modal-backdrop" id="videoModal" onclick="if(event.target===this) closeVideoLightbox()">
+    <div class="modal-card" style="max-width:760px;">
+      <div class="modal-head">
+        <div class="modal-title" id="videoModalTitle">Video Preview</div>
+        <button class="modal-close" onclick="closeVideoLightbox()">✕</button>
+      </div>
+      <div class="lightbox-frame-wrap">
+        <iframe id="videoLightboxFrame" src="" allowfullscreen allow="autoplay"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALL SERVICES MODAL -->
+  <div class="modal-backdrop" id="allServicesModal">
+    <div class="modal-card" style="max-width:820px;">
+      <div class="modal-head">
+        <div class="modal-title">💼 সকল সার্ভিসসমূহ</div>
         <button class="modal-close" onclick="closeModal('allServicesModal')">✕</button>
       </div>
       <div id="allServicesList" class="all-srv-grid"></div>
     </div>
   </div>
 
-  <!-- LOGIN POPUP MODAL -->
-  <div class="modal-backdrop" id="loginModal">
-    <div class="modal-card">
-      <div class="modal-head">
-        <div class="modal-title" id="authModalTitle">ক্লায়েন্ট লগইন ও রেজিস্ট্রেশন</div>
-        <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
-      </div>
-      <p class="section-sub" style="margin-bottom:12px;">অর্ডার করার জন্য লগইন বা রেজিস্ট্রেশন বাধ্যতামূলক নয়। অ্যাকাউন্ট থাকলে লগইন করুন বা নতুন অ্যাকাউন্ট রেজিস্টার করুন।</p>
-
-      <div class="sub-tabs">
-        <button type="button" class="sub-tab-btn active" id="authTabLoginBtn" onclick="switchAuthTab('login')">লগইন (Login)</button>
-        <button type="button" class="sub-tab-btn" id="authTabRegisterBtn" onclick="switchAuthTab('register')">রেজিস্ট্রেশন (Register)</button>
-      </div>
-
-      <div id="authLoginForm">
-        <div class="form-group">
-          <label class="form-label">মোবাইল নম্বর *</label>
-          <input type="text" id="clientPhone" class="field-input" placeholder="01XXXXXXXXX" onkeydown="if(event.key==='Enter') clientQuickLogin()" />
-        </div>
-        <button type="button" class="primary-cta" onclick="clientQuickLogin()">আমার অর্ডার দেখুন →</button>
-      </div>
-
-      <div id="authRegisterForm" style="display:none;">
-        <div class="form-group">
-          <label class="form-label">পূর্ণ নাম *</label>
-          <input type="text" id="regName" class="field-input" placeholder="আপনার নাম লিখুন" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">মোবাইল নম্বর *</label>
-          <input type="text" id="regPhone" class="field-input" placeholder="01XXXXXXXXX" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">ইমেইল বা পেজ লিংক (ঐচ্ছিক)</label>
-          <input type="text" id="regInfo" class="field-input" placeholder="example@mail.com বা ফেসবুক পেজ লিংক" />
-        </div>
-        <button type="button" class="primary-cta" style="background:linear-gradient(135deg,#0046B8,#00B14F);" onclick="registerClientAccount()">রেজিস্ট্রেশন সম্পন্ন করুন →</button>
-        <div id="regStatusMsg" style="margin-top:8px; font-size:0.78rem; font-weight:600; color:#047857;"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SERVICE ORDER MODAL -->
+  <!-- 6. UPGRADED ORDER & CHECKOUT MODAL -->
   <div class="modal-backdrop" id="orderModal">
     <div class="modal-card">
       <div class="modal-head">
@@ -2023,7 +1545,6 @@
 
       <div id="orderStepA">
         <div class="tier-grid" id="tierGrid"></div>
-
         <div class="deliverables-box">
           <div class="deliv-head" id="delivHead">প্যাকেজে যা থাকছে:</div>
           <ul class="deliv-list" id="delivList"></ul>
@@ -2038,13 +1559,13 @@
             <input type="number" id="customDollarInput" class="field-input" min="1" placeholder="যেমন: 5 বা 10" oninput="onDollarInput(this.value)" />
             <div class="bdt-preview">
               <span style="font-size:0.7rem; color:var(--muted);">ডলার বাবদ (BDT)</span>
-              <strong id="dollarBdtVal" style="color:var(--secondary-dark);">৳0</strong>
+              <strong id="dollarBdtVal" style="color:var(--primary-dark);">৳0</strong>
             </div>
           </div>
         </div>
 
         <div class="total-bar">
-          <span>মোট প্রদেয় বিল:</span>
+          <span>মোট প্রদেয় বিল:</span>
           <span class="total-amount" id="modalTotalBill">৳0</span>
         </div>
 
@@ -2070,33 +1591,25 @@
           <textarea id="custNote" class="field-textarea" rows="2" placeholder="আপনার ফেসবুক পেজ লিংক বা নির্দেশনা..."></textarea>
         </div>
 
-        <div class="dollar-box" style="margin-bottom:10px; background:#f8fbf9; border-color:#bbf7d0;">
-          <div class="dollar-head" style="margin-bottom:6px; color:#047857;">
-            <span>🎁 কুপন কোড (পরবর্তী অর্ডারে ১০% ছাড়)</span>
+        <div class="dollar-box" style="margin-bottom:10px; background:#f0fdf4; border-color:#bbf7d0;">
+          <div class="dollar-head" style="margin-bottom:6px; color:var(--primary-dark);">
+            <span>🎁 কুপন কোড (পরবর্তী অর্ডারে ১০% ছাড়)</span>
             <span class="rate-badge">ADS10</span>
           </div>
           <div style="display:flex; gap:6px;">
             <input type="text" id="custCoupon" class="field-input" placeholder="কুপন কোড লিখুন (ADS10)" style="text-transform:uppercase;" />
-            <button type="button" class="mini-search-btn" style="background:#00B14F;" onclick="applyCoupon()">প্রয়োগ করুন</button>
+            <button type="button" class="mini-search-btn" onclick="applyCoupon()">প্রয়োগ করুন</button>
           </div>
-          <div id="couponMsg" style="font-size:0.74rem; margin-top:5px; font-weight:600; color:#475569;">* শুধুমাত্র প্রথম অর্ডার সম্পন্ন করা মোবাইল নম্বরেই ADS10 কাজ করবে।</div>
+          <div id="couponMsg" style="font-size:0.74rem; margin-top:5px; font-weight:600; color:var(--muted);">* শুধুমাত্র প্রথম অর্ডার সম্পন্ন করা মোবাইল নম্বরেই ADS10 কাজ করবে।</div>
         </div>
 
         <div class="pay-grid">
           <div class="pay-card selected" id="payCardBkash" onclick="selectPayMethod('bKash')">
-            <!-- [LOGO SLOT 2 — BKASH LOGO]: GitHub রেপোতে images/bkash-logo.png নামে আপলোড করুন -->
-            <div class="pay-logo-slot">
-              <img src="images/bkash-logo.png" alt="bKash Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
-              <span style="display:none; color:#e2136e;">bKash</span>
-            </div>
+            <strong style="color:#be185d;">bKash</strong>
             <span style="font-size:0.72rem; color:var(--muted);">Send Money</span>
           </div>
           <div class="pay-card" id="payCardNagad" onclick="selectPayMethod('Nagad')">
-            <!-- [LOGO SLOT 3 — NAGAD LOGO]: GitHub রেপোতে images/nagad-logo.png নামে আপলোড করুন -->
-            <div class="pay-logo-slot">
-              <img src="images/nagad-logo.png" alt="Nagad Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
-              <span style="display:none; color:#f7941d;">নগদ (Nagad)</span>
-            </div>
+            <strong style="color:#c2410c;">নগদ (Nagad)</strong>
             <span style="font-size:0.72rem; color:var(--muted);">Send Money</span>
           </div>
         </div>
@@ -2104,7 +1617,7 @@
         <div class="pay-num-box" id="payNumBox">
           <div>
             <div style="font-size:0.72rem; color:var(--muted);">Personal Send Money Number</div>
-            <strong style="font-size:0.95rem; color:var(--primary);">01600005959</strong>
+            <strong style="font-size:0.96rem; color:var(--primary-dark);">01600005959</strong>
           </div>
           <button type="button" class="contact-action-btn" onclick="copyPaymentNumber(this)">কপি করুন</button>
         </div>
@@ -2122,24 +1635,61 @@
         </div>
 
         <div style="display:flex; gap:8px;">
-          <button type="button" class="nav-btn" style="padding:10px 14px;" onclick="backToStepA()">← পেছনে</button>
+          <button type="button" class="mini-search-btn" style="background:#475569;" onclick="backToStepA()">← পেছনে</button>
           <button type="button" class="primary-cta" onclick="submitOrder()">অর্ডার নিশ্চিত করুন ✓</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- VERIFY & TRACK POPUP MODAL -->
+  <!-- 7. LOGIN / REGISTRATION MODAL -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title" id="authModalTitle">ক্লায়েন্ট লগইন</div>
+        <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+      </div>
+      <div class="sub-tabs">
+        <button type="button" class="sub-tab-btn active" id="authTabLoginBtn" onclick="switchAuthTab('login')">লগইন (Login)</button>
+        <button type="button" class="sub-tab-btn" id="authTabRegisterBtn" onclick="switchAuthTab('register')">রেজিস্ট্রেশন (Register)</button>
+      </div>
+
+      <div id="authLoginForm">
+        <div class="form-group">
+          <label class="form-label">মোবাইল নম্বর *</label>
+          <input type="text" id="clientPhone" class="field-input" placeholder="01XXXXXXXXX" onkeydown="if(event.key==='Enter') clientQuickLogin()" />
+        </div>
+        <button type="button" class="primary-cta" onclick="clientQuickLogin()">লগইন করুন →</button>
+      </div>
+
+      <div id="authRegisterForm" style="display:none;">
+        <div class="form-group">
+          <label class="form-label">পূর্ণ নাম *</label>
+          <input type="text" id="regName" class="field-input" placeholder="আপনার নাম লিখুন" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">মোবাইল নম্বর *</label>
+          <input type="text" id="regPhone" class="field-input" placeholder="01XXXXXXXXX" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">ইমেইল বা পেজ লিংক (ঐচ্ছিক)</label>
+          <input type="text" id="regInfo" class="field-input" placeholder="example@mail.com" />
+        </div>
+        <button type="button" class="primary-cta" onclick="registerClientAccount()">রেজিস্ট্রেশন সম্পন্ন করুন →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 17. ORDER TRACKING MODAL -->
   <div class="modal-backdrop" id="verifyModal">
     <div class="modal-card">
       <div class="modal-head">
-        <div class="modal-title">ইনভয়েস যাচাই ও অর্ডার ট্র্যাকিং</div>
+        <div class="modal-title">🔎 Order Tracking</div>
         <button class="modal-close" onclick="closeModal('verifyModal')">✕</button>
       </div>
-      <p class="section-sub" style="margin-bottom:10px;">লগইন ছাড়াই আপনার ইনভয়েস আইডি অথবা মোবাইল নম্বর দিয়ে অর্ডার চেক করুন।</p>
       <div class="sub-tabs">
-        <button type="button" class="sub-tab-btn active" id="modalTabVerifyBtn" onclick="switchVerifyTab('inv')">ইনভয়েস যাচাই (INV-)</button>
-        <button type="button" class="sub-tab-btn" id="modalTabTrackBtn" onclick="switchVerifyTab('phone')">মোবাইল দিয়ে ট্র্যাক</button>
+        <button type="button" class="sub-tab-btn active" id="modalTabVerifyBtn" onclick="switchVerifyTab('inv')">ইনভয়েস আইডি (INV-)</button>
+        <button type="button" class="sub-tab-btn" id="modalTabTrackBtn" onclick="switchVerifyTab('phone')">মোবাইল নম্বর</button>
       </div>
       <div id="modalVerifyTabInv">
         <div class="mini-search-bar">
@@ -2158,11 +1708,11 @@
     </div>
   </div>
 
-  <!-- A4 INVOICE MODAL -->
+  <!-- 16. A4 INVOICE MODAL -->
   <div class="modal-backdrop" id="invoiceModal">
     <div class="modal-card" style="max-width:560px;">
       <div class="modal-head no-print">
-        <div class="modal-title">অর্ডার ইনভয়েস (A4 Print)</div>
+        <div class="modal-title">অর্ডার ইনভয়েস (A4 Print)</div>
         <button class="modal-close" onclick="closeModal('invoiceModal')">✕</button>
       </div>
       <div id="invoiceContent"></div>
@@ -2173,10 +1723,44 @@
     </div>
   </div>
 
+  <!-- 18. HIDDEN ADMIN PANEL MODAL (5 taps on logo) -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-card" style="max-width:640px;">
+      <div class="modal-head">
+        <div class="modal-title">🔐 Admin Panel</div>
+        <button class="modal-close" onclick="closeModal('adminModal')">✕</button>
+      </div>
+
+      <div id="adminLoginBox">
+        <div class="form-group">
+          <label class="form-label">অ্যাডমিন পাসওয়ার্ড</label>
+          <input type="password" id="adminPassInput" class="field-input" placeholder="Password" onkeydown="if(event.key==='Enter') loginAdmin()" />
+        </div>
+        <button class="primary-cta" onclick="loginAdmin()">প্রবেশ করুন →</button>
+      </div>
+
+      <div id="adminDashboardBox" style="display:none;">
+        <div class="dollar-box">
+          <div class="dollar-head">
+            <span>ডাইনামিক ডলার রেট সেট করুন ($1 = ? BDT)</span>
+            <span class="rate-badge" id="adminCurrentRateBadge">$1 = ৳150</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <input type="number" id="adminRateInput" class="field-input" value="150" min="80" max="300" />
+            <button type="button" class="mini-search-btn" onclick="saveDollarRate()">সেভ করুন</button>
+          </div>
+        </div>
+        <div class="admin-stats" id="adminStatsGrid"></div>
+        <div style="font-size:0.9rem; font-weight:800; margin:12px 0 8px;">সকল অর্ডার তালিকা</div>
+        <div id="adminOrdersList" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <button type="button" class="mini-search-btn" style="background:var(--accent); margin-top:12px;" onclick="logoutAdmin()">লগআউট</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     const DEFAULT_RATE = 150;
     const ADMIN_PASSWORDS = ['admin123', 'ads2026'];
-    const APPS_SCRIPT_URL = '';
 
     const SLIDES = [
       { srv: 'fb-ads', img: 'images/banner-1.jpg', cta: 'Order Now →' },
@@ -2185,72 +1769,63 @@
     ];
 
     const SERVICES = [
-      {
-        id: 'fb-ads', icon: '📢', name: 'Facebook & Instagram Ads', desc: 'টার্গেটেড বুস্টিং ও ক্যাম্পেইন সেটআপ', hasDollar: true,
+      { id: 'fb-ads', icon: '📢', name: 'Facebook & Instagram Ads', desc: 'টার্গেটেড বুস্টিং ও ক্যাম্পেইন সেটআপ', hasDollar: true,
         tiers: {
           basic: { price: 500, items: ['1 Campaign Setup', '1 Campaign Objective', '1 Ad Set Setup', 'Basic Audience Targeting', '1 Ad Creative Setup'] },
           standard: { price: 1200, items: ['Up to 2 Campaign Setups', 'Multiple Ad Sets & Research', 'Detailed Interest Targeting', 'Up to 3 Ad Creatives', '7-Day Performance Report'] },
           premium: { price: 1800, items: ['Full Funnel Ad Strategy', 'Retargeting Setup', 'A/B Testing Optimization', 'Pixel / Conversion Guidance', '14-Day Dedicated Support'] }
         }
       },
-      {
-        id: 'google-ads', icon: '🔍', name: 'Google Ads Management', desc: 'সার্চ ও হাই-ইনটেন্ট কি-ওয়ার্ড অ্যাডস', hasDollar: true,
+      { id: 'google-ads', icon: '🔍', name: 'Google Ads Management', desc: 'সার্চ ও হাই-ইনটেন্ট কি-ওয়ার্ড অ্যাডস', hasDollar: true,
         tiers: {
           basic: { price: 800, items: ['1 Search Campaign Setup', 'Up to 15 Keywords', 'Ad Copy Setup', 'Basic Location Targeting', 'Campaign Configuration'] },
           standard: { price: 1800, items: ['Up to 2 Search Campaigns', 'Up to 30 Keywords', 'Negative Keyword List', 'Ad Extensions Setup', '7-Day Monitoring'] },
           premium: { price: 2700, items: ['Search + Display Campaign', 'Conversion Tracking Setup', 'Bid Optimization', 'Competitor Research', 'Monthly Performance Report'] }
         }
       },
-      {
-        id: 'smm', icon: '📱', name: 'Social Media Management', desc: 'মাসিক পেজ মডারেসন ও গ্রোথ', hasDollar: false,
+      { id: 'smm', icon: '📱', name: 'Social Media Management', desc: 'মাসিক পেজ মডারেসন ও গ্রোথ', hasDollar: false,
         tiers: {
           basic: { price: 1000, items: ['8 Static Posts / Month', 'Caption & Hashtag Research', 'Basic Page Monitoring', 'Comment Reply Support'] },
           standard: { price: 2500, items: ['16 Posts + 2 Reels', 'Inbox & Comment Moderation', 'Content Calendar', 'Monthly Insights Report'] },
           premium: { price: 3750, items: ['25+ Posts & Reels', 'Full-Time Moderation', 'Growth & Boost Strategy', 'Dedicated Account Manager'] }
         }
       },
-      {
-        id: 'graphic-design', icon: '🎨', name: 'Graphic Design', desc: 'ব্যানার, লোগো ও সোশ্যাল মিডিয়া পোস্ট', hasDollar: false,
+      { id: 'graphic-design', icon: '🎨', name: 'Graphic Design', desc: 'ব্যানার, লোগো ও সোশ্যাল মিডিয়া পোস্ট', hasDollar: false,
         tiers: {
           basic: { price: 350, items: ['1 Social Media Banner/Post', 'High-Res PNG/JPG Export', '2 Revisions Included'] },
           standard: { price: 500, items: ['2 Custom Designs / Logo Concept', 'Print & Web Ready Files', '3 Revisions Included'] },
           premium: { price: 750, items: ['Complete Campaign Kit (4 Designs)', 'Editable Source File', 'Priority Delivery'] }
         }
       },
-      {
-        id: 'page-setup', icon: '⚙️', name: 'Facebook Page Setup', desc: 'প্রফেশনাল পেজ ও অপটিমাইজেশন', hasDollar: false,
+      { id: 'page-setup', icon: '⚙️', name: 'Facebook Page Setup', desc: 'প্রফেশনাল পেজ ও অপটিমাইজেশন', hasDollar: false,
         tiers: {
           basic: { price: 500, items: ['Page Creation & Username', 'Bio, Category & Contact Setup', 'CTA Button Configuration'] },
           standard: { price: 1000, items: ['Cover + Profile Design', 'Auto-Reply Setup', 'Shop & Services Configuration'] },
           premium: { price: 1500, items: ['Complete Branding Setup', 'SEO Optimization', 'Meta Business Suite Integration'] }
         }
       },
-      {
-        id: 'landing-page', icon: '💻', name: 'Landing Page Design', desc: 'মোবাইল-রেসপনসিভ ওয়েবসাইট ডিজাইন', hasDollar: false,
+      { id: 'landing-page', icon: '💻', name: 'Landing Page Design', desc: 'মোবাইল-রেসপনসিভ ওয়েবসাইট ডিজাইন', hasDollar: false,
         tiers: {
           basic: { price: 1500, items: ['Single-Page Modern Layout', 'Mobile Responsive Design', 'Order / Contact Form'] },
           standard: { price: 3500, items: ['Up to 3 Sections/Pages', 'Fast Loading Optimization', 'WhatsApp & Pixel Setup'] },
           premium: { price: 5250, items: ['Custom Agency/E-Commerce UI', 'Payment/Order Tracking Flow', '30-Day Technical Support'] }
         }
       },
-      {
-        id: 'data-entry', icon: '📊', name: 'Data Entry', desc: 'Excel ও Google Sheets অটোমেশন', hasDollar: false,
+      { id: 'data-entry', icon: '📊', name: 'Data Entry', desc: 'Excel ও Google Sheets অটোমেশন', hasDollar: false,
         tiers: {
           basic: { price: 300, items: ['Up to 100 Clean Rows', 'Basic Formatting', 'Error-Free Delivery'] },
           standard: { price: 800, items: ['Up to 500 Rows / Web Research', 'Excel Formulas & Validation', 'Structured Sheet'] },
           premium: { price: 1200, items: ['1,000+ Rows or Automation', 'Custom Dashboard Summary', 'Google Sheets Integration'] }
         }
       },
-      {
-        id: 'content-writing', icon: '✍️', name: 'Content Writing', desc: 'বাংলা ও ইংরেজি প্রফেশনাল কপি', hasDollar: false,
+      { id: 'content-writing', icon: '✍️', name: 'Content Writing', desc: 'বাংলা ও ইংরেজি প্রফেশনাল কপি', hasDollar: false,
         tiers: {
           basic: { price: 200, items: ['2 Ad Copies / Captions', 'Engaging Hook & CTA', '1 Revision'] },
           standard: { price: 500, items: ['5 Captions or 1 Article', 'SEO-Friendly Keywords', 'Tone Customization'] },
           premium: { price: 750, items: ['10+ Sales Copies / Scripts', 'Competitor Angle Research', 'Priority Delivery'] }
         }
       },
-      {
-        id: 'video-editing', icon: '🎬', name: 'Video Editing', desc: 'রিলস, শর্টস ও প্রোমো ভিডিও', hasDollar: false,
+      { id: 'video-editing', icon: '🎬', name: 'Video Editing', desc: 'রিলস, শর্টস ও প্রোমো ভিডিও', hasDollar: false,
         tiers: {
           basic: { price: 650, items: ['Up to 45s Reel/Short', 'Clean Cuts & Music', 'Basic Subtitles'] },
           standard: { price: 1100, items: ['Up to 90s Promo Video', 'Motion Text & Transitions', 'Color Correction'] },
@@ -2270,44 +1845,12 @@
       payMethod: 'bKash',
       orders: JSON.parse(localStorage.getItem('ads_orders') || '[]'),
       clients: JSON.parse(localStorage.getItem('ads_clients') || '[]'),
+      currentUser: JSON.parse(localStorage.getItem('ads_current_user') || 'null'),
       logoTaps: 0,
       logoTapTimer: null
     };
 
-    function setSlide(idx) {
-      state.slide = (idx + SLIDES.length) % SLIDES.length;
-      const s = SLIDES[state.slide];
-      const img = document.getElementById('heroBgImg');
-      const badge = document.getElementById('heroCtaBadge');
-      if (img) {
-        img.style.opacity = '0';
-        setTimeout(() => {
-          img.src = s.img;
-          img.style.opacity = '1';
-        }, 180);
-      }
-      if (badge) badge.textContent = s.cta || 'Order Now →';
-      document.querySelectorAll('#heroDots .hero-dot').forEach((d, i) => {
-        d.classList.toggle('active', i === state.slide);
-      });
-    }
-
-    function startBannerAutoPlay() {
-      clearInterval(window._bannerTimer);
-      window._bannerTimer = setInterval(() => setSlide(state.slide + 1), 5000);
-    }
-
-    function handleLogoTap() {
-      state.logoTaps++;
-      clearTimeout(state.logoTapTimer);
-      if (state.logoTaps >= 5) {
-        state.logoTaps = 0;
-        switchView('admin');
-        showToast('অ্যাডমিন প্যানেল খোলা হয়েছে');
-        return;
-      }
-      state.logoTapTimer = setTimeout(() => { state.logoTaps = 0; }, 1600);
-    }
+    function formatBDT(n) { return '৳' + Number(n || 0).toLocaleString('en-US'); }
 
     function normalizePhone(raw) {
       const digits = String(raw || '').replace(/\D/g, '');
@@ -2324,32 +1867,74 @@
       window._toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
     }
 
-    async function callGoogleScript(payload) {
-      if (!APPS_SCRIPT_URL) return null;
-      try {
-        const res = await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) return null;
-        return await res.json();
-      } catch (e) {
-        return null;
+    function updateNavUserLabel() {
+      const btn = document.getElementById('navLoginBtn');
+      if (!btn) return;
+      if (state.currentUser && state.currentUser.name) {
+        btn.textContent = `👤 ${state.currentUser.name}`;
+      } else {
+        btn.textContent = '🔐 Login';
       }
     }
 
-    function formatBDT(n) {
-      return '৳' + Number(n || 0).toLocaleString('en-US');
+    function setActiveNav(btn) {
+      if (!btn) return;
+      document.querySelectorAll('.g-nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function goHome(btn) {
+      document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
+      setActiveNav(btn);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openSimpleModal(id, btn) {
+      if (btn) setActiveNav(btn);
+      const el = document.getElementById(id);
+      if (el) el.classList.add('open');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    }
+
+    function handleLogoTap() {
+      state.logoTaps++;
+      clearTimeout(state.logoTapTimer);
+      if (state.logoTaps >= 5) {
+        state.logoTaps = 0;
+        openSimpleModal('adminModal');
+        showToast('অ্যাডমিন প্যানেল খোলা হয়েছে');
+        return;
+      }
+      state.logoTapTimer = setTimeout(() => { state.logoTaps = 0; }, 1600);
+    }
+
+    function setSlide(idx) {
+      state.slide = (idx + SLIDES.length) % SLIDES.length;
+      const s = SLIDES[state.slide];
+      const img = document.getElementById('heroBgImg');
+      const badge = document.getElementById('heroCtaBadge');
+      if (img) {
+        img.style.opacity = '0';
+        setTimeout(() => { img.src = s.img; img.style.opacity = '1'; }, 180);
+      }
+      if (badge) badge.textContent = s.cta || 'Order Now →';
+      document.querySelectorAll('#heroDots .hero-dot').forEach((d, i) => d.classList.toggle('active', i === state.slide));
+    }
+
+    function startBannerAutoPlay() {
+      clearInterval(window._bannerTimer);
+      window._bannerTimer = setInterval(() => setSlide(state.slide + 1), 5000);
     }
 
     function updateRateBadges() {
       const txt = `লাইভ রেট: $1 = ৳${state.dollarRate}`;
-      const el1 = document.getElementById('liveRateHeaderBadge');
       const el2 = document.getElementById('modalRateBadge');
       const el3 = document.getElementById('adminCurrentRateBadge');
       const inp = document.getElementById('adminRateInput');
-      if (el1) el1.textContent = txt;
       if (el2) el2.textContent = txt;
       if (el3) el3.textContent = `$1 = ৳${state.dollarRate}`;
       if (inp) inp.value = state.dollarRate;
@@ -2357,56 +1942,22 @@
 
     function renderServices() {
       const grid = document.getElementById('servicesGrid');
-      const mega = document.getElementById('megaMenu');
-      const orderMega = document.getElementById('orderMegaMenu');
       grid.innerHTML = SERVICES.map(s => {
         const minPrice = Math.min(s.tiers.basic.price, s.tiers.standard.price, s.tiers.premium.price);
         return `
           <div class="srv-card" onclick="openServiceModal('${s.id}')">
-            <div class="srv-land-top">
-              <div class="srv-header-line">
-                <div class="srv-icon">${s.icon}</div>
-                <div class="srv-name">${s.name}</div>
-              </div>
-              <span class="srv-price">${formatBDT(minPrice)} থেকে</span>
-            </div>
+            <div class="srv-icon">${s.icon}</div>
+            <div class="srv-name">${s.name}</div>
+            <span class="srv-price">${formatBDT(minPrice)} থেকে</span>
             <p class="srv-desc">${s.desc}</p>
-            <button type="button" class="srv-order-btn" onclick="event.stopPropagation(); openServiceModal('${s.id}')">গ্রহণ করুন →</button>
+            <button type="button" class="srv-order-btn" onclick="event.stopPropagation(); openServiceModal('${s.id}')">অর্ডার করুন →</button>
           </div>
         `;
       }).join('');
-
-      const megaHtml = SERVICES.map(s => {
-        const minPrice = Math.min(s.tiers.basic.price, s.tiers.standard.price, s.tiers.premium.price);
-        return `
-          <div class="mega-item" onclick="closeAllMegaMenus(); openServiceModal('${s.id}')">
-            <span style="font-size:1.1rem;">${s.icon}</span>
-            <div>
-              <div class="mega-item-title">${s.name}</div>
-              <div class="mega-item-price">${formatBDT(minPrice)} থেকে শুরু</div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      if (mega) mega.innerHTML = megaHtml;
-      if (orderMega) orderMega.innerHTML = megaHtml;
     }
 
-    function closeAllMegaMenus() {
-      document.querySelectorAll('.mega-menu').forEach(m => m.classList.remove('open-click'));
-    }
-
-    function toggleSidebar(open) {
-      const drawer = document.getElementById('sidebarDrawer');
-      const backdrop = document.getElementById('sidebarBackdrop');
-      if (drawer) drawer.classList.toggle('open', open);
-      if (backdrop) backdrop.classList.toggle('open', open);
-    }
-
-    document.addEventListener('click', () => closeAllMegaMenus());
-
-    function openAllServicesModal() {
+    function openAllServicesModal(btn) {
+      if (btn) setActiveNav(btn);
       const list = document.getElementById('allServicesList');
       list.innerHTML = SERVICES.map(s => {
         const minPrice = Math.min(s.tiers.basic.price, s.tiers.standard.price, s.tiers.premium.price);
@@ -2414,16 +1965,11 @@
         return `
           <div class="all-srv-card">
             <div>
-              <div style="display:flex; align-items:center; gap:6px; font-weight:800; font-size:0.84rem; color:var(--text);">
-                <span>${s.icon}</span>
-                <span>${s.name}</span>
-              </div>
-              <div style="font-size:0.72rem; color:#047857; font-weight:700; margin:3px 0 6px;">${formatBDT(minPrice)} থেকে শুরু</div>
-              <ul class="all-srv-works">
-                ${topWorks.map(w => `<li>• ${w}</li>`).join('')}
-              </ul>
+              <div style="font-weight:800; font-size:0.84rem; color:var(--text);">${s.icon} ${s.name}</div>
+              <div style="font-size:0.72rem; color:var(--primary-dark); font-weight:700; margin:3px 0 6px;">${formatBDT(minPrice)} থেকে শুরু</div>
+              <ul class="all-srv-works">${topWorks.map(w => `<li>• ${w}</li>`).join('')}</ul>
             </div>
-            <button type="button" class="contact-action-btn" style="width:100%; height:32px; background:linear-gradient(135deg,#f97316,#ea580c);" onclick="closeModal('allServicesModal'); openServiceModal('${s.id}')">অর্ডার করুন →</button>
+            <button type="button" class="srv-order-btn" onclick="closeModal('allServicesModal'); openServiceModal('${s.id}')">অর্ডার করুন →</button>
           </div>
         `;
       }).join('');
@@ -2470,11 +2016,12 @@
       if (isDollar) {
         const bdt = state.customDollar * state.dollarRate;
         delivHead.textContent = `কাস্টম ডলার বুস্ট ($${state.customDollar}):`;
-        delivList.innerHTML = `<li>✓ লাইভ রেট: $1 = ৳${state.dollarRate}</li><li>✓ শুধুমাত্র বুস্ট বাজেট বাবদ হিসাব করা হয়েছে (প্যাকেজ চার্জ যুক্ত হয়নি)</li>`;
+        delivList.innerHTML = `<li>✓ লাইভ রেট: $1 = ৳${state.dollarRate}</li><li>✓ শুধুমাত্র কাস্টম ডলার বুস্ট হিসাব করা হয়েছে (কোনো Basic/প্যাকেজ চার্জ যুক্ত হয়নি)</li>`;
         totalEl.textContent = formatBDT(bdt);
       } else {
-        const tierObj = srv.tiers[state.selectedTier];
-        delivHead.textContent = `${state.selectedTier.toUpperCase()} প্যাকেজে যা থাকছে:`;
+        const activeTierKey = state.selectedTier || 'basic';
+        const tierObj = srv.tiers[activeTierKey];
+        delivHead.textContent = `${activeTierKey.toUpperCase()} প্যাকেজে যা থাকছে:`;
         delivList.innerHTML = tierObj.items.map(i => `<li>✓ ${i}</li>`).join('');
         totalEl.textContent = formatBDT(tierObj.price);
       }
@@ -2493,9 +2040,11 @@
       const d = parseFloat(val);
       if (d > 0) {
         state.customDollar = d;
+        state.selectedTier = null;
         document.getElementById('dollarBdtVal').textContent = formatBDT(d * state.dollarRate);
       } else {
         state.customDollar = 0;
+        if (!state.selectedTier) state.selectedTier = 'basic';
         document.getElementById('dollarBdtVal').textContent = '৳0';
       }
       renderTierUI();
@@ -2504,23 +2053,30 @@
     function goToCheckoutStep() {
       const srv = state.selectedSrv;
       const isDollar = state.customDollar > 0 && srv.hasDollar;
-      const total = isDollar ? state.customDollar * state.dollarRate : srv.tiers[state.selectedTier].price;
-      const label = isDollar ? `${srv.name} • $${state.customDollar} Boost` : `${srv.name} • ${state.selectedTier.toUpperCase()} Package`;
+      const activeTierKey = state.selectedTier || 'basic';
+      const total = isDollar ? state.customDollar * state.dollarRate : srv.tiers[activeTierKey].price;
+      const label = isDollar ? `${srv.name} • $${state.customDollar} Custom Boost` : `${srv.name} • ${activeTierKey.toUpperCase()} Package`;
 
       state.discountAmount = 0;
       state.appliedCoupon = '';
-      const couponInp = document.getElementById('custCoupon');
-      const couponMsg = document.getElementById('couponMsg');
-      if (couponInp) couponInp.value = '';
-      if (couponMsg) {
-        couponMsg.textContent = '* শুধুমাত্র প্রথম অর্ডার সম্পন্ন করা মোবাইল নম্বরেই ADS10 কাজ করবে।';
-        couponMsg.style.color = '#475569';
+      document.getElementById('custCoupon').value = '';
+      document.getElementById('couponMsg').textContent = '* শুধুমাত্র প্রথম অর্ডার সম্পন্ন করা মোবাইল নম্বরেই ADS10 কাজ করবে।';
+      document.getElementById('couponMsg').style.color = '#475569';
+
+      if (state.currentUser) {
+        if (state.currentUser.name) document.getElementById('custName').value = state.currentUser.name;
+        if (state.currentUser.phone) document.getElementById('custPhone').value = state.currentUser.phone;
       }
 
       document.getElementById('checkoutSummaryLabel').textContent = label;
       document.getElementById('checkoutSummaryAmount').textContent = formatBDT(total);
       document.getElementById('orderStepA').style.display = 'none';
       document.getElementById('orderStepB').style.display = 'block';
+    }
+
+    function backToStepA() {
+      document.getElementById('orderStepB').style.display = 'none';
+      document.getElementById('orderStepA').style.display = 'block';
     }
 
     function applyCoupon() {
@@ -2530,44 +2086,37 @@
       const msg = document.getElementById('couponMsg');
       const srv = state.selectedSrv;
       const isDollar = state.customDollar > 0 && srv.hasDollar;
-      const baseTotal = isDollar ? state.customDollar * state.dollarRate : srv.tiers[state.selectedTier].price;
+      const activeTierKey = state.selectedTier || 'basic';
+      const baseTotal = isDollar ? state.customDollar * state.dollarRate : srv.tiers[activeTierKey].price;
 
       if (!normPhone) {
-        msg.textContent = '⚠ কুপন যাচাইয়ের জন্য আগে আপনার মোবাইল নম্বর দিন।';
+        msg.textContent = '⚠ কুপন যাচাইয়ের জন্য আগে আপনার মোবাইল নম্বর দিন।';
         msg.style.color = '#b91c1c';
         return;
       }
-
       if (code !== 'ADS10') {
         state.discountAmount = 0;
         state.appliedCoupon = '';
         document.getElementById('checkoutSummaryAmount').textContent = formatBDT(baseTotal);
-        msg.textContent = '⚠ সঠিক কুপন কোড নয়। ব্যবহার করুন: ADS10';
+        msg.textContent = '⚠ সঠিক কুপন কোড নয়। ব্যবহার করুন: ADS10';
         msg.style.color = '#b91c1c';
         return;
       }
-
       const hasPrevOrder = state.orders.some(o => normalizePhone(o.phone) === normPhone);
       if (!hasPrevOrder) {
         state.discountAmount = 0;
         state.appliedCoupon = '';
         document.getElementById('checkoutSummaryAmount').textContent = formatBDT(baseTotal);
-        msg.textContent = '🔒 এই নম্বরটি নতুন। প্রথম অর্ডারের পর পরবর্তী অর্ডারে ADS10 দিয়ে ১০% ছাড় পাবেন।';
+        msg.textContent = '🔒 এই নম্বরটি নতুন। প্রথম অর্ডারের পর পরবর্তী অর্ডারে ADS10 দিয়ে ১০% ছাড় পাবেন।';
         msg.style.color = '#b45309';
         return;
       }
-
       const disc = Math.round(baseTotal * 0.10);
       state.discountAmount = disc;
       state.appliedCoupon = 'ADS10';
       document.getElementById('checkoutSummaryAmount').textContent = formatBDT(baseTotal - disc);
-      msg.textContent = `✅ অভিনন্দন! ADS10 সফলভাবে প্রয়োগ হয়েছে (${formatBDT(disc)} ছাড়)।`;
-      msg.style.color = '#047857';
-    }
-
-    function backToStepA() {
-      document.getElementById('orderStepB').style.display = 'none';
-      document.getElementById('orderStepA').style.display = 'block';
+      msg.textContent = `✅ অভিনন্দন! ADS10 সফলভাবে প্রয়োগ হয়েছে (${formatBDT(disc)} ছাড়)।`;
+      msg.style.color = '#006a4e';
     }
 
     function selectPayMethod(m) {
@@ -2590,7 +2139,7 @@
       try { document.execCommand('copy'); } catch (e) {}
       document.body.removeChild(ta);
       const old = btn.textContent;
-      btn.textContent = 'কপি হয়েছে ✓';
+      btn.textContent = 'কপি হয়েছে ✓';
       setTimeout(() => btn.textContent = old, 1400);
     }
 
@@ -2601,23 +2150,18 @@
       const payLater = document.getElementById('payLaterCheck').checked;
       const trx = document.getElementById('custTrx').value.trim();
 
-      if (!name || !phone) {
-        showToast('অনুগ্রহ করে আপনার নাম ও মোবাইল নম্বর দিন।');
-        return;
-      }
-      if (!payLater && !trx) {
-        showToast('Transaction ID (TrxID) লিখুন অথবা Pay Later সিলেক্ট করুন।');
-        return;
-      }
+      if (!name || !phone) { showToast('অনুগ্রহ করে আপনার নাম ও মোবাইল নম্বর দিন।'); return; }
+      if (!payLater && !trx) { showToast('Transaction ID (TrxID) লিখুন অথবা Pay Later সিলেক্ট করুন।'); return; }
 
       const srv = state.selectedSrv;
       const isDollar = state.customDollar > 0 && srv.hasDollar;
-      const baseAmount = isDollar ? state.customDollar * state.dollarRate : srv.tiers[state.selectedTier].price;
+      const activeTierKey = state.selectedTier || 'basic';
+      const baseAmount = isDollar ? state.customDollar * state.dollarRate : srv.tiers[activeTierKey].price;
       const normPhone = normalizePhone(phone);
       const hasPrevOrder = state.orders.some(o => normalizePhone(o.phone) === normPhone);
       const validDiscount = (state.appliedCoupon === 'ADS10' && hasPrevOrder) ? Math.round(baseAmount * 0.10) : 0;
       const amount = baseAmount - validDiscount;
-      const packageLabel = isDollar ? `$${state.customDollar} Custom Boost ($1=৳${state.dollarRate})` : `${state.selectedTier.toUpperCase()} Package`;
+      const packageLabel = isDollar ? `$${state.customDollar} Custom Boost ($1=৳${state.dollarRate})` : `${activeTierKey.toUpperCase()} Package`;
       const invId = 'INV-2026-' + Math.floor(1000 + Math.random() * 9000);
 
       const order = {
@@ -2641,7 +2185,7 @@
       localStorage.setItem('ads_orders', JSON.stringify(state.orders));
       closeModal('orderModal');
       showInvoiceModal(order);
-      showToast('অর্ডার সফলভাবে সম্পন্ন হয়েছে!');
+      showToast('অর্ডার সফলভাবে সম্পন্ন হয়েছে!');
     }
 
     function showInvoiceModal(order) {
@@ -2650,15 +2194,12 @@
       box.innerHTML = `
         <div class="invoice-sheet">
           <div class="inv-head">
-            <div style="display:flex; align-items:center; gap:8px;">
-              <img src="images/logo.png" alt="ADS SUITE" style="height:34px;" onerror="this.style.display='none'" />
-              <div>
-                <div style="font-weight:800; color:#0046B8; font-size:1.05rem;">ADS SUITE</div>
-                <div style="font-size:0.72rem; color:#475569;">Digital Growth & Web Agency</div>
-              </div>
+            <div>
+              <div style="font-weight:800; color:#004d38; font-size:1.1rem;">ADS SUITE</div>
+              <div style="font-size:0.72rem; color:#475569;">Digital Growth &amp; Web Agency</div>
             </div>
             <div style="text-align:right;">
-              <div style="font-weight:800; color:#00B14F;">${order.id}</div>
+              <div style="font-weight:800; color:#006a4e;">${order.id}</div>
               <div style="font-size:0.74rem; color:#475569;">Date: ${order.date}</div>
             </div>
           </div>
@@ -2671,17 +2212,14 @@
             <thead><tr><th>Service</th><th>Package</th><th style="text-align:right;">Amount</th></tr></thead>
             <tbody>
               <tr><td>${order.service}</td><td>${order.pkg}</td><td style="text-align:right; font-weight:800;">${formatBDT(order.baseAmount || order.amount)}</td></tr>
-              ${order.discount > 0 ? `<tr><td colspan="2" style="color:#047857; font-weight:700;">Coupon Discount (${order.coupon} - 10%)</td><td style="text-align:right; color:#047857; font-weight:800;">-${formatBDT(order.discount)}</td></tr>` : ''}
+              ${order.discount > 0 ? `<tr><td colspan="2" style="color:#006a4e; font-weight:700;">Coupon Discount (${order.coupon} - 10%)</td><td style="text-align:right; color:#006a4e; font-weight:800;">-${formatBDT(order.discount)}</td></tr>` : ''}
             </tbody>
           </table>
-          <div style="text-align:right; font-weight:800; font-size:1rem; color:#0046B8;">Total: ${formatBDT(order.amount)}</div>
-          <div style="margin-top:10px; padding:8px 10px; background:#ecfdf5; border:1px solid #bbf7d0; border-radius:8px; font-size:0.75rem; color:#047857;">
-            🎁 আপনার পরবর্তী অর্ডারে <strong>১০% ছাড়</strong> পেতে কুপন কোড <strong>ADS10</strong> ব্যবহার করুন!
+          <div style="text-align:right; font-weight:800; font-size:1rem; color:#004d38;">Total: ${formatBDT(order.amount)}</div>
+          <div style="margin-top:10px; font-size:0.75rem; color:#004d38; border-top:1px solid #e2e8f0; padding-top:8px; font-weight:600;">
+            Visit <a href="https://www.adssuite.online" target="_blank" style="color:#006a4e; font-weight:800;">www.adssuite.online</a> or WhatsApp us — use coupon <strong>ADS10</strong> for 10% discount on your next order!
           </div>
-          <div style="margin-top:10px; font-size:0.72rem; color:#64748b; border-top:1px solid #e2e8f0; padding-top:8px;">
-            Helpline: +8801411105900 • please visit www.adssuite.online to verify your order • Thank you for choosing ADS SUITE!
-          </div>
-        </div> 
+        </div>
       `;
       const msg = encodeURIComponent(`Hello ADS SUITE, my order invoice is ${order.id} (${order.service} - ${formatBDT(order.amount)}).`);
       document.getElementById('waSlipBtn').href = `https://wa.me/8801411105900?text=${msg}`;
@@ -2690,59 +2228,17 @@
 
     function printOrSaveInvoicePDF() {
       const sheet = document.querySelector('#invoiceContent .invoice-sheet');
-      const order = window._currentInvoiceOrder || {};
-      if (!sheet) {
+      if (!sheet) { window.print(); return; }
+      const printWin = window.open('', '_blank', 'width=820,height=700');
+      if (printWin) {
+        printWin.document.open();
+        printWin.document.write(`<!DOCTYPE html><html><head><title>Invoice — ADS SUITE</title><style>body{font-family:sans-serif;padding:20px;}.invoice-sheet{border:1px solid #cbd5e1;padding:18px;max-width:720px;margin:0 auto;}.inv-head{display:flex;justify-content:space-between;border-bottom:2px solid #006a4e;padding-bottom:10px;margin-bottom:12px;}.inv-table{width:100%;border-collapse:collapse;margin:10px 0;}.inv-table th,.inv-table td{border:1px solid #e2e8f0;padding:8px;text-align:left;}</style></head><body>${sheet.outerHTML}</body></html>`);
+        printWin.document.close();
+        printWin.focus();
+        setTimeout(() => { try { printWin.print(); } catch (e) {} }, 250);
+      } else {
         window.print();
-        return;
       }
-
-      const fullDocHtml = `<!DOCTYPE html>
-<html lang="bn">
-<head>
-  <meta charset="UTF-8" />
-  <title>${order.id || 'Invoice'} — ADS SUITE</title>
-  <style>
-    @page { size: A4; margin: 14mm; }
-    body { font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif; color: #0f172a; background: #ffffff; padding: 16px; }
-    .invoice-sheet { border: 1px solid #cbd5e1; border-radius: 10px; padding: 18px; max-width: 720px; margin: 0 auto; }
-    .inv-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0046B8; padding-bottom: 10px; margin-bottom: 14px; }
-    .inv-table { width: 100%; border-collapse: collapse; margin: 12px 0; }
-    .inv-table th, .inv-table td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; }
-    .inv-table th { background: #f1f5f9; font-size: 0.82rem; }
-  </style>
-</head>
-<body>
-  ${sheet.outerHTML}
-</body>
-</html>`;
-
-      try {
-        const blob = new Blob([fullDocHtml], { type: 'text/html;charset=utf-8' });
-        const blobUrl = URL.createObjectURL(blob);
-        const dlLink = document.createElement('a');
-        dlLink.href = blobUrl;
-        dlLink.download = `${order.id || 'ADS-SUITE-Invoice'}.html`;
-        document.body.appendChild(dlLink);
-        dlLink.click();
-        document.body.removeChild(dlLink);
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
-      } catch (e) {}
-
-      try {
-        const printWin = window.open('', '_blank', 'width=820,height=700');
-        if (printWin) {
-          printWin.document.open();
-          printWin.document.write(fullDocHtml);
-          printWin.document.close();
-          printWin.focus();
-          setTimeout(() => {
-            try { printWin.print(); } catch (e) {}
-          }, 250);
-          return;
-        }
-      } catch (e) {}
-
-      window.print();
     }
 
     function openInvoiceById(invId) {
@@ -2750,68 +2246,64 @@
       if (found) showInvoiceModal(found);
     }
 
-    function openVerifyPopup(mode = 'inv') {
-      closeAllMegaMenus();
+    function openVideoLightbox(url, title) {
+      document.getElementById('videoModalTitle').textContent = title || 'Video Preview';
+      document.getElementById('videoLightboxFrame').src = url;
+      document.getElementById('videoModal').classList.add('open');
+    }
+
+    function closeVideoLightbox() {
+      document.getElementById('videoLightboxFrame').src = '';
+      closeModal('videoModal');
+    }
+
+    function openVerifyPopup(mode = 'inv', btn) {
+      if (btn) setActiveNav(btn);
       document.getElementById('verifyModal').classList.add('open');
       switchVerifyTab(mode);
     }
 
-    async function runQuickVerify() {
-      const q = (document.getElementById('quickVerifyInput')?.value || '').trim();
-      if (!q) {
-        openVerifyPopup('inv');
-        return;
-      }
-      const isInv = q.toUpperCase().startsWith('INV');
-      openVerifyPopup(isInv ? 'inv' : 'phone');
-      if (isInv) {
-        const inp = document.getElementById('modalVerifyInput');
-        if (inp) inp.value = q;
-        await verifyInvoice();
-      } else {
-        const inp = document.getElementById('modalTrackPhoneInput');
-        if (inp) inp.value = q;
-        await trackByPhone();
-      }
-    }
-
     function switchVerifyTab(mode) {
       const isPhone = mode === 'phone';
-      const modalOpen = document.getElementById('verifyModal')?.classList.contains('open');
-
-      const mTabInv = document.getElementById('modalTabVerifyBtn');
-      const mTabPhone = document.getElementById('modalTabTrackBtn');
-      const mPanelInv = document.getElementById('modalVerifyTabInv');
-      const mPanelPhone = document.getElementById('modalVerifyTabPhone');
-
-      if (mTabInv) mTabInv.classList.toggle('active', !isPhone);
-      if (mTabPhone) mTabPhone.classList.toggle('active', isPhone);
-      if (mPanelInv) mPanelInv.style.display = isPhone ? 'none' : 'block';
-      if (mPanelPhone) mPanelPhone.style.display = isPhone ? 'block' : 'none';
-
-      const vTabInv = document.getElementById('tabVerifyBtn');
-      const vTabPhone = document.getElementById('tabTrackBtn');
-      const vPanelInv = document.getElementById('verifyTabInv');
-      const vPanelPhone = document.getElementById('verifyTabPhone');
-
-      if (vTabInv) vTabInv.classList.toggle('active', !isPhone);
-      if (vTabPhone) vTabPhone.classList.toggle('active', isPhone);
-      if (vPanelInv) vPanelInv.style.display = isPhone ? 'none' : 'block';
-      if (vPanelPhone) vPanelPhone.style.display = isPhone ? 'block' : 'none';
-
-      setTimeout(() => {
-        if (modalOpen) {
-          const targetInp = document.getElementById(isPhone ? 'modalTrackPhoneInput' : 'modalVerifyInput');
-          if (targetInp) targetInp.focus();
-        } else {
-          const targetInp = document.getElementById(isPhone ? 'trackPhoneInput' : 'verifyInput');
-          if (targetInp) targetInp.focus();
-        }
-      }, 40);
+      document.getElementById('modalTabVerifyBtn').classList.toggle('active', !isPhone);
+      document.getElementById('modalTabTrackBtn').classList.toggle('active', isPhone);
+      document.getElementById('modalVerifyTabInv').style.display = isPhone ? 'none' : 'block';
+      document.getElementById('modalVerifyTabPhone').style.display = isPhone ? 'block' : 'none';
     }
 
-    function openLoginPopup(tab = 'login') {
-      closeAllMegaMenus();
+    function verifyInvoice() {
+      const q = (document.getElementById('modalVerifyInput').value || '').trim().toUpperCase();
+      const box = document.getElementById('modalVerifyResult');
+      if (!q) { box.innerHTML = `<div style="padding:10px; background:#fef2f2; color:#b91c1c; border-radius:6px; font-size:0.82rem;">অনুগ্রহ করে ইনভয়েস আইডি লিখুন।</div>`; return; }
+      const found = state.orders.find(o => String(o.id || '').toUpperCase().includes(q));
+      if (!found) { box.innerHTML = `<div style="padding:10px; background:#fef2f2; color:#b91c1c; border-radius:6px; font-size:0.82rem;">এই আইডি (${q}) দিয়ে কোনো ইনভয়েস পাওয়া যায়নি।</div>`; return; }
+      box.innerHTML = renderOrderResultCard(found, 'দেখুন');
+    }
+
+    function trackByPhone() {
+      const raw = (document.getElementById('modalTrackPhoneInput').value || '').trim();
+      const norm = normalizePhone(raw);
+      const box = document.getElementById('modalTrackResult');
+      if (!norm || norm.length < 7) { box.innerHTML = `<div style="padding:10px; background:#fef2f2; color:#b91c1c; border-radius:6px; font-size:0.82rem;">সঠিক মোবাইল নম্বর দিন।</div>`; return; }
+      const list = state.orders.filter(o => normalizePhone(o.phone) === norm || String(o.phone || '').includes(raw));
+      if (!list.length) { box.innerHTML = `<div style="padding:10px; background:#eef2f6; border-radius:6px; font-size:0.82rem;">এই নম্বরে (${raw}) কোনো অর্ডার পাওয়া যায়নি।</div>`; return; }
+      box.innerHTML = list.map(o => renderOrderResultCard(o, 'ইনভয়েস')).join('');
+    }
+
+    function renderOrderResultCard(o, btnLabel = 'ইনভয়েস') {
+      return `
+        <div class="search-result-item">
+          <div>
+            <div class="search-res-title">${o.id} • ${o.service}</div>
+            <div class="search-res-sub">${o.name} • ${formatBDT(o.amount)} • ${o.method} • <strong>${o.status}</strong></div>
+          </div>
+          <button type="button" class="mini-search-btn" onclick="openInvoiceById('${o.id}')">${btnLabel}</button>
+        </div>
+      `;
+    }
+
+    function openLoginPopup(tab = 'login', btn) {
+      if (btn) setActiveNav(btn);
       switchAuthTab(tab);
       document.getElementById('loginModal').classList.add('open');
     }
@@ -2822,165 +2314,34 @@
       document.getElementById('authTabRegisterBtn').classList.toggle('active', isReg);
       document.getElementById('authLoginForm').style.display = isReg ? 'none' : 'block';
       document.getElementById('authRegisterForm').style.display = isReg ? 'block' : 'none';
-      document.getElementById('authModalTitle').textContent = isReg ? 'নতুন অ্যাকাউন্ট রেজিস্ট্রেশন' : 'ক্লায়েন্ট লগইন (ঐচ্ছিক)';
+      document.getElementById('authModalTitle').textContent = isReg ? 'নতুন অ্যাকাউন্ট রেজিস্ট্রেশন' : 'ক্লায়েন্ট লগইন';
+    }
+
+    function clientQuickLogin() {
+      const phone = document.getElementById('clientPhone').value.trim();
+      if (!phone) return showToast('মোবাইল নম্বর দিন।');
+      const matched = state.clients.find(c => normalizePhone(c.phone) === normalizePhone(phone));
+      state.currentUser = matched || { name: 'Client', phone };
+      localStorage.setItem('ads_current_user', JSON.stringify(state.currentUser));
+      updateNavUserLabel();
+      closeModal('loginModal');
+      showToast(`স্বাগতম, ${state.currentUser.name}!`);
     }
 
     function registerClientAccount() {
       const name = document.getElementById('regName').value.trim();
       const phone = document.getElementById('regPhone').value.trim();
       const info = document.getElementById('regInfo').value.trim();
-      const msgEl = document.getElementById('regStatusMsg');
-
-      if (!name || !phone) {
-        showToast('অনুগ্রহ করে আপনার নাম ও মোবাইল নম্বর দিন।');
-        return;
-      }
-
-      const existingIdx = state.clients.findIndex(c => normalizePhone(c.phone) === normalizePhone(phone));
-      const clientRecord = {
-        name,
-        phone,
-        info,
-        registeredAt: new Date().toLocaleDateString('en-GB')
-      };
-
-      if (existingIdx >= 0) {
-        state.clients[existingIdx] = clientRecord;
-      } else {
-        state.clients.unshift(clientRecord);
-      }
-
+      if (!name || !phone) return showToast('অনুগ্রহ করে নাম ও মোবাইল নম্বর দিন।');
+      const rec = { name, phone, info };
+      const idx = state.clients.findIndex(c => normalizePhone(c.phone) === normalizePhone(phone));
+      if (idx >= 0) state.clients[idx] = rec; else state.clients.unshift(rec);
       localStorage.setItem('ads_clients', JSON.stringify(state.clients));
-      callGoogleScript({ action: 'register', name, phone, info, registeredAt: clientRecord.registeredAt });
-
-      if (msgEl) {
-        msgEl.textContent = `✅ রেজিস্ট্রেশন সম্পন্ন হয়েছে (${name} • ${phone})!`;
-      }
-      showToast('রেজিস্ট্রেশন সফলভাবে সম্পন্ন হয়েছে!');
-
-      const custNameEl = document.getElementById('custName');
-      const custPhoneEl = document.getElementById('custPhone');
-      if (custNameEl && !custNameEl.value.trim()) custNameEl.value = name;
-      if (custPhoneEl && !custPhoneEl.value.trim()) custPhoneEl.value = phone;
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.remove('open');
-    }
-
-    function renderOrderResultCard(o, btnLabel = 'ইনভয়েস') {
-      return `
-        <div class="search-result-item" style="margin-bottom:8px;">
-          <div>
-            <div class="search-res-title">${o.id || 'INV'} • ${o.service || 'Service'}</div>
-            <div class="search-res-sub">${o.name || 'Client'} • ${formatBDT(o.amount || 0)} • ${o.method || 'N/A'} • <strong>${o.status || 'Pending'}</strong></div>
-          </div>
-          <button type="button" class="mini-search-btn" onclick="openInvoiceById('${o.id}')">${btnLabel}</button>
-        </div>
-      `;
-    }
-
-    function switchView(view, btn) {
-      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
-      const target = document.getElementById('view-' + view);
-      if (target) target.classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    async function verifyInvoice() {
-      const modalOpen = document.getElementById('verifyModal')?.classList.contains('open');
-      const inp = modalOpen
-        ? (document.getElementById('modalVerifyInput') || document.getElementById('verifyInput'))
-        : (document.getElementById('verifyInput') || document.getElementById('modalVerifyInput'));
-      const box = modalOpen
-        ? (document.getElementById('modalVerifyResult') || document.getElementById('verifyResult'))
-        : (document.getElementById('verifyResult') || document.getElementById('modalVerifyResult'));
-
-      const q = (inp ? inp.value : '').trim().toUpperCase();
-      if (!box) return;
-
-      if (!q) {
-        box.innerHTML = `<div style="padding:10px; border-radius:10px; background:#fef2f2; color:#b91c1c; font-size:0.84rem;">অনুগ্রহ করে ইনভয়েস আইডি (যেমন: INV-2026-1001) লিখুন।</div>`;
-        return;
-      }
-
-      let found = state.orders.find(o => String(o.id || '').toUpperCase() === q || String(o.id || '').toUpperCase().includes(q));
-      if (!found && APPS_SCRIPT_URL) {
-        box.innerHTML = `<div style="padding:10px; border-radius:10px; background:#f0f6ff; color:#0046B8; font-size:0.84rem;">Google Script থেকে যাচাই করা হচ্ছে...</div>`;
-        const remote = await callGoogleScript({ action: 'verifyInvoice', invoiceId: q });
-        if (remote && remote.order) {
-          found = remote.order;
-        }
-      }
-
-      if (!found) {
-        box.innerHTML = `<div style="padding:10px; border-radius:10px; background:#fef2f2; color:#b91c1c; font-size:0.84rem;">এই আইডি (${q}) দিয়ে কোনো ইনভয়েস পাওয়া যায়নি।</div>`;
-        return;
-      }
-
-      box.innerHTML = renderOrderResultCard(found, 'দেখুন');
-    }
-
-    async function trackByPhone() {
-      const modalOpen = document.getElementById('verifyModal')?.classList.contains('open');
-      const inp = modalOpen
-        ? (document.getElementById('modalTrackPhoneInput') || document.getElementById('trackPhoneInput'))
-        : (document.getElementById('trackPhoneInput') || document.getElementById('modalTrackPhoneInput'));
-      const box = modalOpen
-        ? (document.getElementById('modalTrackResult') || document.getElementById('trackResult'))
-        : (document.getElementById('trackResult') || document.getElementById('modalTrackResult'));
-
-      const rawPhone = (inp ? inp.value : '').trim();
-      const normQuery = normalizePhone(rawPhone);
-      if (!box) return;
-
-      if (!normQuery || normQuery.length < 7) {
-        box.innerHTML = `<div style="padding:10px; border-radius:10px; background:#fef2f2; color:#b91c1c; font-size:0.84rem;">অনুগ্রহ করে সঠিক মোবাইল নম্বর লিখুন (যেমন: 017XXXXXXXX)।</div>`;
-        return;
-      }
-
-      let list = state.orders.filter(o => {
-        const op = normalizePhone(o.phone);
-        return (op && (op === normQuery || op.endsWith(normQuery) || normQuery.endsWith(op))) || String(o.phone || '').replace(/\s+/g, '').includes(rawPhone.replace(/\s+/g, ''));
-      });
-
-      if (!list.length && APPS_SCRIPT_URL) {
-        box.innerHTML = `<div style="padding:10px; border-radius:10px; background:#f0f6ff; color:#0046B8; font-size:0.84rem;">Google Script থেকে অর্ডার খোঁজা হচ্ছে...</div>`;
-        const remote = await callGoogleScript({ action: 'trackByPhone', phone: rawPhone, normalizedPhone: normQuery });
-        if (remote && Array.isArray(remote.orders)) {
-          list = remote.orders;
-        }
-      }
-
-      if (!list.length) {
-        box.innerHTML = `<div style="padding:10px; border-radius:10px; background:#f1f5f9; font-size:0.84rem;">এই নম্বরে (${rawPhone}) কোনো অর্ডার পাওয়া যায়নি।</div>`;
-        return;
-      }
-
-      box.innerHTML = list.map(o => renderOrderResultCard(o, 'ইনভয়েস')).join('');
-    }
-
-    async function clientQuickLogin() {
-      const p = document.getElementById('clientPhone').value.trim();
-      if (!p) return showToast('মোবাইল নম্বর দিন।');
-      let matchedClient = state.clients.find(c => normalizePhone(c.phone) === normalizePhone(p));
-      if (!matchedClient && APPS_SCRIPT_URL) {
-        const remote = await callGoogleScript({ action: 'login', phone: p, normalizedPhone: normalizePhone(p) });
-        if (remote && remote.client) {
-          matchedClient = remote.client;
-        }
-      }
+      state.currentUser = rec;
+      localStorage.setItem('ads_current_user', JSON.stringify(state.currentUser));
+      updateNavUserLabel();
       closeModal('loginModal');
-      const trackInp = document.getElementById('modalTrackPhoneInput') || document.getElementById('trackPhoneInput');
-      if (trackInp) trackInp.value = p;
-      openVerifyPopup('phone');
-      await trackByPhone();
-      if (matchedClient) {
-        showToast(`স্বাগতম, ${matchedClient.name}!`);
-      }
+      showToast(`রেজিস্ট্রেশন সম্পন্ন হয়েছে! স্বাগতম, ${name}`);
     }
 
     function loginAdmin() {
@@ -2990,7 +2351,7 @@
         document.getElementById('adminDashboardBox').style.display = 'block';
         renderAdminDashboard();
       } else {
-        showToast('ভুল অ্যাডমিন পাসওয়ার্ড!');
+        showToast('ভুল অ্যাডমিন পাসওয়ার্ড!');
       }
     }
 
@@ -3006,9 +2367,9 @@
         state.dollarRate = val;
         localStorage.setItem('ads_dollar_rate', val);
         updateRateBadges();
-        showToast(`নতুন ডলার রেট সেভ হয়েছে: $1 = ৳${val}`);
+        showToast(`নতুন ডলার রেট সেভ হয়েছে: $1 = ৳${val}`);
       } else {
-        showToast('অনুগ্রহ করে ৮০ থেকে ৩০০ এর মধ্যে রেট দিন।');
+        showToast('৮০ থেকে ৩০০ এর মধ্যে রেট দিন।');
       }
     }
 
@@ -3020,24 +2381,22 @@
         else if (o.method === 'Nagad') nagad += Number(o.amount || 0);
         else later += Number(o.amount || 0);
       });
-
       document.getElementById('adminStatsGrid').innerHTML = `
-        <div class="stat-card"><div class="stat-label">মোট আয় (Total)</div><div class="stat-val">${formatBDT(total)}</div></div>
-        <div class="stat-card"><div class="stat-label">bKash</div><div class="stat-val" style="color:#e2136e;">${formatBDT(bkash)}</div></div>
-        <div class="stat-card"><div class="stat-label">Nagad</div><div class="stat-val" style="color:#f7941d;">${formatBDT(nagad)}</div></div>
+        <div class="stat-card"><div class="stat-label">মোট আয় (Total)</div><div class="stat-val">${formatBDT(total)}</div></div>
+        <div class="stat-card"><div class="stat-label">bKash</div><div class="stat-val" style="color:#be185d;">${formatBDT(bkash)}</div></div>
+        <div class="stat-card"><div class="stat-label">Nagad</div><div class="stat-val" style="color:#c2410c;">${formatBDT(nagad)}</div></div>
         <div class="stat-card"><div class="stat-label">Pay Later</div><div class="stat-val" style="color:#475569;">${formatBDT(later)}</div></div>
       `;
-
       const list = document.getElementById('adminOrdersList');
       list.innerHTML = state.orders.length ? state.orders.map(o => `
         <div class="search-result-item">
           <div>
             <div class="search-res-title">${o.id} • ${o.name} (${o.phone})</div>
-            <div class="search-res-sub">${o.service} • ${o.pkg} • ${formatBDT(o.amount)} (${o.method})</div>
+            <div class="search-res-sub">${o.service} • ${o.pkg} • ${formatBDT(o.amount)} • ${o.method}</div>
           </div>
-          <button type="button" class="mini-search-btn" onclick="openInvoiceById('${o.id}')">ইনভয়েস</button>
+          <button type="button" class="mini-search-btn" onclick="openInvoiceById('${o.id}')">ইনভয়েস</button>
         </div>
-      `).join('') : '<div style="font-size:0.84rem; color:#64748b;">এখনো কোনো অর্ডার নেই।</div>';
+      `).join('') : '<div style="font-size:0.82rem; color:var(--muted);">এখনো কোনো অর্ডার নেই।</div>';
     }
 
     function toggleFaq(btn) {
@@ -3045,65 +2404,46 @@
       if (item) item.classList.toggle('open');
     }
 
-    function scrollToFaqs() {
-      switchView('home');
-      setTimeout(() => {
-        const el = document.getElementById('faqsSection');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 60);
-    }
-
     function hideMiniSearch() {
       const box = document.getElementById('miniSearchResults');
-      box.style.display = 'none';
-      box.innerHTML = '';
+      if (box) { box.style.display = 'none'; box.innerHTML = ''; }
     }
 
     function runMiniSearch() {
-      const q = document.getElementById('miniSearchInput').value.trim().toLowerCase();
+      const q = (document.getElementById('miniSearchInput').value || '').trim().toLowerCase();
       const box = document.getElementById('miniSearchResults');
       if (!q) { hideMiniSearch(); return; }
-
-      const matches = [];
-      if (q.includes('dollar') || q.includes('rate') || q.includes('ডলার') || q.includes('boost')) {
-        matches.push({ title: `লাইভ ডলার রেট: $1 = ৳${state.dollarRate}`, sub: 'Facebook / Google Ads কাস্টম ডলার বুস্ট', action: `openServiceModal('fb-ads')`, btn: 'অর্ডার' });
-      }
-      if (q.includes('verify') || q.includes('invoice') || q.includes('track') || q.includes('ইনভয়েস')) {
-        matches.push({ title: 'ইনভয়েস যাচাই ও ট্র্যাকিং', sub: 'লগইন ছাড়াই INV- আইডি বা মোবাইল নম্বর চেক করুন', action: `openVerifyPopup('inv')`, btn: 'যাচাই' });
-      }
-      if (q.includes('coupon') || q.includes('offer') || q.includes('ads10') || q.includes('discount') || q.includes('ছাড়')) {
-        matches.push({ title: '১০% ছাড় — কুপন কোড: ADS10', sub: 'প্রথম অর্ডার সম্পন্ন করা নম্বরে পরবর্তী অর্ডারে ১০% ছাড়।', action: `openAllServicesModal()`, btn: 'অর্ডার' });
-      }
-
-      SERVICES.forEach(s => {
-        if (s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q)) {
-          matches.push({ title: `${s.icon} ${s.name}`, sub: s.desc, action: `openServiceModal('${s.id}')`, btn: 'গ্রহণ করুন' });
-        }
-      });
-
+      const matches = SERVICES.filter(s => s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.id.toLowerCase().includes(q));
       box.style.display = 'flex';
-      box.innerHTML = matches.length ? matches.map(m => `
+      if (!matches.length) {
+        box.innerHTML = `<div class="search-result-item"><div class="search-res-sub">“${q}” এর সাথে মিলে এমন কোনো সার্ভিস পাওয়া যায়নি।</div></div>`;
+        return;
+      }
+      box.innerHTML = matches.map(s => `
         <div class="search-result-item">
           <div>
-            <div class="search-res-title">${m.title}</div>
-            <div class="search-res-sub">${m.sub}</div>
+            <div class="search-res-title">${s.icon} ${s.name}</div>
+            <div class="search-res-sub">${s.desc}</div>
           </div>
-          <button type="button" class="mini-search-btn" onclick="${m.action}">${m.btn}</button>
+          <button type="button" class="srv-order-btn" style="width:auto;" onclick="openServiceModal('${s.id}')">অর্ডার করুন →</button>
         </div>
-      `).join('') : `<div class="search-res-sub">"${q}" এর সাথে মিল পাওয়া যায়নি। চেষ্টা করুন: boost, dollar, graphic, invoice, ads10।</div>`;
+      `).join('');
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      updateRateBadges();
-      renderServices();
-      startBannerAutoPlay();
-      if (window.location.search.includes('admin=true') || window.location.hash === '#admin') {
-        switchView('admin');
-      }
-      if (window.location.hash === '#register' || window.location.search.includes('register=1')) {
-        openLoginPopup('register');
-      }
-    });
+    function submitConsultation(e) {
+      e.preventDefault();
+      const name = document.getElementById('consultName').value.trim();
+      const phone = document.getElementById('consultPhone').value.trim();
+      if (!name || !phone) return;
+      showToast(`ধন্যবাদ ${name}! ২৪ ঘণ্টার মধ্যে ${phone} নম্বরে কল করা হবে।`);
+      e.target.reset();
+    }
+
+    // INIT
+    updateRateBadges();
+    updateNavUserLabel();
+    renderServices();
+    startBannerAutoPlay();
   </script>
 </body>
 </html>
