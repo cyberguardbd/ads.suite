@@ -1770,11 +1770,12 @@
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbwp5OiRIpoGaOgvUwG82aN9ymS1RCXX0SuITzKKv094T7_-kk9rQWAXVDQk7Fm6xDE-/exec';
 
     async function callAuthAPI(payload) {
-      if (!GAS_URL || GAS_URL === 'https://script.google.com/macros/s/AKfycbwp5OiRIpoGaOgvUwG82aN9ymS1RCXX0SuITzKKv094T7_-kk9rQWAXVDQk7Fm6xDE-/exec') {
+      if (!GAS_URL || GAS_URL === 'YOUR_WEB_APP_URL_HERE') {
         return {
           ok: false,
-          message: 'https://script.google.com/macros/s/AKfycbwp5OiRIpoGaOgvUwG82aN9ymS1RCXX0SuITzKKv094T7_-kk9rQWAXVDQk7Fm6xDE-/exec'
+          message: 'GAS_URL সেট করা হয়নি।'
         };
+      
       }
       const res = await fetch(GAS_URL, {
         method: 'POST',
