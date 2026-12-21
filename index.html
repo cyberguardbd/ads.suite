@@ -1767,13 +1767,13 @@
   <script>
     const DEFAULT_RATE = 150;
     const ADMIN_PASS_HASH = 'PASTE_YOUR_64_CHAR_HASH_HERE';
-    const GAS_URL = 'YOUR_WEB_APP_URL_HERE';
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbwp5OiRIpoGaOgvUwG82aN9ymS1RCXX0SuITzKKv094T7_-kk9rQWAXVDQk7Fm6xDE-/exec';
 
     async function callAuthAPI(payload) {
-      if (!GAS_URL || GAS_URL === 'YOUR_WEB_APP_URL_HERE') {
+      if (!GAS_URL || GAS_URL === 'https://script.google.com/macros/s/AKfycbwp5OiRIpoGaOgvUwG82aN9ymS1RCXX0SuITzKKv094T7_-kk9rQWAXVDQk7Fm6xDE-/exec';) {
         return {
           ok: false,
-          message: 'প্রথমে কোডের GAS_URL-এ আপনার Google Apps Script Web App URL বসান।'
+          message: 'https://script.google.com/macros/s/AKfycbwp5OiRIpoGaOgvUwG82aN9ymS1RCXX0SuITzKKv094T7_-kk9rQWAXVDQk7Fm6xDE-/exec'
         };
       }
       const res = await fetch(GAS_URL, {
