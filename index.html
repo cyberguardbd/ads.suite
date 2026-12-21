@@ -1441,7 +1441,7 @@
           <label class="form-label">পাসওয়ার্ড</label>
           <input type="password" id="loginPass" class="field-input" placeholder="••••••••" />
         </div>
-        <button type="button" class="btn-blue" style="width:100%;" onclick="showToast(https://script.google.com/macros/s/AKfycbwp5OiRIpoGaOgvUwG82aN9ymS1RCXX0SuITzKKv094T7_-kk9rQWAXVDQk7Fm6xDE-/exec)">লগইন করুন</button>
+        <button type="button" class="btn-blue" style="width:100%;" onclick="showToast('লগইন করতে Google Apps Script URL (GAS_URL) সেট করুন।')">লগইন করুন</button>
       </div>
 
       <div id="authRegisterForm" style="display:none;">
@@ -1461,7 +1461,7 @@
           <label class="form-label">পাসওয়ার্ড</label>
           <input type="password" id="regPass" class="field-input" placeholder="••••••••" />
         </div>
-        <button type="button" class="btn-blue" style="width:100%;" onclick="showToast(const GAS_URL = 'https://script.google.com/macros/s/AKfycbwp5OiRIpoGaOgvUwG82aN9ymS1RCXX0SuITzKKv094T7_-kk9rQWAXVDQk7Fm6xDE-/exec';)">রেজিস্ট্রেশন করুন</button>
+        <button type="button" class="btn-blue" style="width:100%;" onclick="showToast('রেজিস্ট্রেশন করতে Google Apps Script URL (GAS_URL) সেট করুন।')">রেজিস্ট্রেশন করুন</button>
       </div>
 
       <div id="authForgotForm" style="display:none;">
@@ -1767,16 +1767,16 @@
   <script>
     const DEFAULT_RATE = 150;
     const ADMIN_PASS_HASH = 'PASTE_YOUR_64_CHAR_HASH_HERE';
-    const GAS_URL = 'https://script.google.com/macros/s/AKfycbwp5OiRIpoGaOgvUwG82aN9ymS1RCXX0SuITzKKv094T7_-kk9rQWAXVDQk7Fm6xDE-/exec';
+    const GAS_URL = 'YOUR_WEB_APP_URL_HERE';
 
     async function callAuthAPI(payload) {
-if (!GAS_URL || GAS_URL ==='https://script.google.com/macros/s/AKfycbwp5OiRIpoGaOgvUwG82aN9ymS1RCXX0SuITzKKv094T7_-kk9rQWAXVDQk7Fm6xDE-/exec') {
+      if (!GAS_URL || GAS_URL === 'YOUR_WEB_APP_URL_HERE') {
         return {
           ok: false,
-          message: const GAS_URL ='https://script.google.com/macros/s/AKfycbwp5OiRIpoGaOgvUwG82aN9ymS1RCXX0SuITzKKv094T7_-kk9rQWAXVDQk7Fm6xDE-/exec'
+          message: 'প্রথমে কোডের GAS_URL-এ আপনার Google Apps Script Web App URL বসান।'
         };
       }
-      const res = await fetch(const GAS_URL = 'https://script.google.com/macros/s/AKfycbwp5OiRIpoGaOgvUwG82aN9ymS1RCXX0SuITzKKv094T7_-kk9rQWAXVDQk7Fm6xDE-/exec', {
+      const res = await fetch(GAS_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
