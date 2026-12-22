@@ -24,6 +24,94 @@
       --radius: 14px;
     }
 
+    /* DARK / BLACK THEME (1-CLICK TOGGLE) */
+    body.dark-mode {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-soft: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --blue-soft: rgba(37, 99, 235, 0.22);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+    body.dark-mode .top-nav { background: rgba(15, 23, 42, 0.94); border-bottom-color: #1e293b; }
+    body.dark-mode .brand-name, body.dark-mode .sec-title, body.dark-mode .srv-name,
+    body.dark-mode .calc-title, body.dark-mode .video-title, body.dark-mode .info-card h3,
+    body.dark-mode .faq-q, body.dark-mode .footer-col h4, body.dark-mode .modal-title,
+    body.dark-mode .form-label, body.dark-mode .stat-val, body.dark-mode .d-btn,
+    body.dark-mode .drawer-head strong, body.dark-mode .gallery-cap { color: #f8fafc; }
+    body.dark-mode .panel, body.dark-mode .video-panel, body.dark-mode .video-card,
+    body.dark-mode .srv-card, body.dark-mode .calc-card, body.dark-mode .faq-item,
+    body.dark-mode .faq-q, body.dark-mode .site-footer, body.dark-mode .drawer,
+    body.dark-mode .menu-toggle, body.dark-mode .modal-card, body.dark-mode .res-item,
+    body.dark-mode .asrv, body.dark-mode .inv-sheet, body.dark-mode .preset-btn,
+    body.dark-mode .tab-btn:not(.active), body.dark-mode .field-input,
+    body.dark-mode .field-textarea, body.dark-mode .tier-card:not(.active),
+    body.dark-mode .pay-card:not(.selected), body.dark-mode .gallery-card {
+      background: #0f172a !important;
+      color: #f8fafc !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode .info-card, body.dark-mode .calc-input-box, body.dark-mode .total-bar,
+    body.dark-mode .stat-card, body.dark-mode .inv-box {
+      background: #1e293b !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode .calc-input-box input { color: #f8fafc; }
+    body.dark-mode .modal-close { background: #1e293b; color: #f8fafc; border-color: #334155; }
+    body.dark-mode .nav-quick-track { background: rgba(37, 99, 235, 0.25); color: #bfdbfe; border-color: rgba(96, 165, 250, 0.4); }
+    body.dark-mode .tier-card,
+    body.dark-mode .tier-card div,
+    body.dark-mode .pay-card,
+    body.dark-mode .pay-num-box strong,
+    body.dark-mode .box-soft,
+    body.dark-mode .box-soft strong,
+    body.dark-mode .total-bar,
+    body.dark-mode .total-bar span,
+    body.dark-mode .o-step,
+    body.dark-mode .modal-card strong,
+    body.dark-mode .modal-card label {
+      color: #f8fafc !important;
+    }
+    body.dark-mode .tier-card.active,
+    body.dark-mode .pay-card.selected {
+      background: rgba(37, 99, 235, 0.28) !important;
+      border-color: #60a5fa !important;
+    }
+    body.dark-mode #customDollarSection,
+    body.dark-mode #customDollarSection div,
+    body.dark-mode .box-soft[style*="background:#fff"] {
+      background: #1e293b !important;
+      border-color: #334155 !important;
+      color: #f8fafc !important;
+    }
+    body.dark-mode #modalTotalBill,
+    body.dark-mode #checkoutSummaryAmount,
+    body.dark-mode #dollarBdtVal {
+      color: #60a5fa !important;
+    }
+    body.dark-mode .mini-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border-color: #334155;
+    }
+    .theme-toggle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    body.dark-mode .theme-toggle-btn { background: #1e293b; color: #facc15; border-color: #334155; }
+    .theme-toggle-btn:hover { background: var(--blue-soft); border-color: var(--blue); }
+
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -48,18 +136,6 @@
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
-    }
-    @keyframes chipFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
-    }
-    @keyframes chipGlowPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.25); }
-      50% { box-shadow: 0 0 12px 1px rgba(96, 165, 250, 0.45); }
-    }
-    @keyframes chipShimmer {
-      0% { left: -120%; }
-      100% { left: 160%; }
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -153,30 +229,6 @@
     }
     .menu-toggle:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
 
-    /* LANGUAGE TOGGLE BUTTON (CENTERED BETWEEN ORDER TRACKING & MENU) */
-    .lang-toggle-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      height: 38px;
-      padding: 0 11px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--navy);
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      white-space: nowrap;
-      flex-shrink: 0;
-      position: relative;
-      z-index: 2;
-      transition: all 0.16s ease;
-    }
-    .lang-toggle-btn:hover { background: var(--blue-soft); color: var(--blue-dark); border-color: #bfdbfe; }
-    .lang-toggle-btn svg { flex-shrink: 0; }
-
     /* SLIDE-OUT HAMBURGER DRAWER */
     .drawer-backdrop {
       display: none;
@@ -266,23 +318,9 @@
       transition: opacity 0.38s ease, transform 0.38s ease;
     }
     .hero h1 span, .hero h1 em { color: #60a5fa; font-style: normal; }
-    .hero h1.is-switching { opacity: 0; transform: translateY(8px); }
-    .hero p { font-size: 0.94rem; color: #cbd5e1; margin-bottom: 18px; line-height: 1.65; }
+    .hero p { font-size: 0.94rem; color: #cbd5e1; margin-bottom: 18px; line-height: 1.65; transition: opacity 0.38s ease, transform 0.38s ease; }
+    .hero p.is-switching { opacity: 0; transform: translateY(6px); }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; align-items: center; }
-    .easy-pay-wrap { position: relative; display: inline-flex; flex-direction: column; align-items: flex-start; }
-    .easy-pay-panel {
-      display: none;
-      margin-top: 10px;
-      background: rgba(15, 23, 42, 0.94);
-      border: 1px solid rgba(96, 165, 250, 0.45);
-      border-radius: 12px;
-      padding: 10px 12px;
-      box-shadow: 0 12px 28px rgba(2, 6, 23, 0.35);
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-    .easy-pay-panel.open { display: inline-flex; }
     .ep-chip {
       background: #ffffff;
       border-radius: 8px;
@@ -295,20 +333,8 @@
       min-width: 78px;
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
     }
-    .ep-chip img {
-      max-height: 22px;
-      max-width: 68px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      display: block;
-    }
-    .ep-chip-fallback {
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      display: none;
-    }
+    .ep-chip img { max-height: 22px; max-width: 68px; width: auto; height: auto; object-fit: contain; display: block; }
+    .ep-chip-fallback { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.2px; display: none; }
     .btn-blue {
       background: var(--blue);
       color: #fff;
@@ -350,13 +376,7 @@
       box-shadow: 0 20px 44px rgba(2, 6, 23, 0.38);
       animation: fadeInUp 0.45s ease both;
     }
-    .calc-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .calc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
     .calc-title { font-size: 0.98rem; font-weight: 800; color: var(--navy); }
     .rate-pill {
       background: var(--blue-soft);
@@ -414,7 +434,7 @@
     }
     .calc-total strong { font-size: 1.32rem; color: #60a5fa; }
 
-    /* TIGHT, BALANCED SECTIONS */
+    /* SECTIONS */
     .section { padding: 24px 0; }
     .panel {
       background: #fff;
@@ -426,205 +446,190 @@
     .sec-head { text-align: center; margin-bottom: 16px; }
     .sec-kicker {
       display: inline-block;
-      background: var(--blue-soft);
-      color: var(--blue-dark);
-      font-size: 0.7rem;
+      font-size: 0.74rem;
       font-weight: 800;
+      color: var(--blue);
+      letter-spacing: 0.6px;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
-      padding: 3px 10px;
-      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .sec-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .sec-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* 3-STEP PROCESS CARDS (MATCHING SCREENSHOT DESIGN) */
+    .process-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+    }
+    .process-heading {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+    .process-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .process-step-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    body.dark-mode .process-step-card {
+      background: #0f172a !important;
+      border-color: #334155 !important;
+    }
+    .process-step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 6px;
     }
-    .sec-title { font-size: 1.25rem; font-weight: 800; color: var(--navy); }
-    .sec-sub { font-size: 0.82rem; color: var(--muted); }
-
-    /* 3. SERVICES GRID */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .srv-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--blue);
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-    .srv-card:hover { transform: translateY(-3px); border-color: var(--blue); box-shadow: 0 10px 22px rgba(37, 99, 235, 0.12); }
-    .srv-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      background: var(--blue-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-    }
-    .srv-name { font-size: 0.9rem; font-weight: 800; color: var(--navy); }
-    .srv-price {
-      display: inline-block;
-      background: var(--blue-soft);
-      color: var(--blue-dark);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-      width: fit-content;
-    }
-    .srv-desc { font-size: 0.76rem; color: var(--muted); }
-    .srv-order-btn {
-      width: 100%;
-      background: var(--blue);
-      color: #fff;
-      border: none;
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-    .srv-order-btn:hover { background: var(--blue-dark); }
-
-    /* 4. VIDEO SHOWCASE */
-    .video-panel {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .video-panel .sec-title { color: var(--navy); }
-    .video-panel .sec-sub { color: var(--muted); }
-    .video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .video-card {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .video-thumb {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: var(--navy);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      overflow: hidden;
-    }
-    .video-thumb svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .video-thumb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 3; }
-    .v-badge {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      z-index: 2;
-      background: rgba(11, 16, 32, 0.8);
-      color: #fff;
-      font-size: 0.66rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .v-dur {
-      position: absolute;
-      bottom: 8px;
-      right: 8px;
-      z-index: 2;
-      background: rgba(11, 16, 32, 0.85);
-      color: #fff;
-      font-size: 0.66rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 5px;
-    }
-    .play-circle {
-      position: relative;
-      z-index: 2;
+    .process-icon-circle {
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      background: rgba(37, 99, 235, 0.9);
-      border: 2px solid #fff;
-      color: #fff;
+      background: #2563eb;
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding-left: 3px;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+      flex-shrink: 0;
     }
-    .video-meta { padding: 12px; text-align: center; display: flex; flex-direction: column; gap: 4px; flex: 1; }
-    .video-title { font-size: 0.88rem; font-weight: 800; color: var(--navy); }
-    .video-sub { font-size: 0.74rem; color: var(--muted); margin-bottom: 6px; }
-    .video-actions { display: flex; gap: 6px; margin-top: auto; }
-    .mini-btn {
-      flex: 1;
-      background: var(--blue-soft);
-      color: var(--blue-dark);
-      border: 1px solid #bfdbfe;
-      border-radius: 7px;
-      padding: 6px 8px;
-      font-size: 0.72rem;
+    .process-big-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #e2e8f0;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+    body.dark-mode .process-big-num { color: #334155; }
+    .process-step-card h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0;
+    }
+    body.dark-mode .process-step-card h3,
+    body.dark-mode .process-heading { color: #f8fafc; }
+    .process-step-card p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.55;
+    }
+    @media (max-width: 780px) {
+      .process-cards-grid { grid-template-columns: 1fr; }
+    }
+
+    /* AUTH MODAL (MATCHING SCREENSHOT DESIGN) */
+    .auth-card {
+      border-top: none !important;
+      border-radius: 20px !important;
+      padding: 24px 20px !important;
+      position: relative;
+    }
+    .auth-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .auth-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    body.dark-mode .auth-title { color: #f8fafc; }
+    .auth-seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 18px;
+    }
+    body.dark-mode .auth-seg { background: #1e293b; }
+    .auth-seg-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 9px;
+      transition: all 0.18s ease;
+    }
+    .auth-seg-btn.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    body.dark-mode .auth-seg-btn { color: #94a3b8; }
+    body.dark-mode .auth-seg-btn.active { background: #0f172a; color: #f8fafc; }
+    .auth-forgot-link {
+      display: block;
+      width: fit-content;
+      margin: 14px auto 12px;
+      background: none;
+      border: none;
+      color: #2563eb;
+      font-size: 0.86rem;
       font-weight: 700;
     }
-    .mini-btn:hover { background: var(--blue); color: #fff; }
-
-    /* 5. MINI SEARCH */
-    .search-bar { display: flex; gap: 8px; }
-    .field-input, .field-textarea {
-      width: 100%;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-family: inherit;
-      font-size: 0.85rem;
-      background: #fff;
-      color: var(--text);
-      outline: none;
-    }
-    .field-input:focus, .field-textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
-    .search-results { display: none; flex-direction: column; gap: 6px; margin-top: 8px; }
-    .res-item {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 12px;
+    .auth-or {
       display: flex;
-      justify-content: space-between;
       align-items: center;
       gap: 10px;
+      color: #64748b;
+      font-size: 0.78rem;
+      margin: 14px 0;
     }
-
-    /* 6. REVIEWS MARQUEE */
-    .marquee-wrap { overflow: hidden; width: 100%; }
-    .marquee-track {
-      display: flex;
-      gap: 12px;
-      width: max-content;
-      animation: marqueeScroll 32s linear infinite;
+    .auth-or::before, .auth-or::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e2e8f0;
     }
-    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
-    .review-card {
-      width: 280px;
-      flex-shrink: 0;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--blue);
+    body.dark-mode .auth-or::before, body.dark-mode .auth-or::after { background: #334155; }
+    .google-auth-btn {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
       border-radius: 10px;
-      padding: 13px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0f172a;
     }
-    .review-stars { color: #f59e0b; font-size: 0.86rem; margin-bottom: 4px; }
-    .review-text { font-size: 0.78rem; color: var(--text); margin-bottom: 6px; }
-    .review-author { font-size: 0.72rem; font-weight: 700; color: var(--blue-dark); }
+    .google-auth-btn:hover { background: #f8fafc; border-color: #94a3b8; }
+    body.dark-mode .google-auth-btn { background: #1e293b; border-color: #334155; color: #f8fafc; }
 
     /* 7. WINNING FORMULA + BOOST BANNER */
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -647,7 +652,6 @@
     }
     .info-card h3 { font-size: 0.92rem; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
     .info-card p { font-size: 0.78rem; color: var(--muted); }
-
     .boost-banner {
       background: linear-gradient(125deg, var(--navy), #1e3a8a, var(--blue), var(--navy));
       background-size: 260% 260%;
@@ -658,40 +662,12 @@
       margin-top: 14px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: nowrap;
-    }
-    .boost-left { font-size: 0.9rem; font-weight: 800; white-space: nowrap; }
-    .boost-right { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
-    .pay-chip {
-      background: #fff;
-      border-radius: 999px;
-      padding: 3px 9px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      height: 26px;
-    }
-    .boost-order-btn {
-      background: #fff;
-      color: var(--navy);
-      border: none;
-      padding: 7px 14px;
-      border-radius: 7px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      white-space: nowrap;
+      justify-content: center;
+      text-align: center;
     }
 
     /* 9. FAQs */
-    .faq-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 8px;
-      overflow: hidden;
-      background: #fff;
-    }
+    .faq-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; overflow: hidden; background: #fff; }
     .faq-item.open { border-color: var(--blue); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.1); }
     .faq-q {
       width: 100%;
@@ -708,14 +684,7 @@
       transition: all 0.2s ease;
     }
     .faq-item.open .faq-q { background: var(--blue); color: #fff; }
-    .faq-a {
-      display: none;
-      padding: 12px 14px;
-      font-size: 0.8rem;
-      color: var(--text);
-      background: var(--blue-soft);
-      border-top: 1px solid #bfdbfe;
-    }
+    .faq-a { display: none; padding: 12px 14px; font-size: 0.8rem; color: var(--text); background: var(--blue-soft); border-top: 1px solid #bfdbfe; }
     .faq-item.open .faq-a { display: block; }
 
     /* 10. CTA BANNER */
@@ -729,7 +698,7 @@
     .cta-box h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 6px; }
     .cta-box p { font-size: 0.86rem; color: #dbeafe; margin-bottom: 14px; }
 
-    /* 11. CONSULTATION + OFFICE LOCATION BANNER & MAP */
+    /* 11. CONSULTATION + OFFICE LOCATION */
     .consult-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 16px; align-items: stretch; }
     .office-banner {
       background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
@@ -742,23 +711,11 @@
       margin-bottom: 10px;
     }
     .office-meta { font-size: 0.82rem; color: var(--text); margin-bottom: 10px; line-height: 1.6; }
-    .office-map-wrap {
-      width: 100%;
-      flex: 1;
-      min-height: 220px;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
+    .office-map-wrap { width: 100%; flex: 1; min-height: 220px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
     .office-map-wrap iframe { width: 100%; height: 100%; min-height: 220px; border: 0; display: block; }
 
-    /* 12. 4-COLUMN WHITE FOOTER + UPDATED SOCIAL SVGs */
-    .site-footer {
-      background: #fff;
-      border-top: 1px solid var(--border);
-      padding: 28px 0 18px;
-      margin-top: 12px;
-    }
+    /* 12. FOOTER */
+    .site-footer { background: #fff; border-top: 1px solid var(--border); padding: 28px 0 18px; margin-top: 12px; }
     .footer-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
     .footer-col h4 { font-size: 0.9rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
     .footer-links { list-style: none; display: flex; flex-direction: column; gap: 6px; }
@@ -773,208 +730,238 @@
     }
     .footer-links button:hover, .footer-links a:hover { color: var(--blue); }
     .social-row { display: flex; gap: 8px; margin-top: 10px; }
-    .social-circle {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      transition: transform 0.16s ease;
-    }
+    .social-circle { width: 36px; height: 36px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #fff; transition: transform 0.16s ease; }
     .social-circle:hover { transform: translateY(-2px); }
     .sc-wa { background: #25d366; }
-    .sc-fb { background: #1877f2; }
-    .sc-tg { background: #229ed9; }
-    .footer-bottom {
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--muted);
+    /* ORDER TRACKING, INPUTS, SERVICES, VIDEO & FOOTER MISSING FIX */
+    .field-input, .field-textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+      outline: none;
     }
-
-    /* FLOATING WHATSAPP */
-    .wa-float {
-      position: fixed;
-      right: 16px;
-      bottom: 16px;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: #25d366;
-      color: #fff;
-      border: 2px solid #fff;
+    .field-input:focus, .field-textarea:focus {
+      border-color: var(--blue);
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .srv-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 90;
-      animation: waPulse 2.2s infinite;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
-
-    /* TOAST */
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 22px;
-      transform: translateX(-50%) translateY(16px);
-      background: var(--navy);
+    .srv-card:hover { transform: translateY(-2px); border-color: var(--blue); }
+    .srv-icon { font-size: 1.5rem; }
+    .srv-name { font-size: 0.94rem; font-weight: 800; color: var(--navy); }
+    .srv-price { font-size: 0.78rem; font-weight: 700; color: var(--blue-dark); background: var(--blue-soft); padding: 2px 8px; border-radius: 999px; display: inline-block; }
+    .srv-desc { font-size: 0.78rem; color: var(--muted); }
+    .srv-order-btn {
+      width: 100%;
+      background: var(--blue);
       color: #fff;
-      padding: 9px 16px;
-      border-radius: 999px;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 10px;
       font-size: 0.8rem;
       font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 200;
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .video-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .video-thumb { position: relative; cursor: pointer; aspect-ratio: 16/9; overflow: hidden; }
+    .video-thumb svg { width: 100%; height: 100%; display: block; }
+    .v-badge, .v-dur { position: absolute; font-size: 0.7rem; font-weight: 700; color: #fff; background: rgba(15,23,42,0.75); padding: 2px 8px; border-radius: 6px; }
+    .v-badge { top: 8px; left: 8px; }
+    .v-dur { bottom: 8px; right: 8px; }
+    .play-circle {
+      position: absolute; inset: 0; margin: auto; width: 46px; height: 46px; border-radius: 50%;
+      background: rgba(37,99,235,0.9); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1rem;
+    }
+    .video-meta { padding: 12px; }
+    .video-title { font-size: 0.9rem; font-weight: 800; color: var(--navy); }
+    .video-sub { font-size: 0.76rem; color: var(--muted); margin: 2px 0 8px; }
+    .video-actions { display: flex; gap: 6px; }
+    .mini-btn {
+      flex: 1; background: var(--bg); border: 1px solid var(--border); color: var(--navy);
+      padding: 6px 8px; border-radius: 8px; font-size: 0.74rem; font-weight: 700;
+    }
+    .res-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: #fff; margin-bottom: 6px;
+    }
 
-    /* MODALS */
+    /* MODALS, TABS, TOAST & FLOATING WHATSAPP FIX */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(11, 16, 32, 0.65);
+      z-index: 200;
+      background: rgba(11, 16, 32, 0.62);
       backdrop-filter: blur(4px);
-      z-index: 120;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      padding: 14px;
       overflow-y: auto;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
       width: 100%;
-      max-width: 540px;
-      background: #fff;
-      border-radius: 14px;
-      border-top: 4px solid var(--blue);
-      padding: 18px;
-      box-shadow: 0 22px 46px rgba(2, 6, 23, 0.35);
-      animation: modalZoomIn 0.2s ease both;
+      max-width: 520px;
       max-height: 90vh;
       overflow-y: auto;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.35);
+      animation: modalZoomIn 0.2s ease both;
+      position: relative;
     }
     .modal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding-bottom: 10px;
       margin-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
-    .modal-title { font-size: 1rem; font-weight: 800; color: var(--navy); }
+    .modal-title { font-size: 1.05rem; font-weight: 800; color: var(--navy); }
     .modal-close {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--bg);
-      font-weight: 800;
+      background: var(--surface-soft);
       color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      flex-shrink: 0;
     }
-
-    .tabs { display: flex; gap: 6px; margin-bottom: 12px; overflow-x: auto; }
+    .modal-close:hover { background: #fee2e2; color: #dc2626; border-color: #fecaca; }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
     .tab-btn {
       flex: 1;
-      white-space: nowrap;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
       padding: 8px 10px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--navy);
+      white-space: nowrap;
     }
-    .tab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
-
+    .tab-btn.active { background: var(--blue); color: #fff; }
+    .form-group { margin-bottom: 10px; }
+    .form-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .box-soft { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; font-size: 0.8rem; }
+    .total-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--blue-soft); border: 1px solid #bfdbfe; border-radius: 10px;
+      padding: 10px 12px; margin-bottom: 12px; font-weight: 700;
+    }
+    .order-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+    .o-step { text-align: center; font-size: 0.72rem; font-weight: 700; padding: 6px 4px; border-radius: 8px; background: var(--bg); color: var(--muted); }
+    .o-step.active { background: var(--blue-soft); color: var(--blue-dark); border: 1px solid #bfdbfe; }
     .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
     .tier-card {
-      border: 1.5px solid var(--border);
-      border-radius: 9px;
-      padding: 9px 6px;
-      text-align: center;
-      background: var(--surface-soft);
-      cursor: pointer;
+      border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 8px; text-align: center; cursor: pointer; background: #fff;
     }
     .tier-card.active { border-color: var(--blue); background: var(--blue-soft); }
-    .box-soft { background: var(--blue-soft); border: 1px solid #bfdbfe; border-radius: 9px; padding: 10px 12px; margin-bottom: 10px; font-size: 0.78rem; }
-    .total-bar { display: flex; justify-content: space-between; align-items: center; background: var(--bg); padding: 10px 12px; border-radius: 9px; font-weight: 800; margin-bottom: 10px; }
-    .pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
-    .pay-card { border: 1.5px solid var(--border); border-radius: 9px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+    .pay-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .pay-card {
+      border: 1.5px solid var(--border); border-radius: 10px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; background: #fff; text-align: center;
+    }
     .pay-card.selected { border-color: var(--blue); background: var(--blue-soft); }
-    .pay-num-box { background: var(--blue-soft); border: 1.5px dashed var(--blue); border-radius: 9px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .form-group { margin-bottom: 9px; }
-    .form-label { display: block; font-size: 0.76rem; font-weight: 700; margin-bottom: 3px; color: var(--navy); }
-
-    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .pay-num-box {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      border: 1px dashed var(--blue); background: var(--blue-soft); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;
+    }
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .gallery-card { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; }
     .gallery-card img { width: 100%; height: 140px; object-fit: cover; display: block; }
-    .gallery-cap { padding: 7px 9px; font-size: 0.78rem; font-weight: 700; text-align: center; color: var(--navy); }
-
+    .gallery-cap { padding: 8px 10px; font-size: 0.78rem; font-weight: 700; color: var(--navy); }
     .all-srv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-
-    /* ORDER STEP PROGRESS BAR */
-    .order-steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .stat-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+    .stat-label { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+    .stat-val { font-size: 1.15rem; font-weight: 800; color: var(--navy); margin-top: 2px; }
+    .inv-sheet { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .inv-head { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 10px; }
+    .inv-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; font-size: 0.78rem; }
+    .inv-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
+    .inv-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 0.8rem; }
+    .inv-table th, .inv-table td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+    .inv-table th { background: var(--surface-soft); }
+    .inv-note { margin-top: 8px; font-size: 0.72rem; color: var(--muted); text-align: center; }
+    .wa-float {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 90;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+      animation: waPulse 2.4s infinite;
     }
-    .o-step {
-      text-align: center;
-      font-size: 0.72rem;
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.82rem;
       font-weight: 700;
-      color: var(--muted);
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 4px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 300;
+      max-width: 90vw;
+      text-align: center;
     }
-    .o-step.active {
-      background: var(--blue-soft);
-      color: var(--blue-dark);
-      border-color: var(--blue);
-    }
-    .o-step.done {
-      background: #dcfce7;
-      color: #166534;
-      border-color: #86efac;
-    }
-
-    /* CORPORATE A4 INVOICE */
-    .inv-sheet { border: 1px solid #cbd5e1; border-top: 5px solid var(--blue); border-radius: 10px; padding: 18px; background: #fff; font-size: 0.8rem; }
-    .inv-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 10px; gap: 10px; }
-    .inv-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-    .inv-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 8px; padding: 9px; font-size: 0.76rem; }
-    .inv-table { width: 100%; border-collapse: collapse; margin: 10px 0; }
-    .inv-table th { background: var(--navy); color: #fff; padding: 8px; text-align: left; font-size: 0.74rem; }
-    .inv-table td { border-bottom: 1px solid var(--border); padding: 8px; }
-    .inv-note { margin-top: 12px; padding: 9px; background: var(--blue-soft); border: 1px dashed #93c5fd; border-radius: 8px; text-align: center; font-weight: 700; color: var(--navy); font-size: 0.74rem; }
-
-    /* ADMIN */
-    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
-    .stat-card { background: var(--surface-soft); border: 1px solid var(--border); border-top: 3px solid var(--blue); border-radius: 8px; padding: 10px; }
-    .stat-label { font-size: 0.72rem; color: var(--muted); }
-    .stat-val { font-size: 1.05rem; font-weight: 800; color: var(--navy); }
-    .asrv { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-top: 8px; }
-    .asrv-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
-    .asrv-prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
-    [hidden] { display: none !important; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 960px) {
       .hero-grid { grid-template-columns: 1fr; gap: 20px; }
       .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .boost-banner { flex-wrap: wrap; justify-content: center; text-align: center; }
-      .boost-left, .boost-right { flex-wrap: wrap; justify-content: center; white-space: normal; }
       .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 780px) {
-      .video-grid, .grid-3, .consult-grid { grid-template-columns: 1fr; }
-      .all-srv-grid { grid-template-columns: 1fr; }
+      .video-grid, .grid-3, .consult-grid, .all-srv-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 560px) {
       .services-grid, .gallery-grid, .inv-meta, .footer-grid { grid-template-columns: 1fr; }
@@ -983,11 +970,7 @@
       .hero-actions { flex-direction: column; align-items: stretch; }
       .hero-actions .btn-blue, .hero-actions .btn-ghost { width: 100%; }
       .tier-grid, .pay-grid, .asrv-prices, .stats-grid { grid-template-columns: 1fr; }
-      .order-steps { gap: 4px; }
-      .o-step { font-size: 0.68rem; padding: 6px 2px; }
       .modal-card { padding: 14px; }
-      .tabs { gap: 4px; padding-bottom: 4px; }
-      .tab-btn { font-size: 0.72rem; padding: 7px 8px; }
       .panel { padding: 16px 12px; }
     }
     @media print {
@@ -1021,6 +1004,7 @@
           <span class="live-dot" aria-hidden="true"></span>
           <span class="txt" id="navTrackTxt">Order Tracking</span>
         </button>
+        <button type="button" class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Toggle Dark/Light Theme" title="Black / White Theme">🌙</button>
         <button type="button" class="menu-toggle" id="menuToggle" onclick="toggleDrawer(true)" aria-label="Menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -1054,11 +1038,10 @@
       <div>
         <span class="hero-badge">ডিজিটাল এজেন্সি · বাংলাদেশ</span>
         <h1 id="heroRotatingTitle">আপনার ব্যবসার ডিজিটাল গ্রোথ, <em>এক জায়গায়</em></h1>
-        <p>Facebook ও Google Ads, ডিজাইন ও ওয়েবসাইট — প্যাকেজ বেছে নিন, bKash বা Nagad-এ পেমেন্ট করুন, আর অনলাইনে অর্ডারের অবস্থা দেখুন।</p>
+        <p id="heroRotatingSub">Facebook ও Google Ads, ডিজাইন ও ওয়েবসাইট — প্যাকেজ বেছে নিন, bKash বা Nagad-এ পেমেন্ট করুন, আর অনলাইনে অর্ডারের অবস্থা দেখুন।</p>
         <div class="hero-actions">
           <button type="button" class="btn-blue" onclick="document.getElementById('servicesSection').scrollIntoView({behavior:'smooth'})">সার্ভিস দেখুন →</button>
           <button type="button" class="btn-ghost" onclick="openVerifyPopup('inv')">অর্ডার ট্র্যাক করুন</button>
-          <button type="button" class="btn-ghost" id="easyPayBtn" onclick="openSimpleModal('easyPayModal')">Easy Payment</button>
         </div>
       </div>
 
@@ -1207,7 +1190,7 @@
           </div>
         </div>
 
-        <div class="boost-banner" id="promoBannerBox" style="padding:14px 20px; border-radius:12px; justify-content:center; text-align:center;">
+        <div class="boost-banner" id="promoBannerBox" style="padding:14px 20px; border-radius:12px;">
           <div id="promoBannerTitle" style="font-size:0.96rem; font-weight:800; line-height:1.4;">আপনার ব্যবসার প্রচারণা শুরু করুন আজই — দ্রুত রেজাল্ট ও স্বচ্ছ রিপোর্টিং</div>
         </div>
       </div>
@@ -1217,14 +1200,48 @@
   <!-- 8. 3-STEP ORDER PROCESS & WHY CHOOSE ADS SUITE -->
   <section class="section" id="processSection">
     <div class="container">
-      <div class="panel">
-        <div class="sec-head"><h2 class="sec-title" id="processHeading">মাত্র তিন ধাপে অর্ডার</h2></div>
-        <div class="grid-3" id="processGrid" style="margin-bottom:18px;">
-          <div class="info-card"><span class="step-badge">01</span><h3>সার্ভিস বেছে নিন</h3><p>সার্ভিস ও প্যাকেজ নির্বাচন করে প্রয়োজনীয় তথ্য দিন।</p></div>
-          <div class="info-card"><span class="step-badge">02</span><h3>অর্ডার রিভিউ করুন</h3><p>মূল্য, ডলার বাজেট ও মোট টাকা মিলিয়ে নিন।</p></div>
-          <div class="info-card"><span class="step-badge">03</span><h3>পেমেন্ট করুন</h3><p>bKash বা Nagad-এ পাঠিয়ে Transaction ID জমা দিন।</p></div>
+      <div class="process-kicker">প্রক্রিয়া</div>
+      <h2 class="process-heading" id="processHeading">মাত্র তিন ধাপে অর্ডার</h2>
+      <div class="process-cards-grid" id="processGrid">
+        <div class="process-step-card">
+          <div class="process-step-top">
+            <div class="process-icon-circle">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            </div>
+            <span class="process-big-num">01</span>
+          </div>
+          <h3>সার্ভিস বেছে নিন</h3>
+          <p>সার্ভিস ও প্যাকেজ নির্বাচন করে প্রয়োজনীয় তথ্য দিন।</p>
         </div>
-        <div class="sec-head"><h2 class="sec-title" id="whyHeading">কেন ADS SUITE?</h2></div>
+
+        <div class="process-step-card">
+          <div class="process-step-top">
+            <div class="process-icon-circle">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>
+            </div>
+            <span class="process-big-num">02</span>
+          </div>
+          <h3>অর্ডার রিভিউ করুন</h3>
+          <p>মূল্য, ডলার বাজেট ও মোট টাকা এক নজরে মিলিয়ে নিন।</p>
+        </div>
+
+        <div class="process-step-card">
+          <div class="process-step-top">
+            <div class="process-icon-circle">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+            </div>
+            <span class="process-big-num">03</span>
+          </div>
+          <h3>পেমেন্ট করুন</h3>
+          <p>bKash বা Nagad-এ পাঠিয়ে Transaction ID জমা দিন।</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="sec-head">
+          <span class="sec-kicker">কেন ADS SUITE</span>
+          <h2 class="sec-title" id="whyHeading">সহজ, স্বচ্ছ ও নির্ভরযোগ্য</h2>
+        </div>
         <div class="grid-3" id="whyGrid">
           <div class="info-card"><h3>💲 স্বচ্ছ মূল্য</h3><p>প্যাকেজের দাম ও ডলার রেট আগে থেকেই দেখা যায়।</p></div>
           <div class="info-card"><h3>🧾 অনলাইন ইনভয়েস</h3><p>অর্ডার করলেই ইনভয়েস, প্রিন্ট বা PDF সেভ করুন।</p></div>
@@ -1300,91 +1317,99 @@
           <a class="btn-blue" style="width:fit-content; margin-bottom:10px; padding:8px 14px; font-size:0.8rem;" href="https://www.google.com/maps/search/?api=1&query=Ranks+Tower+Milk+Vita+Road+Mirpur+6+Dhaka+1216" target="_blank" rel="noopener">📍 ম্যাপে রাস্তা দেখুন</a>
           <div class="office-map-wrap">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d1132.5338505458674!2d90.35673178292272!3d23.816815079847288!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sMilk%20Vita%20Road%20Mirpur%206%20Dhaka%201216!5e1!3m2!1sen!2sus!4v1797860295898!5m2!1sen!2sus"
-              width="100%"
-              height="100%"
-              style="border:0;"
-              allowfullscreen=""
-              loading="lazy"
-              referrerpolicy="strict-origin-when-cross-origin"
-              title="ADS SUITE Office Map"></iframe>
+              src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d1132.5338505458674!2d90.35673178292272!2d23.816815079847288!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sMilk%20Vita%20Road%20Mirpur%206%20Dhaka%201216!5e1!3m2!1sen!2sus!4v1797860295898!5m2!1sen!2sus"
+              width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin" title="ADS SUITE Office Map"></iframe>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 12. 4-COLUMN WHITE FOOTER -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h4>About</h4>
-          <p style="font-size:0.8rem; color:var(--muted); line-height:1.6;">
-            ADS SUITE একটি নির্ভরযোগ্য ডিজিটাল গ্রোথ ও ওয়েব এজেন্সি। স্বচ্ছ ডলার রেট, প্রফেশনাল অ্যাডস ম্যানেজমেন্ট ও দ্রুত ইনভয়েস সাপোর্টের মাধ্যমে আমরা ব্যবসার সেলস বাড়াতে সহায়তা করি।
-          </p>
-        </div>
-        <div class="footer-col">
-          <h4>Explore</h4>
-          <ul class="footer-links">
-            <li><button type="button" onclick="openSimpleModal('aboutModal')">About Us</button></li>
-            <li><button type="button" onclick="openAllServicesModal()">Services</button></li>
-            <li><button type="button" onclick="openVerifyPopup('inv')">Order Tracking</button></li>
-            <li><button type="button" onclick="openSimpleModal('galleryModal')">Gallery</button></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Legal</h4>
-          <ul class="footer-links">
-            <li><a href="javascript:void(0)" onclick="showToast('Privacy Policy: আপনার তথ্য সম্পূর্ণ নিরাপদ রাখা হয়।')">Privacy Policy</a></li>
-            <li><a href="javascript:void(0)" onclick="showToast('Terms & Conditions: স্বচ্ছ পেমেন্ট ও ডেলিভারি নীতিমালা।')">Terms &amp; Conditions</a></li>
-            <li><button type="button" onclick="openLoginPopup('login')">Client Login</button></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Contact</h4>
-          <div style="font-size:0.8rem; color:var(--muted); line-height:1.65;">
-            <div>Phone: <strong>01411-105900</strong></div>
-            <div>Email: <strong>info@adssuite.online</strong></div>
-            <div>Ranks Tower, Milk Vita Road, Mirpur-1216</div>
-          </div>
-          <div class="social-row">
-            <a class="social-circle sc-wa" href="https://wa.me/8801411105900" target="_blank" rel="noopener" aria-label="WhatsApp">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
-            </a>
-            <a class="social-circle sc-fb" href="https://facebook.com/adssuite" target="_blank" rel="noopener" aria-label="Facebook">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
-            </a>
-            <a class="social-circle sc-tg" href="https://t.me/adssuite" target="_blank" rel="noopener" aria-label="Telegram">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">Copyright © 2026 <strong>ADS SUITE</strong>. All Rights Reserved.</div>
-    </div>
-  </footer>
-
-  <!-- FLOATING WHATSAPP -->
-  <a href="https://wa.me/8801411105900" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp Support">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  <!-- FLOATING WHATSAPP & TOAST -->
+  <a class="wa-float" href="https://wa.me/8801411105900" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
   </a>
-
   <div class="toast" id="toastBox"></div>
 
-  <!-- ABOUT MODAL -->
-  <div class="modal-backdrop" id="aboutModal" onclick="if(event.target===this) closeModal('aboutModal')">
-    <div class="modal-card">
-      <div class="modal-head">
-        <div class="modal-title">ℹ️ About ADS SUITE</div>
-        <button type="button" class="modal-close" onclick="closeModal('aboutModal')">✕</button>
+  <!-- LOGIN / REGISTER / FORGOT PASSWORD MODAL (MATCHING SCREENSHOT) -->
+  <div class="modal-backdrop" id="loginModal" onclick="if(event.target===this) closeModal('loginModal')">
+    <div class="modal-card auth-card" style="max-width:420px;">
+      <button type="button" class="modal-close" style="position:absolute; top:16px; right:16px;" onclick="closeModal('loginModal')">✕</button>
+      <div class="auth-title" id="authModalTitle">আপনার অ্যাকাউন্ট</div>
+      <div class="auth-sub" id="authModalSub">অর্ডার করতে ও অগ্রগতি দেখতে লগইন করুন।</div>
+
+      <div class="auth-seg" id="authSegBar">
+        <button type="button" class="auth-seg-btn active" id="authTabLoginBtn" onclick="switchAuthTab('login')">লগইন</button>
+        <button type="button" class="auth-seg-btn" id="authTabRegisterBtn" onclick="switchAuthTab('register')">রেজিস্ট্রেশন</button>
       </div>
-      <div style="background:linear-gradient(135deg,var(--navy),var(--blue)); color:#fff; padding:16px; border-radius:10px; text-align:center; margin-bottom:12px;">
-        <div style="font-size:1.1rem; font-weight:800;">ADS SUITE — Digital Growth &amp; Web Agency</div>
-        <p style="font-size:0.82rem; color:#dbeafe; margin-top:4px;">স্বচ্ছ ডলার রেট, কার্যকর অ্যাডস ক্যাম্পেইন এবং আধুনিক ওয়েব সল্যুশনের বিশ্বস্ত ঠিকানা।</p>
+
+      <div id="authLoginForm">
+        <div class="form-group">
+          <label class="form-label">ইমেইল</label>
+          <input type="email" id="loginEmail" class="field-input" style="padding:11px 12px; border-radius:10px;" placeholder="" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">পাসওয়ার্ড</label>
+          <input type="password" id="loginPass" class="field-input" style="padding:11px 12px; border-radius:10px;" placeholder="" />
+        </div>
+        <button type="button" class="btn-blue" style="width:100%; padding:12px; font-size:0.95rem; border-radius:10px; margin-top:4px;" onclick="submitLogin()">লগইন করুন</button>
+        <button type="button" class="auth-forgot-link" id="authTabForgotBtn" onclick="switchAuthTab('forgot')">পাসওয়ার্ড ভুলে গেছেন?</button>
+        <div class="auth-or">অথবা</div>
+        <button type="button" class="google-auth-btn" onclick="showToast('Google Login চালু করতে Firebase/OAuth ক্লায়েন্ট আইডি যুক্ত করুন।')">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/><path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+          Google দিয়ে চালিয়ে যান
+        </button>
       </div>
-      <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);">
-        <div class="stat-card" style="text-align:center;"><div class="stat-val">500+</div><div class="stat-label">ক্যাম্পেইন</div></div>
+
+      <div id="authRegisterForm" style="display:none;">
+        <div class="form-group">
+          <label class="form-label">পূর্ণ নাম</label>
+          <input type="text" id="regName" class="field-input" style="padding:11px 12px; border-radius:10px;" placeholder="" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">মোবাইল নম্বর</label>
+          <input type="tel" id="regPhone" class="field-input" style="padding:11px 12px; border-radius:10px;" placeholder="01XXXXXXXXX" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">ইমেইল</label>
+          <input type="email" id="regEmail" class="field-input" style="padding:11px 12px; border-radius:10px;" placeholder="" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)</label>
+          <input type="password" id="regPass" class="field-input" style="padding:11px 12px; border-radius:10px;" placeholder="" />
+        </div>
+        <button type="button" class="btn-blue" style="width:100%; padding:12px; font-size:0.95rem; border-radius:10px; margin-top:4px;" onclick="submitRegister()">অ্যাকাউন্ট খুলুন</button>
+        <div class="auth-or">অথবা</div>
+        <button type="button" class="google-auth-btn" onclick="showToast('Google Login চালু করতে Firebase/OAuth ক্লায়েন্ট আইডি যুক্ত করুন।')">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/><path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 000 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+          Google দিয়ে চালিয়ে যান
+        </button>
+      </div>
+
+      <div id="authForgotForm" style="display:none;">
+        <div id="forgotStep1">
+          <div class="form-group">
+            <label class="form-label">আপনার রেজিস্টার্ড ইমেইল</label>
+            <input type="email" id="forgotEmail" class="field-input" style="padding:11px 12px; border-radius:10px;" placeholder="you@example.com" />
+          </div>
+          <button type="button" class="btn-blue" style="width:100%; padding:12px;" onclick="sendForgotOtp()">OTP পাঠান</button>
+        </div>
+        <div id="forgotStep2" style="display:none;">
+          <div class="form-group">
+            <label class="form-label">৬ সংখ্যার OTP</label>
+            <input type="text" id="forgotOtp" class="field-input" placeholder="123456" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">নতুন পাসওয়ার্ড</label>
+            <input type="password" id="forgotNewPass" class="field-input" placeholder="••••••••" />
+          </div>
+          <button type="button" class="btn-blue" style="width:100%; padding:12px;" onclick="submitResetPassword()">পাসওয়ার্ড পরিবর্তন করুন</button>
+        </div>
+        <div id="forgotStatusMsg" style="font-size:0.78rem; margin-top:8px;"></div>
+        <button type="button" class="auth-forgot-link" onclick="switchAuthTab('login')">← লগইনে ফিরে যান</button>
       </div>
     </div>
   </div>
@@ -1415,125 +1440,6 @@
       <div style="display:flex; gap:8px;">
         <a href="https://wa.me/8801411105900" target="_blank" rel="noopener" class="btn-blue" style="flex:1; background:#16a34a; border-color:#16a34a;">WhatsApp</a>
         <a href="tel:01411105900" class="btn-blue" style="flex:1;">কল করুন</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- LOGIN / REGISTER / FORGOT PASSWORD MODAL -->
-  <div class="modal-backdrop" id="loginModal" onclick="if(event.target===this) closeModal('loginModal')">
-    <div class="modal-card" style="max-width:440px;">
-      <div class="modal-head">
-        <div class="modal-title" id="authModalTitle">ক্লায়েন্ট লগইন</div>
-        <button type="button" class="modal-close" onclick="closeModal('loginModal')">✕</button>
-      </div>
-      <div class="tabs">
-        <button type="button" class="tab-btn active" id="authTabLoginBtn" onclick="switchAuthTab('login')">লগইন</button>
-        <button type="button" class="tab-btn" id="authTabRegisterBtn" onclick="switchAuthTab('register')">রেজিস্ট্রেশন</button>
-        <button type="button" class="tab-btn" id="authTabForgotBtn" onclick="switchAuthTab('forgot')">পাসওয়ার্ড ভুলে গেছেন?</button>
-      </div>
-
-      <div id="authLoginForm">
-        <div class="form-group">
-          <label class="form-label">ইমেইল</label>
-          <input type="email" id="loginEmail" class="field-input" placeholder="you@example.com" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">পাসওয়ার্ড</label>
-          <input type="password" id="loginPass" class="field-input" placeholder="••••••••" />
-        </div>
-        <button type="button" class="btn-blue" style="width:100%;" onclick="showToast('https://script.google.com/macros/s/AKfycbwp5OiRIpoGaOgvUwG82aN9ymS1RCXX0SuITzKKv094T7_-kk9rQWAXVDQk7Fm6xDE-/exec')">লগইন করুন</button>
-      </div>
-
-      <div id="authRegisterForm" style="display:none;">
-        <div class="form-group">
-          <label class="form-label">আপনার নাম</label>
-          <input type="text" id="regName" class="field-input" placeholder="পূর্ণ নাম" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">মোবাইল নম্বর</label>
-          <input type="tel" id="regPhone" class="field-input" placeholder="01XXXXXXXXX" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">ইমেইল</label>
-          <input type="email" id="regEmail" class="field-input" placeholder="you@example.com" />
-        </div>
-        <div class="form-group">
-          <label class="form-label">পাসওয়ার্ড</label>
-          <input type="password" id="regPass" class="field-input" placeholder="••••••••" />
-        </div>
-        <button type="button" class="btn-blue" style="width:100%;" onclick="showToast('https://script.google.com/macros/s/AKfycbwp5OiRIpoGaOgvUwG82aN9ymS1RCXX0SuITzKKv094T7_-kk9rQWAXVDQk7Fm6xDE-/exec')">রেজিস্ট্রেশন করুন</button>
-      </div>
-
-      <div id="authForgotForm" style="display:none;">
-        <div id="forgotStep1">
-          <div class="form-group">
-            <label class="form-label">আপনার রেজিস্টার্ড ইমেইল</label>
-            <input type="email" id="forgotEmail" class="field-input" placeholder="you@example.com" />
-          </div>
-          <button type="button" class="btn-blue" style="width:100%;" onclick="sendForgotOtp()">OTP পাঠান</button>
-        </div>
-        <div id="forgotStep2" style="display:none;">
-          <div class="form-group">
-            <label class="form-label">৬ সংখ্যার OTP</label>
-            <input type="text" id="forgotOtp" class="field-input" placeholder="123456" />
-          </div>
-          <div class="form-group">
-            <label class="form-label">নতুন পাসওয়ার্ড</label>
-            <input type="password" id="forgotNewPass" class="field-input" placeholder="••••••••" />
-          </div>
-          <button type="button" class="btn-blue" style="width:100%;" onclick="submitResetPassword()">পাসওয়ার্ড পরিবর্তন করুন</button>
-        </div>
-        <div id="forgotStatusMsg" style="font-size:0.78rem; margin-top:8px;"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- EASY PAYMENT 1-2-3 STEP POPUP MODAL -->
-  <div class="modal-backdrop" id="easyPayModal" onclick="if(event.target===this) closeModal('easyPayModal')">
-    <div class="modal-card" style="max-width:500px;">
-      <div class="modal-head">
-        <div class="modal-title">💳 Easy Payment — অর্ডার ও পেমেন্ট গাইড</div>
-        <button type="button" class="modal-close" onclick="closeModal('easyPayModal')">✕</button>
-      </div>
-
-      <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
-        <div style="background:var(--surface-soft); border:1px solid var(--border); border-left:4px solid var(--blue); border-radius:10px; padding:11px 12px;">
-          <strong style="color:var(--navy); font-size:0.88rem;">১. সার্ভিস বা কাস্টম ডলার বেছে নিন</strong>
-          <p style="font-size:0.78rem; color:var(--muted); margin-top:2px;">পছন্দের সার্ভিস, প্যাকেজ অথবা কাস্টম ডলার ($) বুস্ট পরিমাণ নির্বাচন করে <strong>“অর্ডার করুন”</strong> বাটনে ক্লিক করুন।</p>
-        </div>
-
-        <div style="background:var(--surface-soft); border:1px solid var(--border); border-left:4px solid var(--blue); border-radius:10px; padding:11px 12px;">
-          <strong style="color:var(--navy); font-size:0.88rem;">২. পেমেন্ট সম্পন্ন করুন (Send Money)</strong>
-          <p style="font-size:0.78rem; color:var(--muted); margin-top:2px;">নিচের যেকোনো মাধ্যমে মোট বিল পাঠান (Personal: <strong>01600005959</strong>):</p>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
-            <span class="ep-chip" data-logo-slot="bkash" title="bKash" style="border:1px solid var(--border);">
-              <img src="bkash-logo.png" alt="bKash" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
-              <span class="ep-chip-fallback" style="color:#E2136E;">bKash</span>
-            </span>
-            <span class="ep-chip" data-logo-slot="nagad" title="Nagad" style="border:1px solid var(--border);">
-              <img src="nagad-logo.png" alt="Nagad" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
-              <span class="ep-chip-fallback" style="color:#ED1C24;">Nagad</span>
-            </span>
-            <span class="ep-chip" data-logo-slot="rocket" title="Rocket" style="border:1px solid var(--border);">
-              <img src="rocket-logo.png" alt="Rocket" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
-              <span class="ep-chip-fallback" style="color:#8C3494;">Rocket</span>
-            </span>
-            <span class="ep-chip" data-logo-slot="bank" title="Bank" style="border:1px solid var(--border);">
-              <img src="bank-logo.png" alt="Bank" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
-              <span class="ep-chip-fallback" style="color:#1E3A8A;">Bank</span>
-            </span>
-          </div>
-        </div>
-
-        <div style="background:var(--surface-soft); border:1px solid var(--border); border-left:4px solid var(--blue); border-radius:10px; padding:11px 12px;">
-          <strong style="color:var(--navy); font-size:0.88rem;">৩. TrxID জমা দিন ও ইনভয়েস নিন</strong>
-          <p style="font-size:0.78rem; color:var(--muted); margin-top:2px;">পেমেন্টের Transaction ID (TrxID) লিখে অর্ডার কনফার্ম করুন। সাথে সাথেই <strong>A4 ইনভয়েস</strong> পাবেন এবং <strong>Order Tracking</strong> থেকে অর্ডারের অবস্থা দেখতে পারবেন।</p>
-        </div>
-      </div>
-
-      <div style="display:flex; gap:8px;">
-        <button type="button" class="mini-btn" onclick="copyTextValue('01600005959', this)">নম্বর কপি করুন</button>
-        <button type="button" class="btn-blue" style="flex:1;" onclick="closeModal('easyPayModal'); openAllServicesModal();">এখনই অর্ডার করুন →</button>
       </div>
     </div>
   </div>
@@ -1616,11 +1522,15 @@
         </div>
         <div class="pay-grid">
           <div class="pay-card selected" id="payCardBkash" onclick="selectPayMethod('bKash')">
-            <svg width="74" height="24" viewBox="0 0 120 40"><path d="M18 6L30 22L22 30L10 18L18 6Z" fill="#e2136e"/><text x="42" y="27" font-family="Arial" font-size="22" font-weight="800" fill="#e2136e">bKash</text></svg>
+            <svg width="74" height="24" viewBox="0 0 120 40" aria-label="bKash"><path d="M18 6L30 22L22 30L10 18L18 6Z" fill="#e2136e"/><path d="M22 30L34 18L26 10L18 6L22 30Z" fill="#d12053" opacity="0.85"/><text x="42" y="27" font-family="Arial, sans-serif" font-size="22" font-weight="800" fill="#e2136e">bKash</text></svg>
             <span style="font-size:0.7rem; color:var(--muted);">Send Money</span>
           </div>
           <div class="pay-card" id="payCardNagad" onclick="selectPayMethod('Nagad')">
-            <svg width="78" height="24" viewBox="0 0 130 40"><circle cx="20" cy="20" r="14" fill="#ed1c24"/><text x="42" y="27" font-family="Arial" font-size="21" font-weight="800" fill="#ed1c24">Nagad</text></svg>
+            <svg width="78" height="24" viewBox="0 0 130 40" aria-label="Nagad"><circle cx="20" cy="20" r="14" fill="#ed1c24"/><path d="M14 25L20 11L26 25L20 21L14 25Z" fill="#f7941d"/><text x="42" y="27" font-family="Arial, sans-serif" font-size="21" font-weight="800" fill="#ed1c24">Nagad</text></svg>
+            <span style="font-size:0.7rem; color:var(--muted);">Send Money</span>
+          </div>
+          <div class="pay-card" id="payCardRocket" onclick="selectPayMethod('Rocket')">
+            <svg width="82" height="24" viewBox="0 0 138 40" aria-label="Rocket"><rect x="4" y="6" width="28" height="28" rx="8" fill="#8c3494"/><path d="M18 11C22 14 23 19 23 23H13C13 19 14 14 18 11Z" fill="#fff"/><circle cx="18" cy="18" r="2" fill="#8c3494"/><text x="38" y="27" font-family="Arial, sans-serif" font-size="20" font-weight="800" fill="#8c3494">Rocket</text></svg>
             <span style="font-size:0.7rem; color:var(--muted);">Send Money</span>
           </div>
         </div>
@@ -1697,7 +1607,6 @@
         <div class="modal-title">🔐 Admin Panel</div>
         <button type="button" class="modal-close" onclick="closeModal('adminModal')">✕</button>
       </div>
-
       <div id="adminLoginBox">
         <div class="form-group">
           <label class="form-label">অ্যাডমিন পাসওয়ার্ড</label>
@@ -1705,7 +1614,6 @@
         </div>
         <button type="button" class="btn-blue" style="width:100%;" onclick="loginAdmin()">প্রবেশ করুন →</button>
       </div>
-
       <div id="adminDashboardBox" style="display:none;">
         <div class="tabs">
           <button type="button" class="tab-btn active" data-at="over" onclick="adminTab('over')">ওভারভিউ</button>
@@ -1713,20 +1621,12 @@
           <button type="button" class="tab-btn" data-at="srv" onclick="adminTab('srv')">সার্ভিস ও মূল্য</button>
           <button type="button" class="tab-btn" data-at="set" onclick="adminTab('set')">সেটিংস</button>
         </div>
-
-        <div data-tab="over">
-          <div class="stats-grid" id="adminStatsGrid"></div>
-        </div>
-
-        <div data-tab="ord" hidden>
-          <div id="adminOrdersList" style="display:flex; flex-direction:column; gap:8px;"></div>
-        </div>
-
+        <div data-tab="over"><div class="stats-grid" id="adminStatsGrid"></div></div>
+        <div data-tab="ord" hidden><div id="adminOrdersList" style="display:flex; flex-direction:column; gap:8px;"></div></div>
         <div data-tab="srv" hidden>
           <button type="button" class="btn-blue" style="width:100%; margin-bottom:8px;" onclick="addService()">+ নতুন সার্ভিস যোগ করুন</button>
           <div id="adminSrvList"></div>
         </div>
-
         <div data-tab="set" hidden>
           <div class="box-soft" style="background:#fff; border-color:var(--border);">
             <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
@@ -1745,7 +1645,6 @@
             <input type="number" min="0" max="90" id="setPct" class="field-input" style="margin-bottom:8px;" />
             <button type="button" class="btn-blue" style="width:100%;" onclick="saveSettings()">সেটিংস সেভ করুন</button>
           </div>
-
           <div class="box-soft" style="background:#fff; border-color:var(--border);">
             <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
               <strong>🖼️ গ্যালারি ছবি ম্যানেজমেন্ট</strong>
@@ -1758,7 +1657,6 @@
             <div id="adminGalleryList" style="display:flex; flex-direction:column; gap:6px; margin-top:8px;"></div>
           </div>
         </div>
-
         <button type="button" class="btn-blue" style="background:#dc2626; border-color:#dc2626; margin-top:12px;" onclick="logoutAdmin()">লগআউট</button>
       </div>
     </div>
@@ -1771,11 +1669,7 @@
 
     async function callAuthAPI(payload) {
       if (!GAS_URL || GAS_URL === 'YOUR_WEB_APP_URL_HERE') {
-        return {
-          ok: false,
-          message: 'GAS_URL সেট করা হয়নি।'
-        };
-      
+        return { ok: false, message: 'GAS_URL সেট করা হয়নি।' };
       }
       const res = await fetch(GAS_URL, {
         method: 'POST',
@@ -1810,12 +1704,8 @@
 
     function adminTab(tab) {
       state.tab = tab;
-      document.querySelectorAll('#adminDashboardBox [data-at]').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.at === tab);
-      });
-      document.querySelectorAll('#adminDashboardBox [data-tab]').forEach(panel => {
-        panel.hidden = panel.dataset.tab !== tab;
-      });
+      document.querySelectorAll('#adminDashboardBox [data-at]').forEach(btn => btn.classList.toggle('active', btn.dataset.at === tab));
+      document.querySelectorAll('#adminDashboardBox [data-tab]').forEach(panel => panel.hidden = panel.dataset.tab !== tab);
     }
 
     function logoutAdmin() {
@@ -1828,61 +1718,21 @@
 
     const SERVICES = [
       { id: 'fb-ads', icon: '📢', name: 'Facebook & Instagram Ads', desc: 'টার্গেটেড বুস্টিং ও ক্যাম্পেইন সেটআপ', hasDollar: true,
-        tiers: {
-          basic: { price: 500, items: ['1 Campaign Setup', '1 Ad Set Setup', 'Basic Audience Targeting'] },
-          standard: { price: 1200, items: ['Up to 2 Campaigns', 'Detailed Interest Targeting', '7-Day Report'] },
-          premium: { price: 1800, items: ['Full Funnel Strategy', 'Retargeting & A/B Testing', '14-Day Support'] }
-        }
-      },
+        tiers: { basic: { price: 500, items: ['1 Campaign Setup', '1 Ad Set Setup', 'Basic Audience Targeting'] }, standard: { price: 1200, items: ['Up to 2 Campaigns', 'Detailed Interest Targeting', '7-Day Report'] }, premium: { price: 1800, items: ['Full Funnel Strategy', 'Retargeting & A/B Testing', '14-Day Support'] } } },
       { id: 'google-ads', icon: '🔍', name: 'Google Ads Management', desc: 'সার্চ ও হাই-ইনটেন্ট কি-ওয়ার্ড অ্যাডস', hasDollar: true,
-        tiers: {
-          basic: { price: 800, items: ['1 Search Campaign', 'Up to 15 Keywords', 'Basic Targeting'] },
-          standard: { price: 1800, items: ['2 Campaigns', 'Negative Keyword List', '7-Day Monitoring'] },
-          premium: { price: 2700, items: ['Search + Display', 'Conversion Tracking', 'Monthly Report'] }
-        }
-      },
+        tiers: { basic: { price: 800, items: ['1 Search Campaign', 'Up to 15 Keywords', 'Basic Targeting'] }, standard: { price: 1800, items: ['2 Campaigns', 'Negative Keyword List', '7-Day Monitoring'] }, premium: { price: 2700, items: ['Search + Display', 'Conversion Tracking', 'Monthly Report'] } } },
       { id: 'smm', icon: '📱', name: 'Social Media Management', desc: 'মাসিক পেজ মডারেসন ও গ্রোথ', hasDollar: false,
-        tiers: {
-          basic: { price: 1000, items: ['8 Static Posts', 'Caption & Hashtags', 'Basic Monitoring'] },
-          standard: { price: 2500, items: ['16 Posts + 2 Reels', 'Inbox Moderation', 'Monthly Report'] },
-          premium: { price: 3750, items: ['25+ Posts & Reels', 'Full Moderation', 'Growth Strategy'] }
-        }
-      },
+        tiers: { basic: { price: 1000, items: ['8 Static Posts', 'Caption & Hashtags', 'Basic Monitoring'] }, standard: { price: 2500, items: ['16 Posts + 2 Reels', 'Inbox Moderation', 'Monthly Report'] }, premium: { price: 3750, items: ['25+ Posts & Reels', 'Full Moderation', 'Growth Strategy'] } } },
       { id: 'graphic-design', icon: '🎨', name: 'Graphic Design', desc: 'ব্যানার, লোগো ও সোশ্যাল মিডিয়া পোস্ট', hasDollar: false,
-        tiers: {
-          basic: { price: 350, items: ['1 Banner/Post', 'High-Res Export', '2 Revisions'] },
-          standard: { price: 500, items: ['2 Designs', 'Web & Print Ready', '3 Revisions'] },
-          premium: { price: 750, items: ['4 Campaign Designs', 'Source File', 'Priority Delivery'] }
-        }
-      },
+        tiers: { basic: { price: 350, items: ['1 Banner/Post', 'High-Res Export', '2 Revisions'] }, standard: { price: 500, items: ['2 Designs', 'Web & Print Ready', '3 Revisions'] }, premium: { price: 750, items: ['4 Campaign Designs', 'Source File', 'Priority Delivery'] } } },
       { id: 'page-setup', icon: '⚙️', name: 'Facebook Page Setup', desc: 'প্রফেশনাল পেজ ও অপটিমাইজেশন', hasDollar: false,
-        tiers: {
-          basic: { price: 500, items: ['Page Creation', 'Bio & CTA Setup', 'Contact Info'] },
-          standard: { price: 1000, items: ['Cover + Profile Design', 'Auto-Reply', 'Shop Setup'] },
-          premium: { price: 1500, items: ['Complete Branding', 'SEO Optimization', 'Meta Suite'] }
-        }
-      },
+        tiers: { basic: { price: 500, items: ['Page Creation', 'Bio & CTA Setup', 'Contact Info'] }, standard: { price: 1000, items: ['Cover + Profile Design', 'Auto-Reply', 'Shop Setup'] }, premium: { price: 1500, items: ['Complete Branding', 'SEO Optimization', 'Meta Suite'] } } },
       { id: 'landing-page', icon: '💻', name: 'Landing Page Design', desc: 'মোবাইল-রেসপনসিভ ওয়েবসাইট ডিজাইন', hasDollar: false,
-        tiers: {
-          basic: { price: 1500, items: ['Single-Page Layout', 'Mobile Responsive', 'Order Form'] },
-          standard: { price: 3500, items: ['Up to 3 Sections', 'Fast Loading', 'WhatsApp & Pixel'] },
-          premium: { price: 5250, items: ['Custom Agency UI', 'Order Tracking', '30-Day Support'] }
-        }
-      },
+        tiers: { basic: { price: 1500, items: ['Single-Page Layout', 'Mobile Responsive', 'Order Form'] }, standard: { price: 3500, items: ['Up to 3 Sections', 'Fast Loading', 'WhatsApp & Pixel'] }, premium: { price: 5250, items: ['Custom Agency UI', 'Order Tracking', '30-Day Support'] } } },
       { id: 'data-entry', icon: '📊', name: 'Data Entry', desc: 'Excel ও Google Sheets অটোমেশন', hasDollar: false,
-        tiers: {
-          basic: { price: 300, items: ['100 Clean Rows', 'Basic Formatting', 'Fast Delivery'] },
-          standard: { price: 800, items: ['500 Rows', 'Excel Formulas', 'Structured Sheet'] },
-          premium: { price: 1200, items: ['1,000+ Rows', 'Dashboard Summary', 'Sheets Integration'] }
-        }
-      },
+        tiers: { basic: { price: 300, items: ['100 Clean Rows', 'Basic Formatting', 'Fast Delivery'] }, standard: { price: 800, items: ['500 Rows', 'Excel Formulas', 'Structured Sheet'] }, premium: { price: 1200, items: ['1,000+ Rows', 'Dashboard Summary', 'Sheets Integration'] } } },
       { id: 'video-editing', icon: '🎬', name: 'Video Editing', desc: 'রিলস, শর্টস ও প্রোমো ভিডিও', hasDollar: false,
-        tiers: {
-          basic: { price: 450, items: ['1 Short Reel (60s)', 'Clean Cuts & Captions', '1080p Export'] },
-          standard: { price: 1100, items: ['3 Reels / 1 Promo', 'Motion Text', '2 Revisions'] },
-          premium: { price: 1800, items: ['6 Reels / Creatives', 'Color Grading', 'Priority Delivery'] }
-        }
-      }
+        tiers: { basic: { price: 450, items: ['1 Short Reel (60s)', 'Clean Cuts & Captions', '1080p Export'] }, standard: { price: 1100, items: ['3 Reels / 1 Promo', 'Motion Text', '2 Revisions'] }, premium: { price: 1800, items: ['6 Reels / Creatives', 'Color Grading', 'Priority Delivery'] } } }
     ];
 
     const DEFAULT_GALLERY = [
@@ -1897,19 +1747,12 @@
 
     let state = {
       dollarRate: parseInt(localStorage.getItem('ads_dollar_rate'), 10) || DEFAULT_RATE,
-      selectedSrv: null,
-      selectedTier: 'basic',
-      customDollar: 0,
-      discountAmount: 0,
-      appliedCoupon: '',
-      payMethod: 'bKash',
+      selectedSrv: null, selectedTier: 'basic', customDollar: 0, discountAmount: 0, appliedCoupon: '', payMethod: 'bKash',
       orders: JSON.parse(localStorage.getItem('ads_orders') || '[]'),
       clients: JSON.parse(localStorage.getItem('ads_clients') || '[]'),
       gallery: JSON.parse(localStorage.getItem('ads_gallery') || 'null') || DEFAULT_GALLERY,
       currentUser: JSON.parse(localStorage.getItem('ads_current_user') || 'null'),
-      logoTaps: 0,
-      logoTapTimer: null,
-      tab: 'over'
+      logoTaps: 0, logoTapTimer: null, tab: 'over'
     };
 
     const formatBDT = n => '৳' + Number(n || 0).toLocaleString('en-US');
@@ -1918,8 +1761,7 @@
 
     function showToast(msg) {
       const t = document.getElementById('toastBox');
-      t.textContent = msg;
-      t.classList.add('show');
+      t.textContent = msg; t.classList.add('show');
       clearTimeout(window._tt);
       window._tt = setTimeout(() => t.classList.remove('show'), 2600);
     }
@@ -1957,8 +1799,7 @@
     function updateRateBadges() {
       const txt = `$1 = ৳${state.dollarRate}`;
       ['heroRatePill', 'modalRateBadge', 'adminCurrentRateBadge'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = txt;
+        const el = document.getElementById(id); if (el) el.textContent = txt;
       });
       const ai = document.getElementById('adminRateInput');
       if (ai) ai.value = state.dollarRate;
@@ -1978,8 +1819,7 @@
     }
 
     function renderServices() {
-      const active = SERVICES.filter(s => !s.off);
-      document.getElementById('servicesGrid').innerHTML = active.map(s => `
+      document.getElementById('servicesGrid').innerHTML = SERVICES.filter(s => !s.off).map(s => `
         <div class="srv-card" onclick="openServiceModal('${s.id}')">
           <div>
             <div class="srv-icon" style="margin-bottom:8px;">${s.icon}</div>
@@ -2007,23 +1847,14 @@
 
     function openServiceModal(srvId) {
       const srv = SERVICES.find(s => s.id === srvId) || SERVICES[0];
-      state.selectedSrv = srv;
-      state.selectedTier = 'basic';
-      state.customDollar = 0;
-      state.discountAmount = 0;
-      state.appliedCoupon = '';
+      state.selectedSrv = srv; state.selectedTier = 'basic'; state.customDollar = 0; state.discountAmount = 0; state.appliedCoupon = '';
       document.getElementById('orderModalTitle').textContent = `${srv.icon} ${srv.name}`;
       document.getElementById('customDollarSection').style.display = srv.hasDollar ? 'block' : 'none';
       document.getElementById('customDollarInput').value = '';
       document.getElementById('dollarBdtVal').textContent = '৳0';
       document.getElementById('orderStepA').style.display = 'block';
       document.getElementById('orderStepB').style.display = 'none';
-      const s1 = document.getElementById('oStep1');
-      const s2 = document.getElementById('oStep2');
-      const s3 = document.getElementById('oStep3');
-      if (s1 && s2 && s3) { s1.className = 'o-step active'; s2.className = 'o-step'; s3.className = 'o-step'; }
-      renderTierUI();
-      openSimpleModal('orderModal');
+      renderTierUI(); openSimpleModal('orderModal');
     }
 
     function renderTierUI() {
@@ -2035,33 +1866,16 @@
         </div>
       `).join('');
       const ak = state.selectedTier || 'basic';
-      document.getElementById('delivHead').textContent = state.customDollar > 0
-        ? `কাস্টম ডলার বুস্ট ($${state.customDollar} × ৳${state.dollarRate}):`
-        : `${ak.toUpperCase()} প্যাকেজে যা থাকছে:`;
+      document.getElementById('delivHead').textContent = state.customDollar > 0 ? `কাস্টম ডলার বুস্ট ($${state.customDollar} × ৳${state.dollarRate}):` : `${ak.toUpperCase()} প্যাকেজে যা থাকছে:`;
       document.getElementById('delivList').innerHTML = srv.tiers[ak].items.map(i => `<li>✓ ${i}</li>`).join('');
-      const total = (state.customDollar > 0 && srv.hasDollar) ? dollarTotal(state.customDollar) : srv.tiers[ak].price;
-      document.getElementById('modalTotalBill').textContent = formatBDT(total);
+      document.getElementById('modalTotalBill').textContent = formatBDT((state.customDollar > 0 && srv.hasDollar) ? dollarTotal(state.customDollar) : srv.tiers[ak].price);
     }
 
-    function selectTier(t) {
-      state.selectedTier = t;
-      state.customDollar = 0;
-      document.getElementById('customDollarInput').value = '';
-      document.getElementById('dollarBdtVal').textContent = '৳0';
-      renderTierUI();
-    }
-
+    function selectTier(t) { state.selectedTier = t; state.customDollar = 0; document.getElementById('customDollarInput').value = ''; document.getElementById('dollarBdtVal').textContent = '৳0'; renderTierUI(); }
     function onDollarInput(val) {
       const d = parseFloat(val);
-      if (d > 0) {
-        state.customDollar = d;
-        state.selectedTier = null;
-        document.getElementById('dollarBdtVal').textContent = formatBDT(dollarTotal(d));
-      } else {
-        state.customDollar = 0;
-        if (!state.selectedTier) state.selectedTier = 'basic';
-        document.getElementById('dollarBdtVal').textContent = '৳0';
-      }
+      if (d > 0) { state.customDollar = d; state.selectedTier = null; document.getElementById('dollarBdtVal').textContent = formatBDT(dollarTotal(d)); }
+      else { state.customDollar = 0; if (!state.selectedTier) state.selectedTier = 'basic'; document.getElementById('dollarBdtVal').textContent = '৳0'; }
       renderTierUI();
     }
 
@@ -2078,19 +1892,8 @@
       }
       document.getElementById('orderStepA').style.display = 'none';
       document.getElementById('orderStepB').style.display = 'block';
-      const s1 = document.getElementById('oStep1');
-      const s2 = document.getElementById('oStep2');
-      const s3 = document.getElementById('oStep3');
-      if (s1 && s2 && s3) { s1.className = 'o-step done'; s2.className = 'o-step active'; s3.className = 'o-step'; }
     }
-    function backToStepA() {
-      document.getElementById('orderStepB').style.display = 'none';
-      document.getElementById('orderStepA').style.display = 'block';
-      const s1 = document.getElementById('oStep1');
-      const s2 = document.getElementById('oStep2');
-      const s3 = document.getElementById('oStep3');
-      if (s1 && s2 && s3) { s1.className = 'o-step active'; s2.className = 'o-step'; s3.className = 'o-step'; }
-    }
+    function backToStepA() { document.getElementById('orderStepB').style.display = 'none'; document.getElementById('orderStepA').style.display = 'block'; }
 
     function applyCoupon() {
       const phone = normalizePhone(document.getElementById('custPhone').value);
@@ -2099,10 +1902,7 @@
       const srv = state.selectedSrv;
       const base = (state.customDollar > 0 && srv.hasDollar) ? dollarTotal(state.customDollar) : srv.tiers[state.selectedTier || 'basic'].price;
       if (code !== cfg.code || !cfg.pct) { msg.textContent = `সঠিক কুপন কোড: ${cfg.code}`; return; }
-      if (!state.orders.some(o => normalizePhone(o.phone) === phone)) {
-        msg.textContent = `প্রথম অর্ডারের পর পরবর্তী অর্ডারে ${cfg.code} কাজ করবে।`;
-        return;
-      }
+      if (!state.orders.some(o => normalizePhone(o.phone) === phone)) { msg.textContent = `প্রথম অর্ডারের পর পরবর্তী অর্ডারে ${cfg.code} কাজ করবে।`; return; }
       state.discountAmount = Math.round(base * cfg.pct / 100);
       state.appliedCoupon = cfg.code;
       document.getElementById('checkoutSummaryAmount').textContent = formatBDT(base - state.discountAmount);
@@ -2113,6 +1913,8 @@
       state.payMethod = m;
       document.getElementById('payCardBkash').classList.toggle('selected', m === 'bKash');
       document.getElementById('payCardNagad').classList.toggle('selected', m === 'Nagad');
+      const rCard = document.getElementById('payCardRocket');
+      if (rCard) rCard.classList.toggle('selected', m === 'Rocket');
     }
     function togglePayLater() {
       const later = document.getElementById('payLaterCheck').checked;
@@ -2135,7 +1937,6 @@
       const trx = document.getElementById('custTrx').value.trim();
       if (!name || !phone) return showToast('নাম ও মোবাইল নম্বর দিন।');
       if (!later && !trx) return showToast('TrxID দিন অথবা Pay Later সিলেক্ট করুন।');
-
       const srv = state.selectedSrv;
       const isDollar = state.customDollar > 0 && srv.hasDollar;
       const baseAmount = isDollar ? dollarTotal(state.customDollar) : srv.tiers[state.selectedTier || 'basic'].price;
@@ -2143,18 +1944,15 @@
       const order = {
         id: 'INV-2026-' + Math.floor(1000 + Math.random() * 9000),
         date: new Date().toLocaleDateString('en-GB'),
-        name, phone,
-        service: srv.name,
+        name, phone, service: srv.name,
         pkg: isDollar ? `$${state.customDollar} Custom Boost` : `${(state.selectedTier || 'basic').toUpperCase()} Package`,
         baseAmount, discount: validDisc, amount: baseAmount - validDisc,
-        method: later ? 'Pay Later' : state.payMethod,
-        trx: later ? 'Pending' : trx,
+        method: later ? 'Pay Later' : state.payMethod, trx: later ? 'Pending' : trx,
         status: later ? 'Unpaid' : 'Pending Verification'
       };
       state.orders.unshift(order);
       localStorage.setItem('ads_orders', JSON.stringify(state.orders));
-      closeModal('orderModal');
-      showInvoiceModal(order);
+      closeModal('orderModal'); showInvoiceModal(order);
       showToast('অর্ডার সফলভাবে সম্পন্ন হয়েছে!');
     }
 
@@ -2162,20 +1960,8 @@
       document.getElementById('invoiceContent').innerHTML = `
         <div class="inv-sheet">
           <div class="inv-head">
-            <div style="display:flex; gap:10px; align-items:center;">
-              <div style="width:40px; height:40px; border-radius:9px; background:linear-gradient(135deg,var(--navy),var(--blue)); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
-                <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><path d="M16 3L4 27H10.5L16 15.5L21.5 27H28L16 3Z" fill="#fff"/><path d="M11 22L16 12L21 22H11Z" fill="#60a5fa"/></svg>
-              </div>
-              <div>
-                <strong style="font-size:1.05rem; color:var(--navy);">ADS SUITE</strong>
-                <div style="font-size:0.7rem; color:var(--muted);">Mirpur 6, Ranks Tower, Plot 8 Floor, Milk Vita Road, Mirpur-1216</div>
-                <div style="font-size:0.7rem; color:var(--blue); font-weight:700;">www.adssuite.online</div>
-              </div>
-            </div>
-            <div style="text-align:right;">
-              <strong style="color:var(--navy);">${order.id}</strong>
-              <div style="font-size:0.72rem; color:var(--muted);">Date: ${order.date}</div>
-            </div>
+            <div><strong style="font-size:1.05rem; color:var(--navy);">ADS SUITE</strong><div style="font-size:0.7rem; color:var(--muted);">Mirpur 6, Ranks Tower, Mirpur-1216</div></div>
+            <div style="text-align:right;"><strong style="color:var(--navy);">${order.id}</strong><div style="font-size:0.72rem; color:var(--muted);">Date: ${order.date}</div></div>
           </div>
           <div class="inv-meta">
             <div class="inv-box"><strong>Billed To:</strong><br>${order.name}<br>${order.phone}</div>
@@ -2183,15 +1969,11 @@
           </div>
           <table class="inv-table">
             <thead><tr><th>Service</th><th>Package</th><th style="text-align:right;">Amount</th></tr></thead>
-            <tbody>
-              <tr><td>${order.service}</td><td>${order.pkg}</td><td style="text-align:right;">${formatBDT(order.baseAmount)}</td></tr>
-              ${order.discount > 0 ? `<tr><td colspan="2" style="color:var(--blue);">Coupon Discount (${cfg.code})</td><td style="text-align:right; color:var(--blue);">-${formatBDT(order.discount)}</td></tr>` : ''}
-            </tbody>
+            <tbody><tr><td>${order.service}</td><td>${order.pkg}</td><td style="text-align:right;">${formatBDT(order.baseAmount)}</td></tr></tbody>
           </table>
           <div style="text-align:right; font-size:0.98rem; font-weight:800; color:var(--navy);">Grand Total: ${formatBDT(order.amount)}</div>
-          <div class="inv-note">ভিজিট করুন আমাদের অনলাইন: <a href="https://www.adssuite.online" target="_blank" style="color:var(--blue);">www.adssuite.online</a> অথবা হোয়াটসঅ্যাপ করুন। পরবর্তী অর্ডারে <strong>ADS10</strong> কুপন ব্যবহার করলে ১০% ছাড়!</div>
-        </div>
-      `;
+          <div class="inv-note">ভিজিট করুন: www.adssuite.online • পরবর্তী অর্ডারে <strong>ADS10</strong> কুপনে ১০% ছাড়!</div>
+        </div>`;
       document.getElementById('waSlipBtn').href = `https://wa.me/8801411105900?text=${encodeURIComponent(`Hello ADS SUITE, Invoice: ${order.id} (${order.service} - ${formatBDT(order.amount)})`)}`;
       openSimpleModal('invoiceModal');
     }
@@ -2218,86 +2000,97 @@
         ? list.map(o => `<div class="res-item"><div><strong>${o.id}</strong> • ${o.service}<div style="font-size:0.74rem; color:var(--muted);">${formatBDT(o.amount)} • ${o.status}</div></div><button type="button" class="mini-btn" style="flex:none;" onclick="openInvoiceById('${o.id}')">দেখুন</button></div>`).join('')
         : '<div style="font-size:0.8rem; color:var(--muted);">কোনো অর্ডার পাওয়া যায়নি।</div>';
     }
-    function openInvoiceById(id) {
-      const o = state.orders.find(x => x.id === id);
-      if (o) showInvoiceModal(o);
-    }
+    function openInvoiceById(id) { const o = state.orders.find(x => x.id === id); if (o) showInvoiceModal(o); }
 
     function openLoginPopup(tab) { switchAuthTab(tab); openSimpleModal('loginModal'); }
     function switchAuthTab(tab) {
-      const isLogin = tab === 'login';
-      const isReg = tab === 'register';
-      const isForgot = tab === 'forgot';
+      const isLogin = tab === 'login', isReg = tab === 'register', isForgot = tab === 'forgot';
       document.getElementById('authTabLoginBtn').classList.toggle('active', isLogin);
       document.getElementById('authTabRegisterBtn').classList.toggle('active', isReg);
-      document.getElementById('authTabForgotBtn').classList.toggle('active', isForgot);
+      document.getElementById('authSegBar').style.display = isForgot ? 'none' : 'grid';
       document.getElementById('authLoginForm').style.display = isLogin ? 'block' : 'none';
       document.getElementById('authRegisterForm').style.display = isReg ? 'block' : 'none';
       document.getElementById('authForgotForm').style.display = isForgot ? 'block' : 'none';
-      if (isForgot) resetForgotStep();
-      const titleEl = document.getElementById('authModalTitle');
-      titleEl.textContent = isReg
-        ? 'নতুন অ্যাকাউন্ট রেজিস্ট্রেশন'
-        : isForgot
-          ? 'পাসওয়ার্ড রিসেট (Email OTP)'
-          : 'ক্লায়েন্ট লগইন';
+      document.getElementById('authModalTitle').textContent = isForgot ? 'পাসওয়ার্ড রিসেট' : 'আপনার অ্যাকাউন্ট';
+      document.getElementById('authModalSub').textContent = isForgot
+        ? 'আপনার রেজিস্টার্ড ইমেইলে ৬ সংখ্যার OTP পাঠানো হবে।'
+        : 'অর্ডার করতে ও অগ্রগতি দেখতে লগইন করুন।';
     }
-    function resetForgotStep() {
-      document.getElementById('forgotStep1').style.display = 'block';
-      document.getElementById('forgotStep2').style.display = 'none';
-      document.getElementById('forgotStatusMsg').textContent = '';
+
+    async function submitLogin() {
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPass').value.trim();
+      if (!email || !password) return showToast('ইমেইল ও পাসওয়ার্ড দিন।');
+      showToast('লগইন যাচাই হচ্ছে...');
+      try {
+        const res = await callAuthAPI({ action: 'login', email, password });
+        if (res.ok && res.user) {
+          state.currentUser = res.user;
+          localStorage.setItem('ads_current_user', JSON.stringify(res.user));
+          closeModal('loginModal');
+          showToast(res.message || 'লগইন সফল হয়েছে!');
+        } else { showToast(res.message || 'ভুল ইমেইল বা পাসওয়ার্ড।'); }
+      } catch (err) { showToast('নেটওয়ার্ক এরর! আবার চেষ্টা করুন।'); }
     }
+
+    async function submitRegister() {
+      const name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const password = document.getElementById('regPass').value.trim();
+      if (!name || !phone || !email || !password) return showToast('সব তথ্য সঠিকভাবে পূরণ করুন।');
+      showToast('রেজিস্ট্রেশন হচ্ছে...');
+      try {
+        const res = await callAuthAPI({ action: 'register', name, phone, email, password });
+        if (res.ok && res.user) {
+          state.currentUser = res.user;
+          localStorage.setItem('ads_current_user', JSON.stringify(res.user));
+          closeModal('loginModal');
+          showToast(res.message || 'রেজিস্ট্রেশন সফল হয়েছে!');
+        } else { showToast(res.message || 'রেজিস্ট্রেশন ব্যর্থ হয়েছে।'); }
+      } catch (err) { showToast('নেটওয়ার্ক এরর! আবার চেষ্টা করুন।'); }
+    }
+
     async function sendForgotOtp() {
       const email = document.getElementById('forgotEmail').value.trim().toLowerCase();
       const msg = document.getElementById('forgotStatusMsg');
       if (!email) return showToast('ইমেইল ঠিকানা দিন।');
-      msg.style.color = 'var(--blue-dark)';
-      msg.textContent = 'OTP পাঠানো হচ্ছে...';
+      msg.style.color = 'var(--blue-dark)'; msg.textContent = 'OTP পাঠানো হচ্ছে...';
       try {
         const res = await callAuthAPI({ action: 'send_otp', email });
         if (res.ok) {
-          msg.style.color = '#16a34a';
-          msg.textContent = res.message || 'OTP পাঠানো হয়েছে!';
+          msg.style.color = '#16a34a'; msg.textContent = res.message || 'OTP পাঠানো হয়েছে!';
           document.getElementById('forgotStep1').style.display = 'none';
           document.getElementById('forgotStep2').style.display = 'block';
-        } else {
-          msg.style.color = '#dc2626';
-          msg.textContent = res.message || 'OTP পাঠানো যায়নি।';
-        }
-      } catch (err) {
-        msg.style.color = '#dc2626';
-        msg.textContent = 'নেটওয়ার্ক এরর! আবার চেষ্টা করুন।';
-      }
+        } else { msg.style.color = '#dc2626'; msg.textContent = res.message || 'OTP পাঠানো যায়নি।'; }
+      } catch (err) { msg.style.color = '#dc2626'; msg.textContent = 'নেটওয়ার্ক এরর! আবার চেষ্টা করুন।'; }
     }
+
     async function submitResetPassword() {
       const email = document.getElementById('forgotEmail').value.trim().toLowerCase();
       const otp = document.getElementById('forgotOtp').value.trim();
       const newPassword = document.getElementById('forgotNewPass').value.trim();
       const msg = document.getElementById('forgotStatusMsg');
       if (!otp || !newPassword) return showToast('OTP এবং নতুন পাসওয়ার্ড দিন।');
-      msg.style.color = 'var(--blue-dark)';
-      msg.textContent = 'পাসওয়ার্ড রিসেট হচ্ছে...';
+      msg.style.color = 'var(--blue-dark)'; msg.textContent = 'পাসওয়ার্ড রিসেট হচ্ছে...';
       try {
         const res = await callAuthAPI({ action: 'reset_password', email, otp, newPassword });
-        if (res.ok) {
-          showToast(res.message || 'পাসওয়ার্ড পরিবর্তন সফল হয়েছে!');
-          switchAuthTab('login');
-        } else {
-          msg.style.color = '#dc2626';
-          msg.textContent = res.message || 'OTP ভুল বা মেয়াদ শেষ।';
-        }
-      } catch (err) {
-        msg.style.color = '#dc2626';
-        msg.textContent = 'নেটওয়ার্ক এরর! আবার চেষ্টা করুন।';
-      }
+        if (res.ok) { showToast(res.message || 'পাসওয়ার্ড পরিবর্তন সফল হয়েছে!'); switchAuthTab('login'); }
+        else { msg.style.color = '#dc2626'; msg.textContent = res.message || 'OTP ভুল বা মেয়াদ শেষ।'; }
+      } catch (err) { msg.style.color = '#dc2626'; msg.textContent = 'নেটওয়ার্ক এরর! আবার চেষ্টা করুন।'; }
     }
+
+    function submitConsultation(e) {
+      e.preventDefault();
+      showToast('আপনার কল রিকোয়েস্ট জমা হয়েছে! ২৪ ঘণ্টার মধ্যে যোগাযোগ করা হবে।');
+      e.target.reset();
+    }
+
     function saveDollarRate() {
       const v = parseInt(document.getElementById('adminRateInput').value, 10);
       if (v >= 80 && v <= 300) {
-        state.dollarRate = v;
-        localStorage.setItem('ads_dollar_rate', v);
-        updateRateBadges();
-        showToast(`ডলার রেট সেভ হয়েছে: $1 = ৳${v}`);
+        state.dollarRate = v; localStorage.setItem('ads_dollar_rate', v);
+        updateRateBadges(); showToast(`ডলার রেট সেভ হয়েছে: $1 = ৳${v}`);
       }
     }
     function saveSettings() {
@@ -2305,332 +2098,77 @@
       cfg.code = document.getElementById('setCode').value.trim().toUpperCase() || 'ADS10';
       cfg.pct = Math.min(90, Math.max(0, +document.getElementById('setPct').value || 0));
       localStorage.setItem('ads_settings', JSON.stringify(cfg));
-      updateHeroCalc();
-      showToast('সেটিংস সেভ হয়েছে');
-    }
-    function updateOrderDate(id) {
-      const inp = document.getElementById('date-' + id);
-      if (!inp || !inp.value) return showToast('তারিখ নির্বাচন করুন।');
-      const [y, m, d] = inp.value.split('-');
-      const o = state.orders.find(x => x.id === id);
-      if (o) {
-        o.date = `${d}/${m}/${y}`;
-        localStorage.setItem('ads_orders', JSON.stringify(state.orders));
-        renderAdmin();
-        showToast(`${id} তারিখ আপডেট হয়েছে`);
-      }
-    }
-    function addGalleryItem() {
-      const title = document.getElementById('adminGalleryTitle').value.trim() || 'ADS SUITE Project';
-      const url = document.getElementById('adminGalleryUrl').value.trim();
-      const file = document.getElementById('adminGalleryFile');
-      if (file.files && file.files[0]) {
-        const reader = new FileReader();
-        reader.onload = ev => {
-          state.gallery.unshift({ id: 'g-' + Date.now(), title, url: ev.target.result });
-          localStorage.setItem('ads_gallery', JSON.stringify(state.gallery));
-          renderGallery(); renderAdmin();
-          file.value = ''; document.getElementById('adminGalleryTitle').value = '';
-        };
-        reader.readAsDataURL(file.files[0]);
-      } else if (url) {
-        state.gallery.unshift({ id: 'g-' + Date.now(), title, url });
-        localStorage.setItem('ads_gallery', JSON.stringify(state.gallery));
-        renderGallery(); renderAdmin();
-        document.getElementById('adminGalleryTitle').value = '';
-        document.getElementById('adminGalleryUrl').value = '';
-      } else {
-        showToast('URL দিন অথবা ছবি আপলোড করুন।');
-      }
-    }
-    function deleteGalleryItem(id) {
-      state.gallery = state.gallery.filter(g => g.id !== id);
-      localStorage.setItem('ads_gallery', JSON.stringify(state.gallery));
-      renderGallery(); renderAdmin();
+      updateHeroCalc(); showToast('সেটিংস সেভ হয়েছে');
     }
     function renderGallery() {
       const grid = document.getElementById('galleryGrid');
       if (!grid) return;
-      grid.innerHTML = state.gallery.length
-        ? state.gallery.map(g => `<div class="gallery-card"><img src="${g.url}" alt="${g.title}" onerror="this.src='https://placehold.co/600x360/0b1020/ffffff?text=ADS+SUITE'" /><div class="gallery-cap">${g.title}</div></div>`).join('')
-        : '<div style="font-size:0.82rem; color:var(--muted);">এখনো কোনো ছবি যোগ করা হয়নি।</div>';
-    }
-    function saveServices() { localStorage.setItem('ads_services', JSON.stringify(SERVICES)); renderServices(); renderAdminServices(); }
-    function renderAdminServices() {
-      document.getElementById('adminSrvList').innerHTML = SERVICES.map((s, i) => `
-        <div class="asrv">
-          <div class="asrv-top">
-            <strong id="srvName-${i}">${s.icon} ${s.name}</strong>
-            <input type="checkbox" ${s.off ? '' : 'checked'} onchange="SERVICES[${i}].off=!this.checked; saveServices()" />
-          </div>
-          <div class="asrv-prices">
-            ${['basic', 'standard', 'premium'].map(t => `<input type="number" min="0" class="field-input" value="${s.tiers[t].price}" onchange="SERVICES[${i}].tiers.${t}.price=Math.max(0,+this.value||0); saveServices(); showToast('মূল্য সেভ হয়েছে')" />`).join('')}
-          </div>
-          <button type="button" class="mini-btn" onclick="editServiceName(${i})">✏️ নাম এডিট</button>
-          <button type="button" class="mini-btn" style="color:#dc2626;" onclick="deleteService(${i}, this)">🗑️ মুছুন</button>
-        </div>
-      `).join('');
-    }
-    function addService() {
-      const t = () => ({ price: 500, items: ['বিস্তারিত জানতে যোগাযোগ করুন'] });
-      SERVICES.push({ id: 's' + Date.now(), icon: '⭐', name: 'নতুন সার্ভিস', desc: 'কাস্টম সার্ভিস', hasDollar: false, tiers: { basic: t(), standard: t(), premium: t() } });
-      saveServices();
-    }
-    function editServiceName(i) {
-      const el = document.getElementById('srvName-' + i);
-      el.contentEditable = true; el.focus();
-      el.onblur = () => {
-        SERVICES[i].name = el.textContent.replace(SERVICES[i].icon, '').trim() || SERVICES[i].name;
-        saveServices();
-      };
-    }
-    function deleteService(i, btn) {
-      if (!btn.dataset.ok) { btn.dataset.ok = '1'; btn.textContent = 'নিশ্চিত?'; return; }
-      if (SERVICES.length > 1) { SERVICES.splice(i, 1); saveServices(); }
+      grid.innerHTML = state.gallery.map(g => `<div class="gallery-card"><img src="${g.url}" alt="${g.title}" onerror="this.src='https://placehold.co/600x360/0b1020/ffffff?text=ADS+SUITE'" /><div class="gallery-cap">${g.title}</div></div>`).join('');
     }
     function renderAdmin() {
       let total = 0, bkash = 0, nagad = 0, later = 0;
-      state.orders.forEach(o => {
-        const a = Number(o.amount || 0); total += a;
-        if (o.method === 'bKash') bkash += a;
-        else if (o.method === 'Nagad') nagad += a;
-        else later += a;
-      });
+      state.orders.forEach(o => { const a = Number(o.amount || 0); total += a; if (o.method === 'bKash') bkash += a; else if (o.method === 'Nagad') nagad += a; else later += a; });
       document.getElementById('adminStatsGrid').innerHTML = `
         <div class="stat-card"><div class="stat-label">মোট আয়</div><div class="stat-val">${formatBDT(total)}</div></div>
         <div class="stat-card"><div class="stat-label">bKash</div><div class="stat-val">${formatBDT(bkash)}</div></div>
         <div class="stat-card"><div class="stat-label">Nagad</div><div class="stat-val">${formatBDT(nagad)}</div></div>
-        <div class="stat-card"><div class="stat-label">Pay Later</div><div class="stat-val">${formatBDT(later)}</div></div>
-      `;
-      document.getElementById('adminOrdersList').innerHTML = state.orders.length ? state.orders.map(o => `
-        <div class="res-item" style="flex-direction:column; align-items:stretch;">
-          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-            <div><strong>${o.id}</strong> • ${o.name} (${o.phone})<div style="font-size:0.74rem; color:var(--muted);">${o.service} • ${formatBDT(o.amount)} • ${o.date}</div></div>
-            <button type="button" class="mini-btn" style="flex:none;" onclick="openInvoiceById('${o.id}')">ইনভয়েস</button>
-          </div>
-          <div style="display:flex; gap:6px; margin-top:6px;">
-            <input type="date" id="date-${o.id}" class="field-input" style="padding:5px 8px;" />
-            <button type="button" class="btn-blue" style="padding:5px 10px; font-size:0.74rem;" onclick="updateOrderDate('${o.id}')">তারিখ সেভ</button>
-          </div>
-        </div>
-      `).join('') : '<div style="font-size:0.8rem; color:var(--muted);">এখনো কোনো অর্ডার নেই।</div>';
-      document.getElementById('adminGalleryCount').textContent = `${state.gallery.length}টি ছবি`;
-      document.getElementById('adminGalleryList').innerHTML = state.gallery.map(g => `
-        <div class="res-item" style="padding:6px 10px;">
-          <span style="font-size:0.78rem; font-weight:700;">${g.title}</span>
-          <button type="button" class="mini-btn" style="flex:none; color:#dc2626;" onclick="deleteGalleryItem('${g.id}')">মুছুন</button>
-        </div>
-      `).join('');
-      renderAdminServices();
+        <div class="stat-card"><div class="stat-label">Pay Later</div><div class="stat-val">${formatBDT(later)}</div></div>`;
       adminTab(state.tab);
+    }
+
+    function applyTheme(mode) {
+      const isDark = mode === 'dark';
+      document.body.classList.toggle('dark-mode', isDark);
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+    }
+    function toggleTheme() {
+      const next = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+      localStorage.setItem('ads_theme_mode', next);
+      applyTheme(next);
+      showToast(next === 'dark' ? '🌙 ডার্ক (Black) মোড চালু' : '☀️ হোয়াইট মোড চালু');
     }
 
     updateRateBadges();
     renderServices();
-    if (typeof updateNavUserLabel === 'function') updateNavUserLabel();
-    if (typeof renderGallery === 'function') renderGallery();
+    renderGallery();
+    applyTheme(localStorage.getItem('ads_theme_mode') || 'light');
 
-    /* HERO ROTATING HEADLINE & EASY PAYMENT TOGGLE */
-    const HERO_HEADLINES_BN = [
-      'আপনার ব্যবসার ডিজিটাল গ্রোথ, <em>এক জায়গায়</em>',
-      'Facebook ও Google Ads-এ <em>বাস্তব সেলস</em>',
-      'সহজ পেমেন্ট ও দ্রুত <em>অনলাইন ইনভয়েস</em>',
-      'ডিজিটাল মার্কেটিং ও ওয়েব সল্যুশন, <em>বিশ্বাসের সাথে</em>'
+    /* HERO ROTATING HEADLINE & SUBTITLE (AUTO CHANGE EVERY 3.8s) */
+    const HERO_SLIDES = [
+      {
+        title: 'আপনার ব্যবসার ডিজিটাল গ্রোথ, <em>এক জায়গায়</em>',
+        sub: 'Facebook ও Google Ads, ডিজাইন ও ওয়েবসাইট — প্যাকেজ বেছে নিন, bKash বা Nagad-এ পেমেন্ট করুন, আর অনলাইনে অর্ডারের অবস্থা দেখুন।'
+      },
+      {
+        title: 'Facebook ও Google Ads-এ <em>বাস্তব সেলস বাড়ান</em>',
+        sub: 'সঠিক অডিয়েন্স টার্গেটিং ও কাস্টম ডলার বাজেটে কার্যকর ক্যাম্পেইন পরিচালনা করুন, আর লাইভ রিপোর্টিং পান।'
+      },
+      {
+        title: 'সহজ পেমেন্ট ও দ্রুত <em>অনলাইন A4 ইনভয়েস</em>',
+        sub: 'অর্ডার করলেই ইনভয়েস পাবেন — Print বা PDF সেভ করুন এবং Order Tracking থেকে যেকোনো সময় অবস্থা দেখুন।'
+      },
+      {
+        title: 'আধুনিক ওয়েবসাইট ও ডিজাইন, <em>বিশ্বাসের সাথে</em>',
+        sub: 'মোবাইল-রেসপনসিভ ল্যান্ডিং পেজ, গ্রাফিক ডিজাইন ও ভিডিও এডিটিং — আপনার ব্র্যান্ডের জন্য প্রফেশনাল সল্যুশন।'
+      }
     ];
-    const HERO_HEADLINES_EN = [
-      'Your Business Digital Growth, <em>All in One Place</em>',
-      'Real Sales with <em>Facebook &amp; Google Ads</em>',
-      'Easy Payments &amp; Instant <em>Online Invoices</em>',
-      'Digital Marketing &amp; Web Solutions, <em>With Trust</em>'
-    ];
-    let currentLang = localStorage.getItem('ads_lang') || 'bn';
-    let HERO_HEADLINES = currentLang === 'en' ? HERO_HEADLINES_EN : HERO_HEADLINES_BN;
-    let heroIdx = 0;
-    const heroTitleEl = document.getElementById('heroRotatingTitle');
-    if (heroTitleEl) {
+    let heroSlideIdx = 0;
+    const hTitleEl = document.getElementById('heroRotatingTitle');
+    const hSubEl = document.getElementById('heroRotatingSub');
+    if (hTitleEl && hSubEl) {
       setInterval(() => {
-        heroTitleEl.classList.add('is-switching');
+        hTitleEl.classList.add('is-switching');
+        hSubEl.classList.add('is-switching');
         setTimeout(() => {
-          heroIdx = (heroIdx + 1) % HERO_HEADLINES.length;
-          heroTitleEl.innerHTML = HERO_HEADLINES[heroIdx];
-          heroTitleEl.classList.remove('is-switching');
+          heroSlideIdx = (heroSlideIdx + 1) % HERO_SLIDES.length;
+          hTitleEl.innerHTML = HERO_SLIDES[heroSlideIdx].title;
+          hSubEl.textContent = HERO_SLIDES[heroSlideIdx].sub;
+          hTitleEl.classList.remove('is-switching');
+          hSubEl.classList.remove('is-switching');
         }, 380);
-      }, 3500);
+      }, 3800);
     }
-
-    function applyLang(lang) {
-      currentLang = lang === 'en' ? 'en' : 'bn';
-      localStorage.setItem('ads_lang', currentLang);
-      document.documentElement.lang = currentLang;
-      const isEn = currentLang === 'en';
-
-      HERO_HEADLINES = isEn ? HERO_HEADLINES_EN : HERO_HEADLINES_BN;
-      const lbl = document.getElementById('langLabel');
-      if (lbl) lbl.textContent = isEn ? 'BN' : 'EN';
-      if (heroTitleEl) heroTitleEl.innerHTML = HERO_HEADLINES[heroIdx % HERO_HEADLINES.length];
-
-      const setText = (sel, txt) => {
-        const el = document.querySelector(sel);
-        if (el) el.textContent = txt;
-      };
-
-      // Nav & Drawer
-      setText('#navTrackTxt', isEn ? 'Order Tracking' : 'Order Tracking');
-      const dBtns = document.querySelectorAll('#mobileDrawer .d-btn');
-      if (dBtns.length >= 9) {
-        dBtns[0].textContent = isEn ? 'Home' : 'হোম';
-        dBtns[1].textContent = isEn ? 'About Us' : 'আমাদের সম্পর্কে';
-        dBtns[2].textContent = isEn ? 'Services' : 'সার্ভিস';
-        dBtns[4].textContent = isEn ? 'Gallery' : 'গ্যালারি';
-        dBtns[5].textContent = isEn ? 'Contact' : 'যোগাযোগ';
-        dBtns[7].textContent = isEn ? 'My Dashboard' : 'আমার ড্যাশবোর্ড';
-        dBtns[8].textContent = isEn ? 'Admin Panel' : 'অ্যাডমিন প্যানেল';
-      }
-
-      // Hero & Live Calculator
-      setText('.hero p', isEn
-        ? 'Facebook & Google Ads, design, and websites — choose a package, pay via bKash or Nagad, and track your order online.'
-        : 'Facebook ও Google Ads, ডিজাইন ও ওয়েবসাইট — প্যাকেজ বেছে নিন, bKash বা Nagad-এ পেমেন্ট করুন, আর অনলাইনে অর্ডারের অবস্থা দেখুন।');
-      setText('.hero-actions .btn-blue', isEn ? 'View Services →' : 'সার্ভিস দেখুন →');
-      setText('.hero-actions .btn-ghost', isEn ? 'Track Order' : 'অর্ডার ট্র্যাক করুন');
-      const epBtn = document.getElementById('easyPayBtn');
-      if (epBtn) {
-        const isOpen = document.getElementById('easyPayPanel')?.classList.contains('open');
-        epBtn.textContent = isOpen ? 'Easy Payment ▴' : 'Easy Payment ▾';
-      }
-      setText('.calc-title', isEn ? '💵 Live Dollar Boost Calculator' : '💵 Live Dollar Boost Calculator');
-      setText('label[for="heroDollarInput"]', isEn ? 'How many dollars ($) do you want to boost?' : 'কত ডলার ($) বুস্ট করতে চান?');
-      setText('.calc-total span', isEn ? 'Total Payable Bill (BDT)' : 'মোট প্রদেয় বিল (BDT)');
-      setText('.calc-card .btn-blue', isEn ? 'Order Now →' : 'অর্ডার করুন →');
-
-      // Services Section
-      setText('#servicesSection .sec-title', isEn ? 'Our Services' : 'আমাদের সার্ভিসসমূহ');
-      setText('#servicesSection .sec-sub', isEn
-        ? 'Click any service to see packages, custom dollar boost & deliverables'
-        : 'যেকোনো সার্ভিসে ক্লিক করে প্যাকেজ, কাস্টম ডলার বুস্ট ও কাজের তালিকা দেখুন');
-      document.querySelectorAll('.srv-order-btn').forEach(b => b.textContent = isEn ? 'Order Now →' : 'অর্ডার করুন →');
-
-      // Video Showcase Section
-      setText('.video-panel .sec-title', isEn ? 'Our Work & Guide Videos' : 'আমাদের কার্যক্রম ও গাইড ভিডিও');
-      setText('.video-panel .sec-sub', isEn ? 'Play inline or watch in full 16:9 lightbox' : 'ইনলাইন প্লে করুন অথবা পূর্ণ 16:9 লাইটবক্স পর্দায় দেখুন');
-
-      // Reviews Section
-      setText('.marquee-wrap', document.querySelector('.marquee-wrap') ? document.querySelector('.marquee-wrap').innerHTML : '');
-      const reviewSection = document.querySelector('.marquee-wrap')?.closest('.panel');
-      if (reviewSection) {
-        const rTitle = reviewSection.querySelector('.sec-title');
-        const rSub = reviewSection.querySelector('.sec-sub');
-        if (rTitle) rTitle.textContent = isEn ? 'Client Reviews' : 'ক্লায়েন্টদের রিভিউ';
-        if (rSub) rSub.textContent = isEn ? 'Real experiences from businesses using our services' : 'আমাদের সার্ভিস নিয়ে গ্রাহকদের বাস্তব অভিজ্ঞতা';
-      }
-
-      // Winning Formula Section
-      const wfPanel = document.getElementById('promoBannerBox')?.closest('.panel');
-      if (wfPanel) {
-        const wfTitle = wfPanel.querySelector('.sec-title');
-        const wfSub = wfPanel.querySelector('.sec-sub');
-        if (wfTitle) wfTitle.textContent = isEn ? 'Our Winning Formula: Facebook Boosting Strategy' : 'Our Winning Formula: Facebook Boosting Strategy';
-        if (wfSub) wfSub.textContent = isEn ? 'Targeted audience, engaging creatives, and smart custom budgets for real results' : 'সঠিক অডিয়েন্স, আকর্ষণীয় কনটেন্ট ও কাস্টম বাজেটে কার্যকর রেজাল্ট';
-        const wfCards = wfPanel.querySelectorAll('.info-card');
-        if (wfCards.length >= 3) {
-          wfCards[0].querySelector('p').textContent = isEn
-            ? 'Define location, age, and interests tailored to your ideal buyers.'
-            : 'আপনার প্রোডাক্ট বা সার্ভিসের সম্ভাব্য কাস্টমার অনুযায়ী লোকেশন, বয়স ও ইন্টারেস্ট নির্ধারণ।';
-          wfCards[1].querySelector('p').textContent = isEn
-            ? 'Stop the scroll with eye-catching visuals and clear CTAs that drive orders.'
-            : 'আকর্ষণীয় ভিজ্যুয়াল ও স্পষ্ট CTA দিয়ে স্ক্রল থামিয়ে মেসেজ ও অর্ডার বাড়ানোর কৌশল।';
-          wfCards[2].querySelector('p').textContent = isEn
-            ? 'Scale sales steadily with custom dollar budgets and performance tracking.'
-            : 'কাস্টম ডলার বাজেট ও পারফরম্যান্স বিশ্লেষণের মাধ্যমে ধাপে ধাপে সেলস উন্নয়ন।';
-        }
-      }
-
-      // New Promo Banner
-      setText('#promoBannerTitle', isEn
-        ? 'Start Promoting Your Business Today — Fast Results & Transparent Reporting'
-        : 'আপনার ব্যবসার প্রচারণা শুরু করুন আজই — দ্রুত রেজাল্ট ও স্বচ্ছ রিপোর্টিং');
-
-      // 3-Step Order Process & Why ADS SUITE
-      setText('#processHeading', isEn ? 'Order in 3 Simple Steps' : 'মাত্র তিন ধাপে অর্ডার');
-      const pCards = document.querySelectorAll('#processGrid .info-card');
-      if (pCards.length >= 3) {
-        pCards[0].querySelector('h3').textContent = isEn ? 'Choose a Service' : 'সার্ভিস বেছে নিন';
-        pCards[0].querySelector('p').textContent = isEn ? 'Select a service, package, and share your details.' : 'সার্ভিস ও প্যাকেজ নির্বাচন করে প্রয়োজনীয় তথ্য দিন।';
-        pCards[1].querySelector('h3').textContent = isEn ? 'Review Order' : 'অর্ডার রিভিউ করুন';
-        pCards[1].querySelector('p').textContent = isEn ? 'Check the package price, dollar budget, and total.' : 'মূল্য, ডলার বাজেট ও মোট টাকা মিলিয়ে নিন।';
-        pCards[2].querySelector('h3').textContent = isEn ? 'Make Payment' : 'পেমেন্ট করুন';
-        pCards[2].querySelector('p').textContent = isEn ? 'Pay via bKash or Nagad and submit your TrxID.' : 'bKash বা Nagad-এ পাঠিয়ে Transaction ID জমা দিন।';
-      }
-      setText('#whyHeading', isEn ? 'Why Choose ADS SUITE?' : 'কেন ADS SUITE?');
-      const wCards = document.querySelectorAll('#whyGrid .info-card');
-      if (wCards.length >= 3) {
-        wCards[0].querySelector('h3').textContent = isEn ? '💲 Transparent Pricing' : '💲 স্বচ্ছ মূল্য';
-        wCards[0].querySelector('p').textContent = isEn ? 'Package rates and live dollar pricing are shown upfront.' : 'প্যাকেজের দাম ও ডলার রেট আগে থেকেই দেখা যায়।';
-        wCards[1].querySelector('h3').textContent = isEn ? '🧾 Online Invoice' : '🧾 অনলাইন ইনভয়েস';
-        wCards[1].querySelector('p').textContent = isEn ? 'Get an instant A4 invoice to print or save as PDF.' : 'অর্ডার করলেই ইনভয়েস, প্রিন্ট বা PDF সেভ করুন।';
-        wCards[2].querySelector('h3').textContent = isEn ? '✅ Verified Payments' : '✅ যাচাইকৃত পেমেন্ট';
-        wCards[2].querySelector('p').textContent = isEn ? 'Every payment is manually verified by our team.' : 'প্রতিটি পেমেন্ট আমাদের টিম যাচাই করে।';
-      }
-
-      // FAQs Section
-      setText('#faqsSection .sec-title', isEn ? 'FAQs (Frequently Asked Questions)' : 'FAQs (সাধারণ জিজ্ঞাসা)');
-      setText('#faqsSection .sec-sub', isEn
-        ? 'Quick answers on orders, custom dollar boost, coupons & invoices'
-        : 'অর্ডার, কাস্টম ডলার বুস্ট, কুপন ও ইনভয়েস সংক্রান্ত সহজ উত্তর');
-      const faqItems = document.querySelectorAll('#faqsSection .faq-item');
-      const faqsEn = [
-        ['Is login required to place an order?', 'No, you can order any service or custom dollar boost without logging in. Logging in simply auto-fills your name and phone on future orders.'],
-        ['Does custom dollar ($) boost add the Basic package fee?', 'No. When you enter a custom dollar amount, package selection is skipped and only (dollars × live rate) is calculated.'],
-        ['How do I get 10% off with the ADS10 coupon?', 'After completing your first order, enter ADS10 at checkout with the same phone number to get 10% off automatically.'],
-        ['How can I save my invoice as PDF or track my order?', 'An A4 invoice opens right after confirming your order. You can print/save it as PDF or track anytime using your INV- ID or phone number.']
-      ];
-      const faqsBn = [
-        ['অর্ডার করার জন্য কি লগইন বাধ্যতামূলক?', 'না, লগইন ছাড়াই আপনি যেকোনো সার্ভিস বা কাস্টম ডলার বুস্ট অর্ডার করতে পারবেন। তবে লগইন বা রেজিস্ট্রেশন করলে পরের অর্ডারে আপনার নাম ও মোবাইল নম্বর অটোমেটিক বসে যাবে।'],
-        ['কাস্টম ডলার ($) বুস্ট দিলে কি Basic বা প্যাকেজ চার্জ যুক্ত হয়?', 'না, কাস্টম ডলার বক্সে কোনো সংখ্যা লিখলে Basic/Standard/Premium সিলেকশন বাদ হয়ে যায় এবং শুধুমাত্র (ডলার × লাইভ রেট) হিসাব করা হয়।'],
-        ['ADS10 কুপন কোড দিয়ে ১০% ছাড় কীভাবে পাব?', 'প্রথম অর্ডার সম্পন্ন হওয়ার পর একই মোবাইল নম্বর দিয়ে পরবর্তী অর্ডারে চেকআউট ধাপে ADS10 লিখলে স্বয়ংক্রিয়ভাবে ১০% ছাড় প্রযোজ্য হবে।'],
-        ['অর্ডারের পর ইনভয়েস কীভাবে প্রিন্ট/PDF সেভ বা যাচাই করব?', 'অর্ডার নিশ্চিত করলেই A4 ইনভয়েস ওপেন হবে। সেখান থেকে Print / PDF সেভ করা যাবে এবং Order Tracking বাটনে গিয়ে INV- আইডি বা মোবাইল নম্বর দিয়ে যেকোনো সময় ট্র্যাক করা যাবে।']
-      ];
-      const activeFaqs = isEn ? faqsEn : faqsBn;
-      faqItems.forEach((item, i) => {
-        if (!activeFaqs[i]) return;
-        const qSpan = item.querySelector('.faq-q span');
-        const aDiv = item.querySelector('.faq-a');
-        if (qSpan) qSpan.textContent = activeFaqs[i][0];
-        if (aDiv) aDiv.textContent = activeFaqs[i][1];
-      });
-
-      // CTA Banner
-      setText('.cta-box h2', isEn ? 'Start Your First Order Today' : 'আজই আপনার প্রথম অর্ডার শুরু করুন');
-      setText('.cta-box p', isEn ? 'Not sure which service fits best? Ask us on WhatsApp.' : 'কোন সার্ভিসটি ভালো হবে বুঝতে পারছেন না? WhatsApp-এ জিজ্ঞেস করুন।');
-      setText('.cta-box .btn-blue', isEn ? 'Order Now' : 'অর্ডার করুন');
-      setText('.cta-box .btn-ghost', isEn ? 'Chat on WhatsApp' : 'WhatsApp করুন');
-
-      // Consultation & Office Location
-      setText('#consultSection .sec-title', isEn ? 'Get a free consultation' : 'ফ্রি কনসালটেশন নিন');
-      setText('#consultSection .sec-sub', isEn
-        ? 'Leave your details and our representative will contact you within 24 hours.'
-        : 'আপনার তথ্য দিন, আমাদের প্রতিনিধি ২৪ ঘণ্টার মধ্যে যোগাযোগ করবেন।');
-      setText('#consultSection button[type="submit"]', isEn ? 'Request Call' : 'কল রিকোয়েস্ট পাঠান');
-      setText('.office-banner', isEn
-        ? '📍 Our Office Location — Mirpur 6, Ranks Tower, Plot 8 Floor, Milk Vita Road, Mirpur-1216'
-        : '📍 আমাদের অফিস লোকেশন — Mirpur 6, Ranks Tower, Plot 8 Floor, Milk Vita Road, Mirpur-1216');
-
-      // Footer Headings
-      const fHeads = document.querySelectorAll('.site-footer .footer-col h4');
-      if (fHeads.length >= 4) {
-        fHeads[0].textContent = isEn ? 'About' : 'আমাদের সম্পর্কে';
-        fHeads[1].textContent = isEn ? 'Explore' : 'ঘুরে দেখুন';
-        fHeads[2].textContent = isEn ? 'Legal' : 'আইনি তথ্য';
-        fHeads[3].textContent = isEn ? 'Contact' : 'যোগাযোগ';
-      }
-    }
-
-    function applyLanguage(lang) { applyLang(lang); }
-    function toggleLang() { applyLang((window.currentLang || currentLang) === 'bn' ? 'en' : 'bn'); }
-    function toggleLanguage() { toggleLang(); }
-
-    window.currentLang = currentLang;
-    applyLang(currentLang);
   </script>
 </body>
 </html>
